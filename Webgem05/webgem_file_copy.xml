@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<project name="Meta Data Engline Compile" default="all" basedir=".">
+  
+	<property name="oracle.disk"            value="c:"/>
+    <property name="old_base_dir"           value="/Release/Webgem05/"/>
+    <property name="project_dir"            value="${oracle.disk}${old_base_dir}"/>
+    <property name="ear_dir"            value="C:/temp/archwg_mdengine/Oracle10g/"/>
+
+    <target name="all" depends="copyrelease"/>
+
+    <target name="copyrelease">		
+		<tstamp>
+			<format property="dir.name" pattern="d-MMMM-yyyy" offset="-5" unit="hour"/>
+			<format property="file.date" pattern="yyyyMMdd" offset="-5" unit="hour"/>
+		</tstamp>
+
+		<mkdir dir="${project_dir}/${dir.name}"/>
+        <copy todir="${project_dir}/${dir.name}">
+            <fileset dir="${ear_dir}" includes="*.ear"/>
+        </copy>
+		<move file="${project_dir}/${dir.name}/gem.ear" tofile="${project_dir}/${dir.name}/archway_wg_release_${file.date}.ear"/>
+    </target>
+</project>
