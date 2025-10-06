@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+<!--
+    This stylesheet is used to convert the following rowset of menu values.
+
+    <wds_xml_query>
+        <cols count="11">
+            <col>MODULE_ID</col>
+            <col>DESCRIPTION</col>
+            <col>MENU_ORDER</col>
+            <col>PARENT_MODULE_ID</col>
+            <col>LEVEL_CODE</col>
+            <col>GOT_CHILDREN_FLAG</col>
+            <col>MODULE_PATH</col>
+            <col>BUBBLE_HELP</col>
+            <col>WG_PRESENTATION_ID</col>
+            <col>WG_SCREEN_ACTION_ID</col>
+            <col>ACTION_METHOD</col>
+        </cols>
+        <rows count="39" endbefore="0" more="false" startrow="0">
+            <row>
+                <col>3144</col>
+                <col>Detailing Data/Maintenance (0)</col>
+                <col>1</col>
+                <col>0</col>
+                <col>1</col>
+                <col>Y</col>
+                <col></col>
+                <col></col>
+                <col>0</col>
+                <col>0</col>
+                <col></col>
+            </row>
+
+                ...
+
+        </rows>
+    </wds_xml_query>
+-->
+
+    <xsl:variable name="CRLF"><xsl:text>
+</xsl:text></xsl:variable>
+	<xsl:template match="/">
+        <!--
+		<h1>Root</h1>
+        -->
+		<xsl:apply-templates select="/wds_xml_query"/>
+	</xsl:template>
+	<xsl:template match="/wds_xml_query">
+        <style type="text/css">
+        a
+        {
+            padding-left:       20px;
+            font-family:        Arial;
+            font-size:          10pt;
+        }
+        A { font-size : 8pt; }
+        A { text-decoration : none; }
+        A { color : blue; }
+        A:hover { color : white; }
+        A:hover { background : black; }
+        A:hover { font-weight : bold; }
+        .menu-level1
+        {
+            font-size:          16pt;
+            font-color:         darkBlue;
+            padding-left:       12px;
+            background-color:   #BBBBFF;
+            margin-top:         15px;
+            margin-bottom:      8px;
+        }
+        .menu-level2
+        {
+            font-weight:        bold;
+            color:              black;
+            padding-left:       16px;
+            margin-top:         5px;
+            margin-bottom:      5px;
+        }
+        .not-configured
+        {
+            font-weight:        bold;
+            color:              darkRed;
+        }
+        </style>
+        <!--
+		<h1>wds_xml_query</h1>
+        -->
+		<xsl:apply-templates select="cols"/>
+		<xsl:apply-templates select="rows"/>
+	</xsl:template>
+	<xsl:template match="cols">
+        <!--
+		<h1>Cols Found</h1>
+        -->
+	</xsl:template>
+	<xsl:template match="rows">
+        <!--
+		<h1>Rows Found</h1>
+        -->
+		<xsl:apply-templates select="row"/>
+	</xsl:template>
+	<xsl:template match="row">
+        <xsl:variable name="DESCRIPTION"       select="col[ 2]"/>
+        <xsl:variable name="LEVEL_CODE"        select="col[ 5]"/>
+        <xsl:variable name="GOT_CHILDREN_FLAG" select="col[ 6]"/>
+        <xsl:variable name="MODULE_PATH"       select="col[ 7]"/>
+		<xsl:choose>
+			<xsl:when test="$LEVEL_CODE = '1'">
+				<div class="menu-level1"><xsl:value-of select="$DESCRIPTION"/></div>
+			</xsl:when>
+			<xsl:when test="$LEVEL_CODE = '2'">
+				<xsl:choose>
+					<xsl:when test="$GOT_CHILDREN_FLAG = 'Y'">
+						<div class="menu-level2"><xsl:value-of select="$DESCRIPTION"/></div>
+					</xsl:when>
+					<xsl:when test="$GOT_CHILDREN_FLAG = 'N'">
+                        <xsl:call-template name="create-link"/>
+					</xsl:when>
+				</xsl:choose>
+			</xsl:when>
+			<xsl:when test="$LEVEL_CODE = '3'">
+                <xsl:call-template name="create-link">
+                    <xsl:with-param name="this" select="."/>
+                </xsl:call-template>
+			</xsl:when>
+		</xsl:choose>
+	</xsl:template>
+    <xsl:template name="create-link">
+        <xsl:variable name="DESCRIPTION"         select="./col[ 2]"/>
+        <xsl:variable name="MODULE_PATH"         select="./col[ 7]"/>
+        <xsl:variable name="BUBBLE_HELP"         select="./col[ 8]"/>
+        <xsl:variable name="WG_PRESENTATION_ID"  select="./col[ 9]"/>
+        <xsl:variable name="WG_SCREEN_ACTION_ID" select="./col[ 10]"/>
+        <xsl:variable name="ACTION_METHOD"       select="./col[ 11]"/>
+		<xsl:choose>
+			<xsl:when test="$MODULE_PATH = ''">
+                <a href="{$ACTION_METHOD}.jsp?I={$WG_PRESENTATION_ID}&amp;AID={$WG_SCREEN_ACTION_ID}" title="{$BUBBLE_HELP}">
+					<xsl:value-of select="$DESCRIPTION"/>
+				</a>
+                <xsl:if test="$WG_PRESENTATION_ID = '0'">            
+                    <span class="not-configured">
+                    <xsl:text>(No Action Defined!!)</xsl:text>
+                    </span>
+                </xsl:if>
+			</xsl:when>
+            <xsl:otherwise>
+                <a href="{$MODULE_PATH}" title="{$BUBBLE_HELP}"><xsl:value-of select="$DESCRIPTION"/></a>
+                <!--
+                <xsl:text>(Module Path)</xsl:text>
+                -->
+            </xsl:otherwise>
+        </xsl:choose>
+        <br/>
+        <xsl:value-of select="$CRLF"/>
+    </xsl:template>
+</xsl:stylesheet>

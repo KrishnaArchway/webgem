@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee" 
+         version="2.4" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_4.xsd">
+    <!-- A demo servlet, add servlets below -->
+    <!-- Common Attributes -->
+    <!-- Tomcat Specific:
+         For an Oracle10g aplication these are specified in one of the
+         application configuration files: web.xml
+
+         Make sure the values are entered as they are below.  They should
+         not be out of sync with these.  It will be the responsibility of
+         the personnel deploying to make sure that they are in sync
+
+         In the Oracl1g imanagerdev archwg\Source\webapps\imanagerdev\buildwar.xml
+         this is not the final web.xml file to be included into the jar file.
+    -->
+		<!-- Java Melody Filter -->
+		
+		<!-- <filter>
+			<filter-name>javamelody</filter-name>
+			<filter-class>net.bull.javamelody.MonitoringFilter</filter-class>
+			<async-supported>true</async-supported>
+		</filter>
+		<filter-mapping>
+			<filter-name>javamelody</filter-name>
+			<url-pattern>/monitoring</url-pattern>
+		</filter-mapping>
+		<filter-mapping>
+			<filter-name>javamelody</filter-name>
+			<url-pattern>/*</url-pattern>
+			<dispatcher>REQUEST</dispatcher>
+			<dispatcher>ASYNC</dispatcher>
+		</filter-mapping> -->
+		
+		<servlet>
+		    <servlet-name>jsp</servlet-name>
+		    <servlet-class>org.apache.jasper.servlet.JspServlet</servlet-class>
+		
+		     <!-- you can disable page scope listener if you
+		    don't need this function. -->
+		    <init-param>
+		       <param-name>check_page_scope</param-name>
+		       <param-value>true</param-value>
+		    </init-param>
+		   <!--
+		        ENVIRONMENT DEPENDENT: EMAIL
+		        This should be set to true if you want emails sent in the case of an
+		        exception.
+		    -->
+		    <init-param>
+		        <param-name>send_exception_email</param-name>
+		        <param-value>true</param-value>
+		    </init-param>
+		    
+		    <!--
+		        If this is set to true, the required drop downs will always have
+		        and blank item in a required drop down list list.  In the absense
+		        of any other defualts it will be selected when the list is first
+		        presented.
+		    -->
+		    <init-param>
+		        <param-name>require_empty_selection</param-name>
+		        <param-value>true</param-value>
+		    </init-param>
+		    
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        XML translation requires a complete URL.  This is the base of
+		        that URL for this application.
+		        
+		        Other IP: 158.60.140.193
+		    -->
+		    <init-param>
+		        <param-name>http_base</param-name>
+		        <param-value>C:/Program Files (x86)/Apache Software Foundation/Tomcat 9.0/webapps/webgem</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the URL for the reports that will be followed if any of the
+		        reports returned from the URL begins with the bar delimited values
+		        specified in http_report_url_checklist
+		    -->
+		    <init-param>
+		        <param-name>http_report_base</param-name>
+		        <param-value>http://webgroup.tsdet.archway.com:7778/webreports</param-value>
+		    </init-param>
+		    <!--
+		        A list of bar delimited ('|') values that identify an absolute URL vs. a
+		        relative.  If the URL (case insensitive) starts with any of the values
+		        in this list, then the URL is not altered.
+		    -->
+		    <init-param>
+		        <param-name>http_report_url_checklist</param-name>
+		        <param-value>HTTP:|HTTPS:</param-value>
+		    </init-param>
+		    <!--
+		        This should be set to 0 (zero) to get the web gem menu it.
+		        Using other numbers will active the wg_screen_actions version
+		        of the menu used mostly for testing.
+		
+		        WG Menu       227
+		        Calendar Menu 187
+		        Menu Menu     288
+		    -->
+		    <init-param>
+		        <param-name>menu_presentation_id</param-name>
+		        <param-value>0</param-value>
+		    </init-param>
+		    <!--
+				ADDED ON 05/12/2005 TO TAKE ADVANTAGE OF NEW FEATURE
+		        If this is set to true, then a "Refreshing Page" message will appear
+		        when a dependent control is blurred.
+		    -->
+		    <init-param>
+		        <param-name>dependency_change_message</param-name>
+		        <param-value>false</param-value>
+		    </init-param>
+		    <!--
+		        This parameter is to be set to true in production.  If you want
+		        to access any of the Meta Data menus, then you need to set this
+		        to false.  This is usually done in development
+		    -->
+		    <init-param>
+		        <param-name>lock_menu</param-name>
+		        <param-value>false</param-value>
+		    </init-param>
+		    <!--
+		        If this is set to true, then the menu is cached after the first
+		        login screen.  During development however, you may want to see
+		        changes in the menu definition on a real time basis, in which
+		        case it should be set to false.
+		    -->
+		    <init-param>
+		        <param-name>cache_menu</param-name>
+		        <param-value>false</param-value>
+		    </init-param>
+		    <!--
+		        Used by the form library to specify the max character length for
+		        any input text based item except the textarea.
+		    -->
+		    <init-param>
+		        <param-name>max_text_size</param-name>
+		        <param-value>40</param-value>
+		    </init-param>
+		    <!--
+		        This will be used as the default field size for an integer
+		        or WG_WIDGET_TYPE_CODE = 'NUM'.
+		    -->
+		    <init-param>
+		        <param-name>max_int_size</param-name>
+		        <param-value>12</param-value>
+		    </init-param>
+		    <!--
+		        For the textarea parameter
+		        or WG_WIDGET_TYPE_CODE = 'TEXTAREA'.
+		    -->
+		    <init-param>
+		        <param-name>textarea_rows</param-name>
+		        <param-value>5</param-value>
+		    </init-param>
+		    <!--
+		        For the textarea parameter
+		        or WG_WIDGET_TYPE_CODE = 'TEXTAREA'.
+		    -->
+		    <init-param>
+		        <param-name>textarea_cols</param-name>
+		        <param-value>90</param-value>
+		    </init-param>
+		    <!--
+		        This is the default number of rows being returned on a page
+		        for a grid.
+		    -->
+		    <init-param>
+		        <param-name>max_rows_per_page</param-name>
+		        <param-value>20</param-value>
+		    </init-param>
+		    <!--
+		        If this is set to true, the required drop downs will always have
+		        and blank item in a required drop down list list.  In the absense
+		        of any other defualts it will be selected when the list is first
+		        presented.
+		    -->
+		    <init-param>
+		        <param-name>require_empty_selection</param-name>
+		        <param-value>true</param-value>
+		    </init-param>
+		    <!--
+		        This is used to select one of the three methods of presenting pop-ups
+		
+		        1) popup          : This uses the popup.  The advantage, is there are no
+		                            back button issues, the disadvantage is it conflicts with
+		                            a popup blocker.
+		
+		        2) client_forward : This uses the client side method of URL forwarding.
+		                            The advantage is it doesn't get intercepted by by
+		                            the security window as the server_forward method.
+		                            The disadvantage is the 'double back problems'.
+		
+		        3) server_forward : This uses the server forwarding solution which utilizes
+		                            the javax.servlet.http.HttpServletResponse.sendRedirect to
+		                            accomplish the task.  It does not work at all.
+		
+		    -->
+		    <init-param>
+		        <param-name>report_presentation_method</param-name>
+		        <param-value>client_forward</param-value>
+		    </init-param>
+		    <!--
+		        This is the default skin directory from the /skins location, a
+		        subdirectory in the applications root.  There is one for GM and
+		        on for Web Gem.
+		
+		        <param-value>wg_main</param-value> is used for Web GEM.
+		        <param-value>gm_main</param-value> is used for GM.
+		    -->
+		    <init-param>
+		        <param-name>default_skin_dir</param-name>
+		        <param-value>wg_main</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the path from root of the log file.
+		    -->
+		    <init-param>
+		        <param-name>log_property_file</param-name>
+		        <param-value>C:/Program Files (x86)/Apache Software Foundation/Tomcat 9.0/webapps/webgem/config/log4j.configuration</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: JDBC: 
+		        This scope of the URI for the JDBC database connect string.
+		        This will be expanded further using the parameters below.
+		    -->
+		    <init-param>
+		        <param-name>uri</param-name>
+		        <param-value>jdbc:oracle:thin</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: JDBC: 
+		        The database driver.
+		    -->
+		    <init-param>
+		        <param-name>driver</param-name>
+		        <param-value>oracle.jdbc.driver.OracleDriver</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: JDBC: 
+		        The Oracle sid value.  At archway this is egemdev.
+		        <param-value>egemdev</param-value>
+		        <param-value>archwg</param-value>
+		        <param-value>gmdev</param-value>
+		    -->
+		    <init-param>
+		        <param-name>sid</param-name>
+		        <!--<param-value>gmdev</param-value>-->
+				<!-- <param-value>gmprd.world</param-value> -->
+				<param-value>egem</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: JDBC: 
+		        The database server IP address.  At archway this is 158.60.140.79 I think.
+		        <param-value>158.60.140.79</param-value>
+		        <param-value>158.60.140.97</param-value>   ARCH Database
+		        <param-value>10.0.0.27</param-value>       ARCHWG Database
+		        <param-value>158.60.140.84</param-value>   GM Database (archgmdev)
+				<param-value>gmqa</param-value>
+		    -->
+		    <init-param>
+		        <param-name>server</param-name>
+				<!-- <param-value>gmdev</param-value> -->
+				<!-- <param-value>ingrid0.colo2.archway.com</param-value> -->
+				<param-value>10.50.49.90</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: JDBC: 
+		        The database port.  I believe 1521 is the default.
+		    -->
+		    <init-param>
+		        <param-name>port</param-name>
+		        <param-value>1521</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: JDBC: 
+		        The username for the initial logon to the database
+		    -->
+		    <init-param>
+		        <param-name>username</param-name>
+		        <param-value>webapp</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: JDBC: 
+		        The password for the initial logon to the database
+		        <param-value>webapp_oracle</param-value>  GEM Database
+		        <param-value>webapp_oracle</param-value>  ARCHWG database
+		        <param-value>webapp</param-value>         GM DATABASE
+		    -->
+		    <init-param>
+		        <param-name>password</param-name>
+		        <param-value>webapp_oracle</param-value>  <!-- password -->
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        Used this in development to see the applications stack
+		        traces as unknown exceptions are being caught.
+		    -->
+		    <init-param>
+		        <param-name>show_unknown_exceptions</param-name>
+		<!-- GMDEV & GMQA  SETTING <param-value>true</param-value> 
+		 -->  
+		<!-- GMPRD    SETTING <param-value>false</param-value> 
+		 -->    
+		        <param-value>true</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the action ID for the 'Change Password' skin
+		        button.
+		    -->
+		    <init-param>
+		        <param-name>change_password_action_id</param-name>
+		        <param-value>340</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the Presentation ID for the 'Change Password' skin
+		        button.
+		    -->
+		    <init-param>
+		        <param-name>change_password_presentation_id</param-name>
+		        <param-value>282</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This shows the screen ID information when a screen is being displayed.
+		    -->
+		    <init-param>
+		        <param-name>show_page_screen_id</param-name>
+		<!-- GMDEV & GMQA  SETTING <param-value>true</param-value> 
+		 -->  
+		<!-- GMPRD    SETTING <param-value>false</param-value> 
+		 -->  
+		        <param-value>true</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: EMAIL
+		        This should be set to true if you want emails sent in the case of an
+		        exception.
+		    -->
+		    <init-param>
+		        <param-name>send_exception_email</param-name>
+		        <param-value>true</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: EMAIL: 
+		        This is the error email destination.
+		    -->
+		    <init-param>
+		        <param-name>error_email_to</param-name>
+		        <param-value>
+			        krishna_kanth@archway.com
+		        </param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: EMAIL: 
+		        This is the error email's from address.
+		    -->
+		    <init-param>
+		        <param-name>error_email_from</param-name>
+		        <param-value>javawebapps@archway.com</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: EMAIL: 
+		        This is the PORT of the SMTP server that is sending the
+		        error email.
+		    -->
+		    <init-param>
+		        <param-name>smtp_port</param-name>
+		        <param-value>25</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: EMAIL: 
+		        This is the HOST SMTP server that is sending the
+		        error email.
+		    -->
+		    <init-param>
+		        <param-name>smtp_host</param-name>
+		        <param-value>smtp.trade.archway.com</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the subject of the error emails being sent.
+		    -->
+		    <init-param>
+		        <param-name>exception_email_subject</param-name>
+		        <param-value>Tomcat Exception-Local</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        Setting this to true will utilize a datasource instead
+		        of the JDBC connection parameters.  If it is true, then
+		        it will use the next parameter (datasource_name) as the name
+		        of the datasource.
+		
+		        Support for this was not provided at the time of first release.
+		    -->
+		    <init-param>
+		        <param-name>use_datasource</param-name>
+		        <param-value>false</param-value>
+		    </init-param>
+		    <init-param>
+		        <param-name>datasource_name</param-name>
+		        <param-value>jdbc/WebgemDS</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the directory used when uploading any files. (Either nomenclature
+		        or ASN).  It is an absolute directory on the application server.  The directory
+		        should be supplied by Bryan Hunter as per agreement with Dave Neuhauser regarding
+		        ASN and Nomenclature upload images / email notification strategy.
+		    -->
+		    <init-param>
+		        <param-name>upload_dir</param-name>
+		        <param-value>/d/egemdev/</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the directory used when uploading any ASN files. 
+		        It is an absolute directory on the application server.  The directory
+		        should be supplied by Bryan Hunter as per agreement with Dave Neuhauser regarding
+		        ASN upload images / email notification strategy.
+		    -->
+		    <init-param>
+		        <param-name>asn_upload_dir</param-name>
+		        <param-value>/asn</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the the URL from prespective of the application running.  I needs to point
+		        (URL wise) to the same ASN upload directory specified in the above parameter.
+		    -->
+		    <init-param>
+		        <param-name>asn_upload_url</param-name>
+		        <param-value>/fromuser/asn</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the directory used when uploading any Nomenclature files. 
+		        It is an absolute directory on the application server.  The directory
+		        should be supplied by Bryan Hunter as per agreement with Dave Neuhauser regarding
+		        Nomenclature upload images / email notification strategy.
+		        
+		        Below mappings are modified in the server.xml under the docbase for this host.
+		    -->
+		    <init-param>
+		        <param-name>nomn_upload_dir</param-name>
+		        <param-value>/pimages</param-value>
+		    </init-param>
+		    <init-param>
+		        <param-name>nomn_upload_url</param-name>
+		        <param-value>/nomn</param-value>
+		    </init-param>
+		   <init-param>
+		        <param-name>approved_image_dir</param-name>
+		         <param-value>/approved_image</param-value>
+		    </init-param>
+		
+		    <init-param>        
+		        <param-name>approved_docs_dir</param-name>
+		        <param-value>/approved_doc</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        If a client skin will be customized, it must appear in this list.
+		        Each item MUST HAVE a bar delimiter on either side of it.
+		
+		        Note how a single entry needs to have the bar delimiters on either
+		        side of the client number
+		
+		        0 customized skins: <param-value></param-value>
+		        1 customized skins: <param-value>|195|</param-value>
+		        2 or more customized skins: <param-value>|195|2|...|</param-value>
+		    -->
+		    <init-param>
+		        <param-name>custom_skins</param-name>
+		        <param-value>|195|</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        If this is set to true, then a "Refreshing Page" message will appear
+		        when a dependent control is blurred.
+		    -->
+		    <init-param>
+		        <param-name>dependency_change_message</param-name>
+		        <param-value>false</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        Should we include the base menu in breadcrumbs?
+		        If the base menu is not locked, then this could be different
+		        then the skins base menu.  That is why you would want it.
+		    -->
+		    <init-param>
+		        <param-name>breadcrumb_base_menu</param-name>
+		        <param-value>true</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the ASN / Nomenclature email to address as per agreement 
+		        with Dave Neuhauser regarding
+		        ASN and Nomenclature upload images / email notification strategy.
+		        <param-value>David_Neuhauser@archway.com</param-value>
+		    -->
+		    <init-param>
+		        <param-name>asn_images_email_to</param-name>
+		        <param-value>krishna_kanth@archway.com</param-value>
+		    </init-param>
+		    <!--
+		        ENVIRONMENT DEPENDENT: 
+		        This is the ASN / Nomenclature email subject as per agreement 
+		        with Dave Neuhauser regarding
+		        ASN and Nomenclature upload images / email notification strategy.
+		    -->
+		    <init-param>
+		        <param-name>asn_images_email_subject</param-name>
+		        <param-value>Here is some ASN images content</param-value>
+		    </init-param>
+		    <load-on-startup>1</load-on-startup>
+		</servlet>
+		
+		<servlet>
+		   <servlet-name>rmi</servlet-name>
+		   <servlet-class>com.evermind.server.rmi.RMIHttpTunnelServlet</servlet-class>
+		</servlet>
+		<!-- <listener>
+			<listener-class>
+				net.bull.javamelody.SessionListener
+			</listener-class>
+		</listener> -->
+		
+		<filter>
+			<filter-name>LoginFilter</filter-name>
+			<filter-class>
+				com.wds.action.LoginFilter
+			</filter-class>
+		</filter>
+		<filter-mapping>
+			<filter-name>LoginFilter</filter-name>
+			<url-pattern>*.jsp</url-pattern>
+		</filter-mapping>
+		
+		<filter>
+		    <filter-name>imagesCache</filter-name>
+		    <filter-class>com.samaxes.filter.CacheFilter</filter-class>
+		    <init-param>
+		        <param-name>static</param-name>
+		        <param-value>true</param-value>
+		    </init-param>
+		    <init-param>
+		        <param-name>expirationTime</param-name>
+		        <param-value>2592000</param-value>
+		    </init-param>
+		</filter>
+		<filter>
+		    <filter-name>cssCache</filter-name>
+		    <filter-class>com.samaxes.filter.CacheFilter</filter-class>
+		    <init-param>
+		        <param-name>expirationTime</param-name>
+		        <param-value>604800</param-value>
+		    </init-param>
+		</filter>
+		<filter>
+		    <filter-name>jsCache</filter-name>
+		    <filter-class>com.samaxes.filter.CacheFilter</filter-class>
+		    <init-param>
+		        <param-name>private</param-name>
+		        <param-value>true</param-value>
+		    </init-param>
+		    <init-param>
+		        <param-name>expirationTime</param-name>
+		        <param-value>216000</param-value>
+		    </init-param>
+		</filter>
+		<filter-mapping>
+		    <filter-name>cssCache</filter-name>
+		    <url-pattern>*.css</url-pattern>
+		    <url-pattern>/skins/*</url-pattern>
+		</filter-mapping>
+		 
+		<filter-mapping>
+		    <filter-name>jsCache</filter-name>
+		    <url-pattern>*.js</url-pattern>
+		    <url-pattern>/csjs/*</url-pattern>
+		</filter-mapping>
+		 
+		<filter-mapping>
+		    <filter-name>imagesCache</filter-name>
+		    <url-pattern>*.png</url-pattern>
+		    <url-pattern>*.gif</url-pattern>
+		    <url-pattern>*.jpg</url-pattern>
+		    <url-pattern>/skins/*</url-pattern>
+		</filter-mapping>
+		
+		<servlet>
+			<servlet-name>ReportPassThroughServlet</servlet-name>
+			<display-name>WebGemLink</display-name>
+			<description>Provides a pass through from new WebGem to old web gem reports</description>
+			<servlet-class>com.wds.action.ReportPassThroughServlet</servlet-class>
+		</servlet>
+	
+		<!-- Access For Monitoring -->
+		<!-- <login-config>
+			<auth-method>BASIC</auth-method>
+			<realm-name>Monitoring</realm-name>
+		</login-config>
+		<security-role>
+			<role-name>monitoring</role-name>
+		</security-role>
+		<security-constraint>
+			<web-resource-collection>
+				<web-resource-name>Monitoring</web-resource-name>
+				<url-pattern>/monitoring</url-pattern>
+			</web-resource-collection>
+			<auth-constraint>
+				<role-name>monitoring</role-name>
+			</auth-constraint>
+		</security-constraint> -->
+		
+		<!-- Health Check -->
+		<servlet>
+		    <servlet-name>HealthCheck</servlet-name>
+		    <servlet-class>com.wds.action.HealthCheck</servlet-class>
+		</servlet>
+		<servlet-mapping>
+		    <servlet-name>HealthCheck</servlet-name>
+		    <url-pattern>/Health</url-pattern>
+		</servlet-mapping>
+		
+		<servlet-mapping>
+		   <servlet-name>jsp</servlet-name>
+		   <url-pattern>*.jsp</url-pattern>
+		</servlet-mapping>
+		<servlet-mapping>
+		   <servlet-name>jsp</servlet-name>
+		   <url-pattern>*.JSP</url-pattern>
+		</servlet-mapping>
+		<servlet-mapping>
+		   <servlet-name>jsp</servlet-name>
+		   <url-pattern>*.jspx</url-pattern>
+		</servlet-mapping>
+   
+		<session-config>
+			<session-timeout>30</session-timeout>
+		</session-config>
+   
+   		<welcome-file-list>
+	   		<welcome-file>logon.jsp</welcome-file>
+   		</welcome-file-list>
+		
+</web-app>

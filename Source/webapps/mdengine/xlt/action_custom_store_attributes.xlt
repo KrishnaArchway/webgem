@@ -1,0 +1,995 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:variable name="number_of_extra"      select="'4'"/>
+
+    <xsl:variable name="box_height"           select="'472'"/>
+    <xsl:variable name="mult_list_height"     select="'82px'"/>
+    <xsl:variable name="select_null_val"      select="'-null-'"/>
+
+    <!--
+        Use these values for testing the HTTP base object.
+    <xsl:variable name="debug"            select="/bp_page_data/@debug"/>
+    <xsl:variable name="http_base"        select="'http://10.0.1.18:8080/mdengine_dave/'"/>
+    <xsl:variable name="image_base"       select="'http://10.0.1.18:8080/mdengine_dave/'"/>
+    <xsl:variable name="multiple_values"  select="'Y'"/>
+        Use these in production
+    <xsl:variable name="debug"            select="/bp_page_data/@debug"/>
+    <xsl:variable name="http_base"        select="''"/>
+    <xsl:variable name="image_base"       select="''"/>
+    <xsl:variable name="multiple_values"  select="/bp_page_data/@select_multiple_flag"/>
+    -->
+    <xsl:variable name="debug"            select="'0'"/>
+    <xsl:variable name="http_base"        select="''"/>
+    <xsl:variable name="image_base"       select="''"/>
+    <xsl:variable name="multiple_values"  select="/bp_page_data/@select_multiple_flag"/>
+    
+    <xsl:include href="action_custom_store_base.xlt"/>    
+
+    <!-- ======================================================================
+    | Root Template
+    ======================================================================= --> 
+    <xsl:template match="/">
+        <xsl:if test="$debug = '1'"><h1>/</h1></xsl:if>
+        <xsl:apply-templates select="/bp_page_data"/>
+    </xsl:template>
+ 
+    <!-- ======================================================================
+    | Root Node Template
+    ======================================================================= --> 
+    <xsl:template match="/bp_page_data">
+        <xsl:if test="$debug = '1'"><h1>/bp_page_data</h1></xsl:if>
+        <script language="JavaScript" src="{$http_base}csjs/client.js"><b></b></script>
+        <script language="JavaScript" src="{$http_base}csjs/wds_dhtml.js"><b></b></script>
+        <script language="JavaScript" src="{$http_base}csjs/action_custom_store_attributes.js"><b></b></script>
+        <link rel="stylesheet" type="text/css" href="{$http_base}skins/wg_main/gemstyles.css"/>
+        <style type="text/css">
+        .input-box-style
+        , .input-box-style input
+        {
+            margin:                     0;
+            border:                     0;
+            font-family:                Arial;
+            font-size:                  7pt;
+            border:                     1px solid #888888
+                                        1px solid #222222
+                                        1px solid #222222
+                                        1px solid #888888;
+        }
+        .main-table-design input
+        {
+            /*
+            font-family:                Courier;
+            */
+            font-size:                  8pt;
+            padding:                    0px;
+            margin:                     0px;
+            /*
+            border:                     1px solid black;
+            */
+        }
+        .main-table-design th
+        , .main-table-design td
+        {
+            font-family:                'Arial';
+            font-size:                  8pt;
+            padding:                    0px 3px 0px 3px;
+            white-space:                nowrap;
+            /*
+            border:                     1px solid black;
+            */
+        }
+        .main-table-design th
+        {
+        	background-color :          #7a89a0;
+        	border-left :               2px solid #9cabc2;
+        	border-top :                2px solid #9cabc2;
+        	border-right:               2px solid #586780;
+        	border-bottom :             2px solid #586780;
+            color:                      white;
+        }
+        .main-table-design td
+        {
+            margin:                     0px;
+            /*
+            border:                     1px solid black;
+            */
+        }
+        .top-border-black
+        {
+            border-top:                 2px solid black;
+        }
+        .top-border-gray
+        {
+            border-top:                 2px solid #CBCBCB;
+        }
+        .invisible-border
+        {
+            border-top:                 2px solid white;
+        }
+        .profile-title
+        {
+            text-align:                 left;
+            font-family:                Arial;
+            font-size:                  12pt;
+            font-weight:                bold;
+            background-color:           #FFCC66;
+            padding:                    3px 20px 3px 20px;
+        }
+        .bps-scroll-rectangle
+        {
+            height:              <xsl:value-of select="$box_height"/>px; /* This must be in sync with grid_height variable in style sheets */
+        }
+        .bps-scroll-box
+        {
+            overflow:            auto;
+            empty-cells:         show; 
+        }
+        .bps-display-matrix
+        , .bps-display-matrix table
+        , .bps-display-matrix tr
+        , .bps-display-matrix td
+        , .bps-display-matrix th
+        {
+            font-size:                  8pt;
+            font-family:                Arial;
+        }
+        .bp-list-table
+        , .bp_list-box
+        {
+            height:                     <xsl:value-of select="$mult_list_height"/>; /* This must be in sync with f_MaxHeight in com.wds.html.wds_cb_values */
+        }
+        .bp-list-box
+        {
+            overflow:                   auto;
+            empty-cells:                show; 
+        	border:                     1px solid #AAAAAA
+        						        1px solid #666666
+        						        1px solid #666666
+        						        1px solid #AAAAAA;
+        	color:                      black;
+        	white-space:                nowrap;
+        }
+        .bp-list-cell-info
+        {
+            font-size:                  8pt;
+            font-family:                'Arial';
+            width:                      150px;
+        }
+        .bps-display-matrix td
+        {
+            padding:                    0px 4px 0px 4px;
+        }
+        .middle-cell-border
+        , .left-cell-border
+        , .right-cell-border
+        {
+            border-top:                 1px solid black;
+            border-bottom:              1px solid black;
+        }
+        .middle-cell-border
+        {
+            border-left:                1px solid lightGray;
+            border-right:               1px solid lightGray;
+        }
+        .left-cell-border
+        {
+            border-left:                2px solid black;
+            border-right:               1px solid lightGray;
+        }
+        .right-cell-border
+        {
+            border-left:                1px solid lightGray;
+            border-right:               2px solid black;
+        }
+        .null-table-size
+        {
+            padding:                    0px;
+            margin:                     0px;
+        }
+        .small-text
+        {
+            font-size:                  8pt;
+            font-family:                Arial;
+        }
+        </style>
+        <script language="JavaScript">
+        var g_iNumBpsPerPage    = <xsl:value-of select="/bp_page_data/@page_size"/>;
+        var g_iNumBpsTotal      = <xsl:value-of select="/bp_page_data/@TOTAL_NUM_BPS"/>;
+        var g_iNumBpsShown      = <xsl:value-of select="/bp_page_data/@bps_shown"/>;
+        var g_DataType          = '<xsl:value-of select="/bp_page_data/@category_datatype"/>';
+        var g_AttrID            = '<xsl:value-of select="/bp_page_data/@ATTRIBUTE_ID"/>';
+        var g_PtnrID            = '<xsl:value-of select="/bp_page_data/@PARTNER_ID"/>';
+        var g_StatID            = '<xsl:value-of select="/bp_page_data/@STATE_ID"/>';
+        var g_SortID            = '<xsl:value-of select="/bp_page_data/@SORT_BY"/>';
+        var g_Status            = '<xsl:value-of select="/bp_page_data/@STATUS"/>';
+        var g_elems             = new Array ();
+        </script>
+        <xsl:if test="$debug = '1'">
+            <xsl:value-of select="$cr"/>
+            <table cellpadding="0" border="0">
+                <tr><th>page_size         </th><td><xsl:value-of select="/bp_page_data/@page_size"/>         </td></tr>
+                <tr><th>TOTAL_NUM_BPS     </th><td><xsl:value-of select="/bp_page_data/@TOTAL_NUM_BPS"/>     </td></tr>
+                <tr><th>bps_shown         </th><td><xsl:value-of select="/bp_page_data/@bps_shown"/>         </td></tr>
+            </table>
+            <xsl:value-of select="$cr"/>
+        </xsl:if>
+
+        <xsl:apply-templates select="data"/>
+
+        <!-- The Header -->
+        <span class="main-table-design">
+        <form name="head_form" action="" method="POST">
+            <table class="null-table-size" cellspacing="0" border="0">
+            <xsl:value-of select="$cr"/>
+            <tr>
+                <xsl:value-of select="$cr"/>
+                <td>
+                <xsl:value-of select="$cr"/>
+                    <table class="null-table-size" cellspacing="0">
+                    <xsl:value-of select="$cr"/>
+                        <xsl:apply-templates select="bps/wds_xml_query/cols">
+                            <xsl:with-param name="top_item" select="'Y'"/>
+                        </xsl:apply-templates>
+                        <xsl:value-of select="$cr"/>
+                        <xsl:apply-templates select="bps/wds_xml_query/rows/row[ 1]">
+                            <xsl:with-param name="top_item" select="'Y'"/>
+                            <xsl:with-param name="form_elem_name1"  select="'V_BP_CAT_APP_'"/>
+                            <xsl:with-param name="form_elem_name2"  select="'V_BP_SCH_EFFD_APP_'"/>
+                            <xsl:with-param name="form_elem_name3"  select="'V_BP_SCH_CAT_APP_'"/>
+                            <xsl:with-param name="bp_id_name"       select="'V_BP_NO_ID_'"/>
+                        </xsl:apply-templates>
+                        <xsl:value-of select="$cr"/>
+                    </table>
+                    <xsl:value-of select="$cr"/>
+                </td>
+                <xsl:value-of select="$cr"/>
+                <td valign="center">
+                    <xsl:value-of select="$cr"/>
+                    <table class="null-table-size" cellspacing="0">
+                    <xsl:value-of select="$cr"/>
+                    <tr><td>
+                        <xsl:value-of select="$cr"/>
+                        <div class="link-button">
+                        <a href="#" onClick="applyAll( document.head_form, 'current'); return false;">** Apply Current</a>
+                        </div>
+                        <xsl:value-of select="$cr"/>
+                    </td></tr><tr><td>
+                    <xsl:value-of select="$cr"/>
+                        <div class="link-button">
+                        <a href="#" onClick="applyAll( document.head_form, 'future'); return false;">** Apply Future</a>
+                        </div>
+                        <xsl:value-of select="$cr"/>
+                    </td></tr>
+                    <xsl:value-of select="$cr"/>
+                    </table>
+                    <xsl:value-of select="$cr"/>
+                </td>
+                <xsl:value-of select="$cr"/>
+                <td>
+                <xsl:value-of select="$cr"/>
+                    <div class="link-button">
+                    <a href="#" onClick="applyAll( document.head_form); return false;">** Apply All</a>
+                    </div>
+                    <xsl:value-of select="$cr"/>
+                </td>
+                <xsl:value-of select="$cr"/>
+            </tr>                    
+            <xsl:value-of select="$cr"/>
+            </table>
+            <xsl:value-of select="$cr"/>
+            
+            <div class="small-text">
+            <ol>
+                <li>The "Eff. Date" and the column to the right are <em>future</em> values.
+                    They are scheduled to change on a date specified in "Eff. Date".<br/>The "Value(s)"
+                    column contains  <em>current</em> system values.
+                </li>
+                <li>If the values in either the future or current section are blank, then the
+                    associated records will be deleted.</li>
+                <li>** Pressing the above <b>Apply</b> links will <b>apply the changes specified
+                    to all <xsl:value-of select="number( /bp_page_data/@TOTAL_NUM_BPS)"/> records</b>.
+                </li>
+                <xsl:if test="$multiple_values = 'Y'">
+                <li>The items values with a wand <img src="{$image_base}images/want.jpg" alt="This will create a new item" border="0"/>
+                <xsl:value-of select="$nb"/>
+                next to them indicates new values.
+                </li>
+                </xsl:if>
+            </ol>
+            </div>
+
+        </form>
+        </span>
+        <xsl:value-of select="$cr"/>
+        
+        <xsl:if test="debug='1'"><p>Between forms</p></xsl:if>
+        <xsl:value-of select="$cr"/>
+
+        <form name="main_form" action="" method="POST">
+            <xsl:value-of select="$cr"/>
+
+            <span class="main-table-design">
+            <xsl:value-of select="$cr"/>
+            <table class="bps-scroll-rectangle" style="height: {$box_height}"><tr><td>
+            <xsl:value-of select="$cr"/>
+            <div class="bps-scroll-box" style="height: {$box_height}; border: 2px solid black;">
+            <xsl:value-of select="$cr"/>
+            <table cellspacing="0">
+                <xsl:value-of select="$cr"/>
+                <xsl:apply-templates select="bps/wds_xml_query/cols">
+                    <xsl:with-param name="top_item" select="'N'"/>
+                </xsl:apply-templates>
+                <xsl:value-of select="$cr"/>
+                <xsl:apply-templates select="bps/wds_xml_query/rows"/>
+            </table>
+            <xsl:value-of select="$cr"/>
+            </div>
+            <xsl:value-of select="$cr"/>
+            </td></tr></table>
+            <xsl:value-of select="$cr"/>
+            </span>
+            <xsl:value-of select="$cr"/>
+
+            <xsl:call-template name="table-footer"/>
+
+        </form>
+        <xsl:value-of select="$cr"/>
+
+    </xsl:template>
+ 
+    <!-- ======================================================================
+    | bp_page_data/data
+    ======================================================================= --> 
+    <xsl:template match="bp_page_data/data">
+        <xsl:if test="$debug = '1'"><h1>Found bp_page_data/data</h1></xsl:if>
+        <h4><xsl:value-of select="category_name[ 1]"/></h4>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | bp_page_data/bps/wds_xml_query/cols
+    ======================================================================= --> 
+    <xsl:template match="bp_page_data/bps/wds_xml_query/cols">
+        <xsl:param name="top_item"/>
+        <xsl:if test="$top_item = ''"><h1>In bp_page_data/bps/wds_xml_query/cols, top_item cannot be blank</h1></xsl:if>
+        <tr>        
+            <xsl:if test="$top_item = 'N'">
+                <th><xsl:text></xsl:text></th>
+                <th>Store</th>
+                <th>State, City</th>
+                <th>Ranking</th>
+                <th>Frequency</th>
+            </xsl:if>
+            <th>Value(s)</th>
+            <th>Eff. Date</th>
+            <th>Future Value(s)</th>
+        </tr>        
+    </xsl:template>
+
+    <!-- ======================================================================
+    | bp_page_data/bps/wds_xml_query/rows
+    ======================================================================= --> 
+    <xsl:template match="bp_page_data/bps/wds_xml_query/rows">
+        <xsl:apply-templates select="row"/>
+    </xsl:template>
+    
+    <!-- ======================================================================
+    | bp_page_data/bps/wds_xml_query/rows/row
+    ======================================================================= --> 
+    <xsl:template match="bp_page_data/bps/wds_xml_query/rows/row">
+        <xsl:param name="top_item" select="'N'"/>
+
+        <xsl:param name="form_elem_name1"  select="'V_BP_CAT_VAL_'"/>
+        <xsl:param name="form_elem_name2"  select="'V_BP_SCH_EFFD_VAL_'"/>
+        <xsl:param name="form_elem_name3"  select="'V_BP_SCH_CAT_VAL_'"/>
+        <xsl:param name="bp_id_name"       select="'V_BP_ID_'"/>
+
+        <xsl:if test="$top_item = ''"><h1>In bp_page_data/bps/wds_xml_query/rows/row, top_item cannot be blank</h1></xsl:if>
+
+        <xsl:variable name="bp_id" select="col[ 1]"/>
+        
+        <tr>
+            <input type="hidden" name="{concat( $bp_id_name, position())}" value="{$bp_id}"/>
+            <xsl:value-of select="$cr"/>
+
+            <xsl:if test="$top_item = 'N'">
+                <!-- Position -->
+                <th>
+                    <xsl:if test="$debug = '1'">BP_ID <xsl:value-of select="$bp_id"/><br/></xsl:if>
+                    <xsl:value-of select="position()"/>
+                </th>
+                <!-- Store -->
+                <td class="left-cell-border">
+                    <xsl:value-of select="col[ 2]"/>
+                </td>
+                <xsl:value-of select="$cr"/>
+                <!-- City, State -->
+                <td class="middle-cell-border">
+                    <xsl:value-of select="col[ 4]"/>, <xsl:value-of select="col[ 3]"/>
+                </td>
+                <xsl:value-of select="$cr"/>
+                <!-- Ranking -->
+                <td align="center" class="middle-cell-border">
+                    <xsl:value-of select="col[ 6]"/>
+                </td>
+                <xsl:value-of select="$cr"/>
+                <!-- Frequency -->
+                <td align="center" class="middle-cell-border">
+                    <xsl:value-of select="col[ 7]"/>
+                </td>
+                <xsl:value-of select="$cr"/>
+            </xsl:if>
+            <xsl:choose>
+                <xsl:when test="$top_item = 'Y'">
+                    <xsl:call-template name="form-element-cells">
+                        <xsl:with-param name="bp_id" select="'0'"/>
+                        <xsl:with-param name="form_elem_name1"  select="$form_elem_name1"/>
+                        <xsl:with-param name="form_elem_name2"  select="$form_elem_name2"/>
+                        <xsl:with-param name="form_elem_name3"  select="$form_elem_name3"/>
+                        <xsl:with-param name="bp_id_name"       select="$bp_id_name"/>
+                        <xsl:with-param name="top_item"         select="$top_item"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:call-template name="form-element-cells">
+                        <xsl:with-param name="bp_id" select="$bp_id"/>
+                        <xsl:with-param name="form_elem_name1"  select="$form_elem_name1"/>
+                        <xsl:with-param name="form_elem_name2"  select="$form_elem_name2"/>
+                        <xsl:with-param name="form_elem_name3"  select="$form_elem_name3"/>
+                        <xsl:with-param name="bp_id_name"       select="$bp_id_name"/>
+                        <xsl:with-param name="top_item"         select="$top_item"/>
+                    </xsl:call-template>
+                </xsl:otherwise>
+            </xsl:choose>
+        </tr>
+        <xsl:value-of select="$cr"/>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | /bp_page_data/valid_values/wds_xml_query/rows/row
+    ======================================================================= --> 
+    <xsl:template name="form-element-cells">
+        <xsl:param name="top_item"/>
+        <xsl:param name="bp_id"/>
+        <xsl:param name="form_elem_name1"/>
+        <xsl:param name="form_elem_name2"/>
+        <xsl:param name="form_elem_name3"/>
+        <xsl:param name="bp_id_name"/>
+
+        <xsl:if test="$top_item = ''"><h1>In form-element-cells, top_item cannot be blank</h1></xsl:if>
+
+        <!-- Value -->
+        <td class="middle-cell-border">
+        <xsl:value-of select="$cr"/>
+            <xsl:if test="$debug = '1'">Values Cell <xsl:value-of select="$bp_id"/><br/></xsl:if>
+            <xsl:variable name="bp_values"          select="/bp_page_data/bpart_attributes/wds_xml_query/rows/row[ @BUSINESS_PARTNER_ID = $bp_id]"/>
+            <xsl:variable name="chg_bp_values"      select="/bp_page_data/chg_value/wds_xml_query/rows/row[ @business_partner_id = $bp_id]"/>
+            <xsl:call-template name="create-values-widgets">
+                <xsl:with-param name="row_position"   select="position()"/>
+                <xsl:with-param name="bp_values"      select="$bp_values"/>
+                <xsl:with-param name="chg_bp_values"  select="$chg_bp_values"/>
+                <xsl:with-param name="bp_id"          select="$bp_id"/>
+                <xsl:with-param name="form_elem_name" select="$form_elem_name1"/>
+                <xsl:with-param name="bp_id_name"     select="$bp_id_name"/>
+            </xsl:call-template>
+        </td>
+        <xsl:value-of select="$cr"/>
+        <!-- Eff. Date -->
+        <td nowrap="nowrap" class="middle-cell-border">
+        <xsl:value-of select="$cr"/>
+            <xsl:if test="$debug = '1'">Eff. Date<br/></xsl:if>
+            <xsl:variable name="effd_values"        select="/bp_page_data/bps/wds_xml_query/rows/row[ (@BUSINESS_PARTNER_ID = $bp_id) and (@AOL_SCHEDULING_ID != '0')]"/>
+            <xsl:variable name="chg_effd_values"    select="/bp_page_data/chg_effd/wds_xml_query/rows/row[ @business_partner_id = $bp_id]"/>
+            <xsl:call-template name="create-effd">
+                <xsl:with-param name="top_item"         select="$top_item"/>
+                <xsl:with-param name="row_position"     select="position()"/>
+                <xsl:with-param name="effd_values"      select="$effd_values"/>
+                <xsl:with-param name="chg_effd_values"  select="$chg_effd_values"/>
+                <xsl:with-param name="bp_id"            select="$bp_id"/>
+                <xsl:with-param name="form_elem_name"   select="$form_elem_name2"/>
+                <xsl:with-param name="bp_id_name"       select="$bp_id_name"/>
+            </xsl:call-template>
+        </td>
+        <xsl:value-of select="$cr"/>
+        <!-- Future Value -->
+        <td class="right-cell-border">
+        <xsl:value-of select="$cr"/>
+            <xsl:if test="$debug = '1'">Future Value<br/></xsl:if>
+            <xsl:variable name="sch_values"         select="/bp_page_data/scheduled_values/wds_xml_query/rows/row[ @BUSINESS_PARTNER_ID = $bp_id]"/>
+            <xsl:variable name="chg_sch_values"     select="/bp_page_data/sch_chg_value/wds_xml_query/rows/row[ @business_partner_id = $bp_id]"/>
+            <xsl:call-template name="create-sch-values-widgets">
+                <xsl:with-param name="row_position"    select="position()"/>
+                <xsl:with-param name="sch_values"      select="$sch_values"/>
+                <xsl:with-param name="chg_sch_values"  select="$chg_sch_values"/>
+                <xsl:with-param name="bp_id"           select="$bp_id"/>
+                <xsl:with-param name="form_elem_name"  select="$form_elem_name3"/>
+                <xsl:with-param name="bp_id_name"      select="$bp_id_name"/>
+            </xsl:call-template>
+        </td>
+        <xsl:value-of select="$cr"/>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | /bp_page_data/valid_values/wds_xml_query/rows/row
+    ======================================================================= --> 
+    <xsl:template match="/bp_page_data/valid_values/wds_xml_query/rows/row">
+        <xsl:param name="val"/>
+        <xsl:choose>
+            <xsl:when test="$val = col[ 1]">
+                <option value="{$val}" selected="selected"><xsl:value-of select="col[ 2]"/></option>
+                <xsl:value-of select="$tcr"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:variable name="this_val" select="col[ 1]"/>
+                <option value="{$this_val}"><xsl:value-of select="col[ 2]"/></option>
+                <xsl:value-of select="$tcr"/>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | add-extra-rows
+    ======================================================================= --> 
+    <xsl:template name="add-extra-rows">
+        <xsl:param name="new_row_num"/>
+        <xsl:param name="name"/>
+        <xsl:param name="row_position"/>
+        <xsl:param name="form_elem_name"/>
+        <xsl:param name="chg_bp_values"/>
+    <tr><td>
+    <xsl:value-of select="$cr"/>
+
+        <xsl:variable name="new_counter"   select="number( $new_row_num) - 1"/>
+        <xsl:variable name="id"            select="concat( 'N', $new_row_num)"/>
+        <xsl:variable name="pers_new_val"  select="$chg_bp_values[ @id = $id]"/>
+        <xsl:variable name="disp_number"   select="number( $number_of_extra) - number( $new_row_num) + 1"/>
+        
+        <xsl:choose>
+            <xsl:when test="count( $pers_new_val) = 0">
+                <xsl:call-template name="create-widget">
+                    <xsl:with-param name="name"          select="$form_elem_name"/>
+                    <xsl:with-param name="id"            select="concat( 'N', $disp_number)"/>
+                    <xsl:with-param name="val"           select="''"/>
+                    <xsl:with-param name="row_position"  select="$row_position"/>
+                </xsl:call-template>
+                <xsl:value-of select="$cr"/>
+            </xsl:when>
+        </xsl:choose>
+      
+        <xsl:if test="number( $new_counter) &gt; 0">
+            <xsl:call-template name="add-extra-rows">
+                <xsl:with-param name="new_row_num"     select="$new_counter"/>
+                <xsl:with-param name="name"            select="name"/>
+                <xsl:with-param name="row_position"    select="$row_position"/>
+                <xsl:with-param name="form_elem_name"  select="$form_elem_name"/>
+                <xsl:with-param name="chg_bp_values"   select="$chg_bp_values"/>
+            </xsl:call-template>
+                <xsl:value-of select="$cr"/>
+        </xsl:if>
+    </td></tr>
+    <xsl:value-of select="$cr"/>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | create-values-widgets
+    ======================================================================= --> 
+    <xsl:template name="create-values-widgets">
+        <xsl:param name="row_position"/>
+        <xsl:param name="bp_values"/>
+        <xsl:param name="chg_bp_values"/>
+        <xsl:param name="bp_id"/>
+        <xsl:param name="form_elem_name"/>
+        <xsl:param name="bp_id_name"/>
+
+        <xsl:call-template name="create-hidden-count">
+            <xsl:with-param name="form_elem_name" select="$form_elem_name"/>
+            <xsl:with-param name="bp_values"      select="$bp_values"/>
+            <xsl:with-param name="chg_bp_values"  select="$chg_bp_values"/>
+            <xsl:with-param name="row_position"   select="$row_position"/>
+            <xsl:with-param name="bp_id"          select="$bp_id"/>
+            <xsl:with-param name="bp_id_name"     select="$bp_id_name"/>
+        </xsl:call-template>
+
+        <xsl:if test="$debug = '1'">
+            <xsl:text>create-values-widgets </xsl:text>
+            <xsl:value-of select="$row_position"/>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="count( $bp_values)"/>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="count( $chg_bp_values)"/>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="$bp_id"/>
+            <br/>
+            <xsl:value-of select="$cr"/>
+        </xsl:if>
+
+        <xsl:choose>
+            <xsl:when test="$multiple_values = 'Y'">
+                <table class="bp-list-table" style="height: {$mult_list_height};"><tr><td>
+                <xsl:value-of select="$cr"/>
+                <div class="bp-list-box" style="height: {$mult_list_height};">
+                <xsl:value-of select="$cr"/>
+                <div class="bp-list-cell-info">
+                <xsl:value-of select="$cr"/>
+
+                    <xsl:call-template name="create-value-widgets">
+                        <xsl:with-param name="chg_bp_values"   select="$chg_bp_values"/>
+                        <xsl:with-param name="bp_values"       select="$bp_values"/>
+                        <xsl:with-param name="row_position"    select="$row_position"/>
+                        <xsl:with-param name="form_elem_name"  select="$form_elem_name"/>
+                    </xsl:call-template>
+        
+                </div>
+                <xsl:value-of select="$cr"/>
+                </div>
+                <xsl:value-of select="$cr"/>
+                </td></tr></table>
+                <xsl:value-of select="$cr"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:call-template name="create-value-widgets">
+                    <xsl:with-param name="chg_bp_values"   select="$chg_bp_values"/>
+                    <xsl:with-param name="bp_values"       select="$bp_values"/>
+                    <xsl:with-param name="row_position"    select="$row_position"/>
+                    <xsl:with-param name="form_elem_name"  select="$form_elem_name"/>
+                </xsl:call-template>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    
+    <!-- ======================================================================
+    | create-value-widgets
+    ======================================================================= --> 
+    <xsl:template name="create-value-widgets">
+        <xsl:param name="chg_bp_values"/>
+        <xsl:param name="bp_values"/>
+        <xsl:param name="row_position"/>
+        <xsl:param name="form_elem_name"/>
+
+        <xsl:param name="map_vals_col1" select="1"/>
+        <xsl:param name="map_vals_col2" select="7"/>
+        <xsl:param name="map_chgs_col1" select="4"/>
+        <xsl:param name="map_chgs_col2" select="6"/>
+
+        <table cellspacing="0" border="0">
+        <xsl:value-of select="$cr"/>
+        
+        <xsl:if test="$debug = '1'"><tr><td>before bp_values</td></tr></xsl:if>
+        <xsl:for-each select="$bp_values">
+        <tr><td>
+        <xsl:value-of select="$cr"/>
+            <xsl:variable name="id"  select="col[ $map_vals_col1]"/>
+            <xsl:variable name="val" select="col[ $map_vals_col2]"/>
+            <xsl:if test="$debug = '1'">create-values-widgets: bp_values: <xsl:value-of select="$id"/><br/></xsl:if>
+            <xsl:if test="count( $chg_bp_values[ @id = $id]) = 0">
+                <xsl:if test="$debug = '1'">create-values-widgets: have values</xsl:if>
+                <xsl:call-template name="create-widget">
+                    <xsl:with-param name="name"          select="$form_elem_name"/>
+                    <xsl:with-param name="id"            select="$id"/>
+                    <xsl:with-param name="val"           select="$val"/>
+                    <xsl:with-param name="row_position"  select="$row_position"/>
+                </xsl:call-template>
+            </xsl:if>
+        </td></tr>
+        <xsl:value-of select="$cr"/>
+        </xsl:for-each>
+
+        <xsl:if test="$debug = '1'"><tr><td>chg_bp_values</td></tr></xsl:if>
+        <xsl:for-each select="$chg_bp_values">
+        <tr><td>
+            <xsl:variable name="id"  select="col[ $map_chgs_col1]"/>
+            <xsl:variable name="val" select="col[ $map_chgs_col2]"/>
+            <xsl:if test="$debug = '1'">create-values-widgets: chg_bp_values: <xsl:value-of select="$id"/><br/></xsl:if>
+            <xsl:call-template name="create-widget">
+                <xsl:with-param name="name"          select="$form_elem_name"/>
+                <xsl:with-param name="id"            select="$id"/>
+                <xsl:with-param name="val"           select="$val"/>
+                <xsl:with-param name="row_position"  select="$row_position"/>
+            </xsl:call-template>
+        </td></tr>
+        <xsl:value-of select="$cr"/>
+        </xsl:for-each>
+        <xsl:choose>
+            <xsl:when test="$multiple_values = 'Y'">
+                <xsl:if test="$debug = '1'"><tr><td>create-values-widgets: multiple_values</td></tr></xsl:if>
+                <xsl:call-template name="add-extra-rows">
+                    <xsl:with-param name="new_row_num"     select="$number_of_extra"/>
+                    <xsl:with-param name="name"            select="$form_elem_name"/>
+                    <xsl:with-param name="row_position"    select="$row_position"/>
+                    <xsl:with-param name="form_elem_name"  select="$form_elem_name"/>
+                    <xsl:with-param name="chg_bp_values"   select="$chg_bp_values"/>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:when test="(count( $chg_bp_values) = 0) and (count( $bp_values) = 0)">
+            <tr><td>
+            <xsl:value-of select="$cr"/>
+                <xsl:if test="$debug = '1'">create-values-widgets: nothing else: 0<br/></xsl:if>
+                <xsl:call-template name="create-widget">
+                    <xsl:with-param name="name"          select="$form_elem_name"/>
+                    <xsl:with-param name="id"            select="'0'"/>
+                    <xsl:with-param name="val"           select="''"/>
+                    <xsl:with-param name="row_position"  select="$row_position"/>
+                </xsl:call-template>
+                <xsl:value-of select="$cr"/>
+            </td></tr>
+            <xsl:value-of select="$cr"/>
+            </xsl:when>
+        </xsl:choose>
+        
+        </table>
+        <xsl:value-of select="$cr"/>
+
+    </xsl:template>
+    
+    <!-- ======================================================================
+    | create-sch-values-widgets
+    ======================================================================= --> 
+    <xsl:template name="create-sch-values-widgets">
+        <xsl:param name="row_position"/>
+        <xsl:param name="sch_values"/>
+        <xsl:param name="chg_sch_values"/>
+        <xsl:param name="bp_id"/>
+        <xsl:param name="form_elem_name"/>
+        <xsl:param name="bp_id_name"/>
+
+        <xsl:call-template name="create-hidden-count">
+            <xsl:with-param name="form_elem_name" select="$form_elem_name"/>
+            <xsl:with-param name="bp_values"      select="$sch_values"/>
+            <xsl:with-param name="chg_bp_values"  select="$chg_sch_values"/>
+            <xsl:with-param name="row_position"   select="$row_position"/>
+            <xsl:with-param name="bp_id"          select="$bp_id"/>
+            <xsl:with-param name="bp_id_name"     select="$bp_id_name"/>
+        </xsl:call-template>
+
+        <xsl:if test="$debug = '1'">
+            <xsl:text>create-sch-values-widgets</xsl:text>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="$row_position"/>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="count( $sch_values)"/>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="count( $chg_sch_values)"/>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="$bp_id"/>
+            <br/>
+            <xsl:value-of select="$cr"/>
+        </xsl:if>
+        
+        <xsl:choose>
+            <xsl:when test="$multiple_values = 'Y'">
+                <table class="bp-list-table" style="height: {$mult_list_height};"><tr><td>
+                <xsl:value-of select="$cr"/>
+                <div class="bp-list-box" style="height: {$mult_list_height};">
+                <xsl:value-of select="$cr"/>
+                <div class="bp-list-cell-info">
+                <xsl:value-of select="$cr"/>
+
+                    <xsl:call-template name="create-value-widgets">
+                        <xsl:with-param name="chg_bp_values"   select="$chg_sch_values"/>
+                        <xsl:with-param name="bp_values"       select="$sch_values"/>
+                        <xsl:with-param name="row_position"    select="$row_position"/>
+                        <xsl:with-param name="form_elem_name"  select="$form_elem_name"/>
+                        <xsl:with-param name="map_vals_col1"   select="4"/>
+                        <xsl:with-param name="map_vals_col2"   select="3"/>
+                        <xsl:with-param name="map_chgs_col1"   select="4"/>
+                        <xsl:with-param name="map_chgs_col2"   select="6"/>
+                    </xsl:call-template>
+        
+                </div>
+                <xsl:value-of select="$cr"/>
+                </div>
+                <xsl:value-of select="$cr"/>
+                </td></tr></table>
+                <xsl:value-of select="$cr"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:call-template name="create-value-widgets">
+                    <xsl:with-param name="chg_bp_values"   select="$chg_sch_values"/>
+                    <xsl:with-param name="bp_values"       select="$sch_values"/>
+                    <xsl:with-param name="row_position"    select="$row_position"/>
+                    <xsl:with-param name="form_elem_name"  select="$form_elem_name"/>
+                    <xsl:with-param name="map_vals_col1"   select="4"/>
+                    <xsl:with-param name="map_vals_col2"   select="3"/>
+                    <xsl:with-param name="map_chgs_col1"   select="4"/>
+                    <xsl:with-param name="map_chgs_col2"   select="6"/>
+                </xsl:call-template>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | create-effd
+    ======================================================================= --> 
+    <xsl:template name="create-effd">
+        <xsl:param name="top_item"/>
+        <xsl:param name="row_position"/>
+        <xsl:param name="effd_values"/>
+        <xsl:param name="chg_effd_values"/>
+        <xsl:param name="bp_id"/>
+        <xsl:param name="form_elem_name"/>
+        <xsl:param name="bp_id_name"/>
+
+        <xsl:if test="$top_item = ''"><h1>In create-effd, top_item cannot be blank</h1></xsl:if>
+
+        <xsl:call-template name="create-hidden-count">
+            <xsl:with-param name="form_elem_name" select="$form_elem_name"/>
+            <xsl:with-param name="bp_values"      select="$effd_values"/>
+            <xsl:with-param name="chg_bp_values"  select="$chg_effd_values"/>
+            <xsl:with-param name="row_position"   select="$row_position"/>
+            <xsl:with-param name="bp_id"          select="$bp_id"/>
+            <xsl:with-param name="bp_id_name"     select="$bp_id_name"/>
+        </xsl:call-template>
+
+        <xsl:if test="$debug = '1'">
+            <xsl:text>create-effd</xsl:text>
+            <xsl:value-of select="$row_position"/>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="count( $effd_values)"/>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="count( $chg_effd_values)"/>
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="$bp_id"/>
+            <br/>
+            <xsl:value-of select="$cr"/>
+        </xsl:if>
+        <xsl:choose>
+            <xsl:when test="count($chg_effd_values) != 0">
+                <xsl:call-template name="create-effd-widget">
+                    <xsl:with-param name="top_item"      select="$top_item"/>
+                    <xsl:with-param name="name"          select="$form_elem_name"/>
+                    <xsl:with-param name="id"            select="$chg_effd_values/col[ 2]"/>
+                    <xsl:with-param name="val"           select="$chg_effd_values/col[ 6]"/>
+                    <xsl:with-param name="row_position"  select="$row_position"/>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:when test="count($effd_values) != 0">
+                <xsl:call-template name="create-effd-widget">
+                    <xsl:with-param name="top_item"      select="$top_item"/>
+                    <xsl:with-param name="name"          select="$form_elem_name"/>
+                    <xsl:with-param name="id"            select="$effd_values/col[ 8]"/>
+                    <xsl:with-param name="val"           select="$effd_values/col[ 9]"/>
+                    <xsl:with-param name="row_position"  select="$row_position"/>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:call-template name="create-effd-widget">
+                    <xsl:with-param name="top_item"      select="$top_item"/>
+                    <xsl:with-param name="name"          select="$form_elem_name"/>
+                    <xsl:with-param name="id"            select="'0'"/>
+                    <xsl:with-param name="val"           select="''"/>
+                    <xsl:with-param name="row_position"  select="$row_position"/>
+                </xsl:call-template>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    
+    <!-- ======================================================================
+    | create-widget
+    ======================================================================= --> 
+    <xsl:template name="create-hidden-count">
+        <xsl:param name="form_elem_name"/>
+        <xsl:param name="bp_values"/>
+        <xsl:param name="chg_bp_values"/>
+        <xsl:param name="row_position"/>
+        <xsl:param name="bp_id"/>
+        <xsl:param name="bp_id_name"/>
+        
+        <!--
+        <xsl:if test="$bp_id_name != 'V_BP_NO_ID_'">
+            <script language="JavaScript">
+            <xsl:text>g_elems[ g_elems.length] = document.main_form.elements[ document.main_form.elements.length - 1];</xsl:text>
+            </script>
+            <xsl:value-of select="$cr"/>
+        </xsl:if>
+
+        <xsl:variable name="count_elem_name" select="concat( 'CNT_', $form_elem_name)"/>
+        
+        <xsl:choose>
+            <xsl:when test="$multiple_values = 'Y'">
+                <xsl:choose>
+                    <xsl:when test="count( $bp_values) &gt; count( $chg_bp_values)">
+                        <xsl:variable name="count_number"    select="count( $bp_values) + number( $number_of_extra)"/>
+                        <input type="hidden" name="{$count_elem_name}" value="{$count_number}"/>
+                        <xsl:value-of select="$cr"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:variable name="count_number"    select="count( $bp_values) + number( $number_of_extra)"/>
+                        <input type="hidden" name="{$count_elem_name}" value="{$count_number}"/>
+                        <xsl:value-of select="$cr"/>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:when>
+            <xsl:otherwise>
+                <input type="hidden" name="{$count_elem_name}" value="1"/>
+                <xsl:value-of select="$cr"/>
+            </xsl:otherwise>
+        </xsl:choose>
+        -->
+
+    </xsl:template>
+
+    <!-- ======================================================================
+    | create-widget
+    ======================================================================= --> 
+    <xsl:template name="create-widget">
+        <xsl:param name="row_position"/>
+        <xsl:param name="name"/>
+        <xsl:param name="id"  />
+        <xsl:param name="val" />
+
+        <xsl:if test="$debug = '1'">create-widget<br/></xsl:if>
+
+        <xsl:variable name="this_new_name" select="concat( $name, 'NEW_', $row_position, '_', $id)"/>
+        <xsl:variable name="this_old_name" select="concat( $name, 'OLD_', $row_position, '_', $id)"/>
+        
+        <xsl:choose>
+            <xsl:when test="/bp_page_data/valid_values/wds_xml_query/@total_size != '0'">
+                <select name="{$this_new_name}">
+                <xsl:value-of select="$cr"/>
+                    <option value="{$select_null_val}"> </option>
+                    <xsl:value-of select="$tcr"/>
+                    <xsl:apply-templates select="/bp_page_data/valid_values/wds_xml_query/rows/row">
+                        <xsl:with-param name="val" select="$val"/>
+                    </xsl:apply-templates>
+                </select>
+                <xsl:value-of select="$cr"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <input class="input-box-style"
+                       type="text" 
+                       name="{$this_new_name}" 
+                       size="15" 
+                       maxlength="40" 
+                       value="{$val}"/>
+                <xsl:value-of select="$cr"/>
+            </xsl:otherwise>
+        </xsl:choose>
+        <xsl:if test="substring( $id, 1, 1) = 'N'">
+            <img src="{$image_base}images/want.jpg" alt="This will create a new item" border="0"/>
+            <xsl:value-of select="$cr"/>
+        </xsl:if>
+        <input type="hidden" 
+               name="{$this_old_name}" 
+               value="{$val}"/>
+        <xsl:value-of select="$cr"/>
+    </xsl:template>
+    
+    <!-- ======================================================================
+    | create-effd-widget
+    ======================================================================= --> 
+    <xsl:template name="create-effd-widget">
+        <xsl:param name="top_item"/>
+        <xsl:param name="row_position"/>
+        <xsl:param name="name"/>
+        <xsl:param name="id"  />
+        <xsl:param name="val" />
+        
+        <xsl:if test="$top_item = ''"><h1>In create-effd-widget, top_item cannot be blank</h1></xsl:if>
+        <xsl:if test="$debug = '1'">create-widget<br/></xsl:if>
+
+        <xsl:variable name="this_new_name" select="concat( $name, 'NEW_', $row_position, '_', $id)"/>
+        <xsl:variable name="this_old_name" select="concat( $name, 'OLD_', $row_position, '_', $id)"/>
+        
+        <input class="input-box-style"
+               type="text" 
+               name="{$this_new_name}" 
+               size="10" 
+               maxlength="10" 
+               value="{$val}"/>
+        <xsl:value-of select="$cr"/>
+        <xsl:choose>
+            <xsl:when test="$top_item = 'Y'">
+                <a href="javascript:popupCalendar( document.head_form.{$this_new_name});"><img src="{$image_base}images/calendar.gif" border="0"/></a>
+            </xsl:when>
+            <xsl:otherwise>
+                <a href="javascript:popupCalendar( document.main_form.{$this_new_name});"><img src="{$image_base}images/calendar.gif" border="0"/></a>
+            </xsl:otherwise>
+        </xsl:choose>
+        <xsl:value-of select="$cr"/>
+        <input type="hidden" 
+               name="{$this_old_name}" 
+               value="{$val}"/>
+        <xsl:value-of select="$cr"/>
+    </xsl:template>
+    
+</xsl:stylesheet>

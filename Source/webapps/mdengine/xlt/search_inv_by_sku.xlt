@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+    <xsl:template match="/">
+        <xsl:apply-templates select="/inv_by_sku_results"/>
+    </xsl:template>
+    <xsl:template match="/inv_by_sku_results">
+        <!--
+            TESTING HTML TEMPLATE
+        <html>
+        <title>Test Page</title>
+        <head>
+        <link rel="stylesheet" type="text/css" href="http://158.60.140.193:89/mdengine_dave/skins/wg_main/gemstyles.css"/>
+        </head>
+        <body>
+        </body>
+        </html>
+        -->
+        <style type="text/css">
+        .sku-title
+        {
+            background-color:       #CBCBCB;
+        }
+        .sku-detials-table table
+        {
+            width:                  100%;
+        }
+        .sku-detials-table td
+        {
+            text-align:             center;
+        }
+        </style>
+        <!-- <h1>inv_by_sku_results</h1> -->
+        <xsl:apply-templates select="/inv_by_sku_results/header"/>
+        <xsl:apply-templates select="/inv_by_sku_results/matrix"/>
+    </xsl:template>
+    <xsl:template match="/inv_by_sku_results/header">
+        <!-- <h1>inv_by_sku_results/header</h1> -->
+        <div class="sku-title"><xsl:value-of select="wds_xml_query/rows/row/col[10]"/></div>
+        <div class="sku-detials-table">
+        <table>
+            <tr>
+                <td><b>Status:</b>           <xsl:value-of select="wds_xml_query/rows/row/col[2]"/></td>
+                <td><b>Unit Cost:</b>        <xsl:value-of select="wds_xml_query/rows/row/col[5]"/></td>
+                <td><b>Unit of Measure:</b>  <xsl:value-of select="wds_xml_query/rows/row/col[7]"/></td>
+            </tr>
+            <tr>
+                <td><b>Type:</b>             <xsl:value-of select="wds_xml_query/rows/row/col[3]"/></td>
+                <td><b>Department:</b>       <xsl:value-of select="wds_xml_query/rows/row/col[6]"/></td>
+                <td><b>UofM Quantity:</b>    <xsl:value-of select="wds_xml_query/rows/row/col[8]"/></td>
+            </tr>
+            <tr>
+                <td><b>Date Created:</b>     <xsl:value-of select="wds_xml_query/rows/row/col[4]"/></td>
+                <td><xsl:text></xsl:text></td>
+                <td><b>UofM Description:</b> <xsl:value-of select="wds_xml_query/rows/row/col[9]"/></td>
+            </tr>
+        </table>
+        </div>
+    </xsl:template>
+
+    <xsl:template match="/inv_by_sku_results/matrix">
+        <!-- <h1>inv_by_sku_results/matrix</h1> -->
+
+        <span class="data-table">
+        <table cellspacing="0">
+            <tr>
+                <th><xsl:text></xsl:text></th>
+                <th>Job Number</th>
+                <th>Quantity On Hand</th>
+                <th>Quantity Received</th>
+                <th>Quantity Damaged</th>
+                <th>Quantity Allocated</th>
+                <th>Quantity Backorder</th>
+                <th>Quantity Usage</th>
+                <th>Reorder Point</th>
+                <th>Quantity Reorder</th>
+                <th>Quantity Available</th>
+                <th>Qty On Order</th>
+                <th>Next Receiving Date</th>
+                <th>Last Receiving Date</th>
+                <th>Last Shipping Date</th>
+            </tr>
+            <xsl:apply-templates select="/inv_by_sku_results/matrix/wds_xml_query/rows"/>
+        </table>
+        </span>
+
+    </xsl:template>
+
+    <xsl:template match="/inv_by_sku_results/matrix/wds_xml_query/rows">
+        <!-- <h1>inv_by_sku_results/matrix/wds_xml_query/rows</h1> -->
+        <xsl:apply-templates select="/inv_by_sku_results/matrix/wds_xml_query/rows/row"/>
+        <xsl:call-template name="row-totals"/>
+    </xsl:template>
+
+    <xsl:template match="/inv_by_sku_results/matrix/wds_xml_query/rows/row">
+        <!-- <h1>inv_by_sku_results/matrix/wds_xml_query/rows/row</h1> -->
+        <tr>
+            <th></th>
+            <td><xsl:value-of select="col[ 1]"/></td>
+            <td><xsl:value-of select="col[ 2]"/></td>
+            <td><xsl:value-of select="col[ 3]"/></td>
+            <td><xsl:value-of select="col[ 4]"/></td>
+            <td><xsl:value-of select="col[ 5]"/></td>
+            <td><xsl:value-of select="col[ 6]"/></td>
+            <td><xsl:value-of select="col[ 7]"/></td>
+            <td><xsl:value-of select="col[ 8]"/></td>
+            <td><xsl:value-of select="col[ 9]"/></td>
+            <td><xsl:value-of select="col[ 10]"/></td>
+            <td><xsl:value-of select="col[ 11]"/></td>
+            <td>
+                <xsl:call-template name="table-cell">
+                    <xsl:with-param name="cell_data">
+                        <xsl:value-of select="col[ 12]"/>
+                    </xsl:with-param>
+                </xsl:call-template>
+            </td>
+            <td>
+                <xsl:call-template name="table-cell">
+                    <xsl:with-param name="cell_data">
+                        <xsl:value-of select="col[ 13]"/>
+                    </xsl:with-param>
+                </xsl:call-template>
+            </td>
+            <td>
+                <xsl:call-template name="table-cell">
+                    <xsl:with-param name="cell_data">
+                        <xsl:value-of select="col[ 14]"/>
+                    </xsl:with-param>
+                </xsl:call-template>
+            </td>
+        </tr>
+    </xsl:template>
+
+    <xsl:template name="table-cell">
+        <xsl:param name="cell_data"/>
+        <xsl:choose>
+            <xsl:when test="$cell_data = ''">
+                <xsl:text></xsl:text>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:value-of select="$cell_data"/>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <xsl:template name="row-totals">
+        <tr>
+            <th></th>
+            <th>Totals:</th>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 2])"/></b></td>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 3])"/></b></td>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 4])"/></b></td>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 5])"/></b></td>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 6])"/></b></td>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 7])"/></b></td>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 8])"/></b></td>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 9])"/></b></td>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 10])"/></b></td>
+            <td><b><xsl:value-of select="sum( row[*]/col[ 11])"/></b></td>
+            <td colspan="3"></td>
+        </tr>
+    </xsl:template>
+
+</xsl:stylesheet>

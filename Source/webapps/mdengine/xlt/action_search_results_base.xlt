@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+	<xsl:include href="action_results_base.xlt"/>
+
+    <xsl:variable name="thumbnail_height"  select="'45'"/>
+    <xsl:variable name="thumbnail_width"   select="'45'"/>
+
+    <xsl:template match="/wds_xml_query">
+        <xsl:call-template name="show-data-table"/>
+        <xsl:call-template name="grid-summary"/>
+    </xsl:template>
+    <xsl:template match="cols">
+        <tr>
+            <th></th>
+            <xsl:apply-templates select="col"/>
+			<xsl:for-each select="/wds_xml_query/row_actions/action">
+				<th><xsl:value-of select="@link"/></th>
+			</xsl:for-each>
+        </tr>
+    </xsl:template>
+    <xsl:template match="cols/col">
+        <xsl:choose>
+            <xsl:when test="@hidden = 'true'">
+            </xsl:when>
+            <xsl:otherwise>
+                <th>
+					<xsl:variable name="obcol" select="@colname"/>
+                    <!--
+                    <xsl:value-of select="@widget"/>:
+                    <xsl:value-of select="position()"/>:
+                    -->
+                    
+                    <xsl:value-of select="text()"/>
+                    <xsl:call-template name="sort-column-header"/>
+
+                </th>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    <xsl:template match="rows">
+        <xsl:apply-templates select="row"/>
+    </xsl:template>
+    <xsl:template match="rows/row">
+        <tr>
+            <th>
+            <xsl:value-of select="position() + $startrow"/>
+            </th>
+            <xsl:apply-templates select="col"/>
+			<xsl:variable name="pk_val" select="@pk"/>
+			<xsl:for-each select="/wds_xml_query/row_actions/action">
+				<xsl:variable name="action_id"    select="@aid"/>
+				<xsl:variable name="action_href"  select="@href"/>
+				<xsl:variable name="action_url"   select="@url"/>
+				<xsl:variable name="link_pres_id" select="@pres_id"/>
+				<td>
+                    <xsl:choose>
+                        <xsl:when test="@url != ''">
+   					        <a href="{$action_url}">
+                				<xsl:value-of select="@link"/>
+   				        	</a>
+                        </xsl:when>
+                        <xsl:when test="@fk">
+            				<xsl:variable name="passed_fk" select="@fk"/>
+                    	    <a href="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}&amp;FK={$passed_fk}">
+            					<xsl:value-of select="@link"/>
+            				</a>
+                        </xsl:when>
+                        <xsl:otherwise>
+                    	    <a href="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}">
+	    			        	<xsl:value-of select="@link"/>
+            				</a>
+                        </xsl:otherwise>
+                    </xsl:choose>
+				</td>
+			</xsl:for-each>
+        </tr>
+    </xsl:template>
+    <xsl:template match="rows/row/col">
+        <xsl:variable name="currpos" select="position()"/>
+        <!--
+        <td style="border: 1px solid red; white-space: nowrap;">
+            <xsl:text>widget: </xsl:text>
+            <xsl:value-of select="/wds_xml_query/cols/col[$currpos]/@widget"/>
+            <xsl:text>pos: </xsl:text>
+            <xsl:value-of select="$currpos"/>
+            <xsl:text>hidden: </xsl:text>
+            <xsl:value-of select="/wds_xml_query/cols/col[$currpos]/@hidden"/>
+        </td>
+        -->
+        <xsl:choose>
+            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@hidden = 'true'">
+				<!-- Do Nothing -->
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:choose>
+                    <xsl:when test="string(text())">
+                        <xsl:choose>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'NOMN_IMAGE'">
+                                <xsl:variable name="image_dir" select="/wds_xml_query/@nomn_upload_url"/>
+                                <xsl:variable name="file_name" select="."/>
+                                <td>
+                                    <img height="{$thumbnail_height}" width="{$thumbnail_width}" src="{$image_dir}/{$file_name}.jpg" border="0"/>
+                                </td>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CURRENCY'">
+                                <xsl:variable name="unit_cost" select="text()"/>
+                                <td>
+                                    <xsl:text>$</xsl:text>
+                                    <xsl:value-of select="format-number( $unit_cost, '#,##0.00')"/>
+                                </td>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CHECK'">
+                                <xsl:choose>
+                                    <xsl:when test="text() = 'Y'">
+                                        <td class="flag-true">Yes</td>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <td class="flag-false">No</td>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'QTYSHIPPED'">
+                                <td class="xyz"><input type="text" id="qtyshipped" name="qtyshipped" value="" size="10" maxlength="10" /></td>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'QTYCANCELLED'">
+                                <td class="xyz"><input type="text" id="qtycancelled" name="qtycancelled" value="" size="10" maxlength="10" /></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <td><xsl:value-of select="text()"/></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:choose>
+                            <xsl:when test="@hasnull">
+		                        <td class="starts-with-zero-byte"></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+		                        <td></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+</xsl:stylesheet>

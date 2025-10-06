@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="action_results_base.xlt"/>
+
+    <xsl:variable name="thumbnail_height"  select="'45'"/>
+    <xsl:variable name="thumbnail_width"   select="'45'"/>
+
+    <xsl:template match="/wds_xml_query">
+        <span class="data-table">
+  	        <table class="grid-scroll-rectangle" style="height: {$grid_height};"><tr><td>
+    	    <div class="grid-scroll-box" style="height: {$grid_height};">
+            <table cellspacing="0">
+                <xsl:apply-templates select="cols"/>
+                <xsl:apply-templates select="rows"/>
+            </table>
+    	    </div>
+            </td></tr></table>
+        </span>
+        <xsl:call-template name="grid-stats"/>
+    </xsl:template>
+    
+    <xsl:template name="grid-stats">
+        <div class="report-stats">
+            <form name="temp" method="POST" action="#">
+                <table class="grid-base-table" cellspacing="0">
+                    <tr>
+                        <td>
+                            <div class="report-rows">
+                                Showing rows <xsl:value-of select="$firstrow"/> to <xsl:value-of select="$firstrow + $count - 1"/> of <xsl:value-of select="$total_rows"/>
+                            </div>
+                        </td>
+                        <xsl:variable name="sq">
+                            <xsl:text>&#x27;</xsl:text>
+                        </xsl:variable>
+                        <xsl:variable name="on_click_js_lh" select="concat( 'this.form.PRES_ID.value = ', $sq, $pres_id, $sq, '; '
+                                                                          , 'this.form.AID.value = ', $sq, $this_action_id, $sq, '; '
+                                                                          , 'this.form.FRMNAME.value = ', $sq, $frmname, $sq, '; '
+                                                                          , 'this.form.FLDNAME.value = ', $sq, $fldname, $sq, '; '
+                                                                          , 'this.form.FILTERNAMES.value = ', $sq, $filternames, $sq, '; '
+                                                                          , 'this.form.FILTERVALUES.value = ', $sq, $filtervalues, $sq, '; '
+                                                                          , 'this.form.br.value = ', $sq
+                                                                          )"/>
+                        <xsl:variable name="on_click_js_rh" select="concat( $sq, '; '
+                                                                          , 'this.form.submit();'
+                                                                          )"/>
+                        <xsl:if test="$startrow > 0">
+                        <td>
+                            <xsl:variable name="on_click_js1" select="concat( $on_click_js_lh, '0', $on_click_js_rh)"/>
+                            <input class="form-button" type="button" name="first" value="First" 
+                                   onClick="{$on_click_js1}"/>
+                        </td>
+                        <td>
+                            <xsl:variable name="on_click_js2" select="concat( $on_click_js_lh, $prevrow, $on_click_js_rh)"/>
+                            <input class="form-button" type="button" name="prev" value="Previous" 
+                                   onClick="{$on_click_js2}"/>
+                        </td>
+                        </xsl:if>
+                        <xsl:if test="$more = 'true'">
+                        <td>
+                            <xsl:variable name="on_click_js3" select="concat( $on_click_js_lh, $nextrow, $on_click_js_rh)"/>
+                            <input class="form-button" type="button" name="next" value="Next" 
+                                   onClick="{$on_click_js3}"/>
+                        </td>
+                        <td>
+                            <xsl:variable name="last_page_start" select="$total_rows - $count"/>
+                            <xsl:variable name="on_click_js4" select="concat( $on_click_js_lh, $last_page_start, $on_click_js_rh)"/>
+                            <input class="form-button" type="button" name="last" value="Last" 
+                                   onClick="{$on_click_js4}"/>
+                        </td>
+                        </xsl:if>
+                        <xsl:if test="($startrow &gt; 0) or ($more = 'true')">
+                            <xsl:variable name="last_page_start" select="$total_rows - $count"/>
+                            <td>
+                                <!--
+                                <h5>
+                                    <xsl:text>max_rows:</xsl:text>
+                                    <xsl:value-of select="$max_rows"/>
+                                    <xsl:text> last_page_start:</xsl:text>
+                                    <xsl:value-of select="$last_page_start"/>
+                                    <xsl:text> startrow:</xsl:text>
+                                    <xsl:value-of select="$startrow"/>
+                                </h5>
+                                -->
+                                <span class="report-rows">
+                                    <xsl:text>Page:</xsl:text>
+                                </span>
+                                <xsl:text></xsl:text>
+                                <xsl:variable name="on_page_js" 
+                                              select="concat( 'this.form.PRES_ID.value = ', $sq, $pres_id, $sq, '; '
+                                                            , 'this.form.AID.value = ', $sq, $this_action_id, $sq, '; '
+                                                            , 'this.form.FRMNAME.value = ', $sq, $frmname, $sq, '; '
+                                                            , 'this.form.FLDNAME.value = ', $sq, $fldname, $sq, '; '
+                                                            , 'this.form.FILTERNAMES.value = ', $sq, $filternames, $sq, '; '
+                                                            , 'this.form.FILTERVALUES.value = ', $sq, $filtervalues, $sq, '; '
+                                                            , 'this.form.br.value = this.value; '
+                                                            , 'this.form.submit();'
+                                                            )"/>
+                                <style type="text/css">
+                                .page-dd-text select
+                                {
+                                    font-family:    Arial;
+                                    font-size:      8pt;
+                                    padding-right:  6px;
+                                }
+                                </style>
+                                <span class="page-dd-text">
+                                <select name="goto_page_number" onChange="{$on_page_js}">
+                                <xsl:choose>
+                                    <xsl:when test="($total_rows mod $max_rows) = 0">
+                                        <xsl:call-template name="print-last-recursive-page-count">
+                                            <xsl:with-param name="this_recursion_idx" select="$total_rows - $max_rows"/>
+                                            <xsl:with-param name="current_row_num"    select="$startrow"/>
+                                        </xsl:call-template>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <xsl:call-template name="print-last-recursive-page-count">
+                                            <xsl:with-param name="this_recursion_idx" select="$total_rows - ($total_rows mod $max_rows)"/>
+                                            <xsl:with-param name="current_row_num"    select="$startrow"/>
+                                        </xsl:call-template>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                                </select>
+                                </span>
+                            </td>
+                        </xsl:if>
+                    </tr>
+                </table>
+
+            <input type="hidden" name="AID" value="0"/>
+            <input type="hidden" name="PRES_ID" value="0"/>
+            <input type="hidden" name="FRMNAME" value="0"/>
+            <input type="hidden" name="FLDNAME" value="0"/>
+            <input type="hidden" name="FILTERNAMES" value="0"/>
+            <input type="hidden" name="FILTERVALUES" value="0"/>
+			<xsl:if test="@ob">
+				<xsl:variable name="orderby" select="@ob"/>
+				<input type="hidden" name="ob" value="{$orderby}"/>
+			</xsl:if>
+			<xsl:if test="@filter">
+	    		<xsl:variable name="scrn_filter" select="@filter"/>
+				<input type="hidden" name="filter" value="{$scrn_filter}"/>
+			</xsl:if>
+            <input type="hidden" name="br" value="0"/>
+            </form>
+        </div>
+    </xsl:template>
+    
+    
+    <xsl:template match="cols">
+        <tr>
+           <th></th>
+	   <th>View</th>
+	   <th>Edit</th>
+	   <th>Clone</th>
+      	
+           <xsl:apply-templates select="col"/>
+			
+        </tr>
+    </xsl:template>
+    <xsl:template match="cols/col">
+        <xsl:choose>
+            <xsl:when test="@hidden = 'true'">
+            </xsl:when>
+            <xsl:otherwise>
+                <th>
+					<xsl:variable name="obcol" select="@colname"/>
+                    <!--
+                    <xsl:value-of select="@widget"/>:
+                    <xsl:value-of select="position()"/>:
+                    -->
+                    
+                    <xsl:value-of select="text()"/>
+                    <xsl:call-template name="sort-column-header"/>
+                </th>
+                
+		
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    <xsl:template match="rows">
+        <xsl:apply-templates select="row"/>
+    </xsl:template>
+    
+    <xsl:template name="string-replace-all">
+	<xsl:param name="text" />
+	<xsl:param name="replace" />
+	<xsl:param name="by" />
+	    <xsl:choose>
+	      <xsl:when test="contains($text, $replace)">
+		<xsl:value-of select="substring-before($text,$replace)" />
+		<xsl:value-of select="$by" />
+		<xsl:call-template name="string-replace-all">
+		  <xsl:with-param name="text"
+		  select="substring-after($text,$replace)" />
+		  <xsl:with-param name="replace" select="$replace" />
+		  <xsl:with-param name="by" select="$by" />
+		</xsl:call-template>
+	      </xsl:when>
+	      <xsl:otherwise>
+		<xsl:value-of select="$text" />
+	      </xsl:otherwise>
+	    </xsl:choose>
+    </xsl:template>
+    
+    
+    <xsl:template match="rows/row">
+        <xsl:variable name="currpos1" select="position()"/>
+         <tr>
+            <th>
+            <xsl:value-of select="position() + $startrow"/>
+            </th>
+	     <xsl:variable name="viewURL" select="/wds_xml_query/@view_url"/>
+	     <xsl:variable name="editURL" select="/wds_xml_query/@edit_url"/>
+	     <xsl:variable name="cloneURL" select="/wds_xml_query/@clone_url"/>
+
+	    <!--<xsl:variable name="STOCK_NUMBER" select="/wds_xml_query/rows/row[$currpos1]/col[1]"/> -->
+	    <xsl:variable name="STOCK_NUMBER">	
+		  <xsl:call-template name="string-replace-all">
+		      <xsl:with-param name="text" select="/wds_xml_query/rows/row[$currpos1]/col[1]" />
+		      <xsl:with-param name="replace" select="'\'" />
+		      <xsl:with-param name="by" select="'~'" />
+		   </xsl:call-template>
+	    </xsl:variable>
+	    <!-- <xsl:variable name="STOCK_DESC" select="/wds_xml_query/rows/row[$currpos1]/col[2]"/>-->
+	     <xsl:variable name="SSM_NOM_ID" select="/wds_xml_query/rows/row[$currpos1]/col[12]"/>    
+	     <xsl:variable name="NOM_ID" select="/wds_xml_query/rows/row[$currpos1]/col[13]"/>
+           
+	    <td class="xyz"><a href="javascript:processLink('VIEW','{$SSM_NOM_ID}','{$NOM_ID}','{$STOCK_NUMBER}')">View</a></td>
+	    <td class="xyz"><a href="javascript:processLink('EDIT','{$SSM_NOM_ID}','{$NOM_ID}','{$STOCK_NUMBER}')">Edit</a></td>
+            <td class="xyz"><a href="javascript:processLink('CLONE','{$SSM_NOM_ID}','{$NOM_ID}','{$STOCK_NUMBER}')">Clone</a></td>
+
+            <xsl:apply-templates select="col"/>
+	    
+            
+      	    
+			
+			<xsl:variable name="pk_val" select="@pk"/>
+			<xsl:for-each select="/wds_xml_query/row_actions/action">
+				<xsl:variable name="action_id"    select="@aid"/>
+				<xsl:variable name="action_href"  select="@href"/>
+				<xsl:variable name="action_url"   select="@url"/>
+				<xsl:variable name="link_pres_id" select="@pres_id"/>
+				<td>
+                    <xsl:choose>
+                        <xsl:when test="@url != ''">
+   					        <a href="{$action_url}">
+                				<xsl:value-of select="@link"/>
+   				        	</a>
+                        </xsl:when>
+                        <xsl:when test="@fk">
+            				<xsl:variable name="passed_fk" select="@fk"/>
+                    	    <a href="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}&amp;FK={$passed_fk}">
+            					<xsl:value-of select="@link"/>
+            				</a>
+                        </xsl:when>
+                        <xsl:otherwise>
+                    	    <a href="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}">
+	    			        	<xsl:value-of select="@link"/>
+            				</a>
+                        </xsl:otherwise>
+                    </xsl:choose>
+				</td>
+			</xsl:for-each>
+
+        </tr>
+    </xsl:template>
+    <xsl:template match="rows/row/col">
+        <xsl:variable name="currpos" select="position()"/>
+       
+        <xsl:choose>
+            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@hidden = 'true'">
+				<!-- Do Nothing -->
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:choose>
+                    <xsl:when test="string(text())">
+                        <xsl:choose>                                                                                   
+                            
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'QTYCANCELLED'">
+                                <td class="xyz"><input type="text" id="qtycancelled" name="qtycancelled" value="" size="10" maxlength="10" /></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <td><xsl:value-of select="text()"/></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:choose>
+                            <xsl:when test="@hasnull">
+		                        <td class="starts-with-zero-byte"></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+		                        <td></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+</xsl:stylesheet>

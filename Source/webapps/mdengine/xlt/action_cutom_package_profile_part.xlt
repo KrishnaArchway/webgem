@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="xslt_named_templates.xlt"/>
+    <xsl:template match="/">
+        <xsl:apply-templates select="/wds_xml_query"/>
+    </xsl:template>
+    <xsl:template match="/wds_xml_query">
+        <form name="rom_profile_form" action="action_custom_part_profile_update_request_p.jsp" method="POST">
+        <table cellspacing="0" border="0"><tr><td>
+
+            <span class="data-table-wrap">
+            <table cellspacing="0" border="1">
+    		    <xsl:apply-templates select="cols"/>
+    		    <xsl:apply-templates select="rows"/>
+            </table>
+            </span>
+
+        </td></tr><tr><td align="center" height="20px">
+        </td></tr><tr><td align="center">
+
+            <input class="form-button" type="reset" name="reset" value="Reset"/>
+            <xsl:text></xsl:text>
+            <input class="form-button" type="button" name="back" value="Back" onClick="history.go( -1);"/>
+            <xsl:text></xsl:text>
+            <input class="form-button" type="submit" name="save" value="Save"/>
+
+        </td></tr></table>
+        </form>
+    </xsl:template>
+	<xsl:template match="/wds_xml_query/cols">
+        <tr>
+            <th>Partners</th>
+            <th>Active</th>
+        </tr>
+	</xsl:template>
+	<xsl:template match="/wds_xml_query/rows">
+        <xsl:apply-templates select="row"/>
+	</xsl:template>
+	<xsl:template match="/wds_xml_query/rows/row">
+        <tr>
+            <xsl:apply-templates select="col"/>
+        </tr>
+	</xsl:template>
+	<xsl:template match="/wds_xml_query/rows/row/col">
+        <xsl:variable name="row_position" select="number( ../@pos) + 1"/>
+        <xsl:choose>
+            <xsl:when test="position() = 1">
+                <xsl:variable name="id_name" select="concat( 'V_AOL_PROFILE_CATEGORY_ID_', $row_position)"/>
+                <xsl:variable name="id_val"  select="."/>
+                <input type="hidden" name="{$id_name}" value="{$id_val}"/>
+            </xsl:when>
+            <xsl:when test="position() = 3">
+                <xsl:variable name="cb_old"  select="concat( 'V_LAST_ACTIVE_', $row_position)"/>
+                <xsl:variable name="cb_name" select="concat( 'V_ACTIVE_', $row_position)"/>
+                <xsl:variable name="cb_val"  select="."/>
+                <input type="hidden" name="{$cb_old}" value="{$cb_val}"/>
+                <td>
+                <xsl:variable name="flag_name"  select="concat( 'V_IS_ACTIVE_', $row_position)"/>
+                <input type="hidden" name="{$flag_name}" value="{$cb_val}"/>
+                <xsl:choose>
+                    <xsl:when test=". = 'Y'">
+                        <input type="checkbox" name="{$cb_name}" value="Y" onClick="dalert( 'a1'); this.form.{$flag_name}.value = (this.checked ? 'Y' : 'N'); dalert('a2:'+this.form.{$flag_name}.value);" checked="checked"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <input type="checkbox" name="{$cb_name}" value="Y" onClick="dalert( 'a1'); this.form.{$flag_name}.value = (this.checked ? 'Y' : 'N'); dalert('a2:'+this.form.{$flag_name}.value);"/>
+                    </xsl:otherwise>
+                </xsl:choose>
+                </td>
+            </xsl:when>
+            <xsl:otherwise>
+                <td><xsl:value-of select="."/></td>
+            </xsl:otherwise>
+        </xsl:choose>
+	</xsl:template>
+
+</xsl:stylesheet>

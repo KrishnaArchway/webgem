@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+	<xsl:include href="xslt_named_templates.xlt"/>
+	<xsl:include href="action_find_results_base.xlt"/>
+
+    <!-- This essentially OVERRIDES the template defined in action_find_results_base.xlt -->
+    <xsl:template match="cols/col">
+        <xsl:choose>
+            <xsl:when test="position() = 3">
+            </xsl:when>
+            <xsl:when test="position() = 4">
+            </xsl:when>
+            <xsl:when test="@hidden = 'true'">
+            </xsl:when>
+            <xsl:otherwise>
+                <th>
+					<xsl:variable name="obcol" select="@colname"/>
+
+                    <xsl:value-of select="text()"/>
+                    <xsl:call-template name="sort-column-header"/>
+                </th>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- This essentially OVERRIDES the template defined in action_find_results_base.xlt -->
+    <xsl:template match="rows/row/col">
+        <xsl:variable name="currpos" select="position()"/>
+        <xsl:choose>
+            <xsl:when test="position() = 3">
+            </xsl:when>
+            <xsl:when test="position() = 4">
+            </xsl:when>
+            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@hidden = 'true'">
+				<!-- Do Nothing -->
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:choose>
+                    <xsl:when test="string(text())">
+                        <xsl:choose>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CURRENCY'">
+                                <xsl:variable name="unit_cost" select="text()"/>
+                                <td>
+                                    <xsl:text>$</xsl:text>
+                                    <xsl:value-of select="format-number( $unit_cost, '#,##0.00')"/>
+                                </td>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CHECK'">
+                                <xsl:choose>
+                                    <xsl:when test="text() = 'Y'">
+                                        <td class="flag-true">Yes</td>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <td class="flag-false">No</td>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <td><xsl:value-of select="text()"/></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:choose>
+                            <xsl:when test="@hasnull">
+		                        <td class="starts-with-zero-byte"></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+		                        <td></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- This essentially OVERRIDES the template defined in action_find_results_base.xlt -->
+    <xsl:template name="grid-stats-override">
+        <div class="report-stats">
+                <table class="grid-base-table" cellspacing="0">
+                    <tr>
+                        <td>
+                            <div class="report-rows">
+                                Showing rows <xsl:value-of select="$firstrow"/> to <xsl:value-of select="$firstrow + $count - 1"/> of <xsl:value-of select="$total_rows"/>
+                            </div>
+                        </td>
+                        <xsl:if test="$startrow > 0">
+                        <td>
+                            <input class="form-button" type="button" name="first" value="First" 
+                                   onClick="this.form.br.value = '0'; this.form.submit();"/>
+                        </td>
+                        <td>
+                            <input class="form-button" type="button" name="prev" value="Previous" 
+                                   onClick="this.form.br.value = '{$prevrow}'; this.form.submit();"/>
+                        </td>
+                        </xsl:if>
+                        <xsl:if test="$more = 'true'">
+                        <td>
+                            <input class="form-button" type="button" name="next" value="Next" 
+                                   onClick="this.form.br.value = '{$nextrow}'; this.form.submit();"/>
+                        </td>
+                        <td>
+                            <xsl:variable name="last_page_start" select="$total_rows - $count"/>
+                            <input class="form-button" type="button" name="last" value="Last" 
+                                   onClick="this.form.br.value = '{$last_page_start}'; this.form.submit();"/>
+                        </td>
+                        </xsl:if>
+                    </tr>
+                </table>
+
+                <input type="hidden" name="br" value="0"/>
+        </div>
+    </xsl:template>
+
+    <!-- This essentially OVERRIDES the template defined in action_find_results_base.xlt -->
+    <xsl:template match="/wds_xml_query">
+        <form name="changeAolProfile" action="?change=Y" method="POST">
+
+            <span class="data-table">
+  	            <table class="grid-scroll-rectangle" style="height: {$grid_height};"><tr><td>
+    	        <div class="grid-scroll-box" style="height: {$grid_height};">
+                <table cellspacing="0">
+                    <xsl:apply-templates select="cols"/>
+                    <xsl:apply-templates select="rows"/>
+                </table>
+    	        </div>
+                </td></tr></table>
+            </span>
+
+    		<xsl:for-each select="/wds_xml_query/request/parm">
+                <xsl:variable name="parm_name"  select="name"/>
+                <xsl:variable name="parm_value" select="value"/>
+                <xsl:if test="$parm_name != 'br'">
+                    <input type="hidden" name="{$parm_name}" value="{$parm_value}"/>
+                </xsl:if>
+    		</xsl:for-each>
+
+            <!--
+            <input class="form-button" type="submit" value="Save Changes" onClick="this.form.action = '?change=Y&amp;submit=Y'; return true;"/>
+            -->
+            <input class="form-button" type="button" name="save_changes" value="Save Changes" 
+                   onClick="this.form.action = '?change=Y&amp;make_changes=Y'; this.form.br.value = '0'; this.form.submit();"/>
+            
+            <xsl:call-template name="grid-stats-override"/>
+
+        </form>
+    </xsl:template>
+
+    <xsl:template match="rows/row">
+        <tr>
+            <th>
+            <xsl:value-of select="position() + $startrow"/>
+            </th>
+            <td>
+                
+                <xsl:variable name="pk_val" select="@pk"/>
+
+                <xsl:variable name="selected_option" select="col[ 4]"/>
+
+                <input type="HIDDEN" name="OLD_NAPID_{$pk_val}" value="{$selected_option}"/>
+
+                <select name="NAPID_{$pk_val}">
+                    <option value="-null-"> </option>
+        			<xsl:for-each select="/wds_xml_query/wds_xml_query/rows/row">
+                        <xsl:variable name="option_name" select="col[ 1]"/>
+                        <xsl:variable name="option_value" select="col[ 2]"/>
+                        <xsl:choose>
+                            <xsl:when test="$selected_option = $option_name">
+                                <option value="{$option_name}" selected="selected"><xsl:value-of select="$option_value"/></option>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <option value="{$option_name}"><xsl:value-of select="$option_value"/></option>
+                            </xsl:otherwise>
+                        </xsl:choose>
+        			</xsl:for-each>
+                </select>
+
+            </td>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+
+</xsl:stylesheet>

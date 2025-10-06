@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+    <xsl:variable name="cr"><xsl:text>
+ </xsl:text></xsl:variable>
+    <xsl:template match="/">
+        <!-- <h1>Found Root</h1> -->
+        <xsl:apply-templates select="/psh_order_ship"/>
+    </xsl:template>
+    <xsl:template match="psh_order_ship">
+        <!-- <h1>Found Main Node</h1> -->
+        <xsl:variable name="grid_height" select="'490px'"/>
+        <form name="maxtrix_form" action="action_custom_push_counts_search2_p.jsp" method="POST">
+        <table class="grid-scroll-rectangle" style="height: {$grid_height};"><tr><td>
+   	    <div class="grid-scroll-box" style="height: {$grid_height};">
+   	    <div class="form-matrix">
+        <table cellspacing="0">
+            <xsl:apply-templates select="header/wds_xml_query/rows"/>
+            <xsl:apply-templates select="body/wds_xml_query/rows"/>
+        </table>
+    	</div>
+    	</div>
+        </td></tr></table>
+        <br/>
+        <!--
+        <xsl:apply-templates select="qoh/wds_xml_query/rows"/>
+        <br/>
+        -->
+        <xsl:apply-templates select="qoh_summary"/>
+        <br/>
+        <xsl:variable name="id" select="/psh_order_ship/@IM_PUSH_REQUEST_ID"/>
+        <input type="hidden" name="IM_PUSH_REQUEST_ID" value="{$id}"/>
+        <xsl:variable name="num_cols" select="/psh_order_ship/header/wds_xml_query/rows/@count"/>
+        <input type="hidden" name="NUM_COLS" value="{$num_cols}"/>
+        <input type="hidden" name="BTN_PRESSED" value=""/>
+        <input type="button" class="form-button" name="save" value="Save" onClick="if( l_bSubmitOK == true) this.form.BTN_PRESSED.value='save'; if( l_bSubmitOK == true) this.form.submit();"/>
+        <xsl:text></xsl:text>
+        <input type="button" class="form-button" name="recompute" value="Recompute" onClick="if( l_bSubmitOK == true) recomputeTotals( this.form);"/>
+        <xsl:text></xsl:text>
+        <input type="button" class="form-button" name="back" value="Back" onClick="if( l_bSubmitOK == true) this.form.BTN_PRESSED.value='back'; if( l_bSubmitOK == true) this.form.submit();"/>
+        </form>
+    </xsl:template>
+
+    <!--
+         Header
+    -->
+    <xsl:template match="header/wds_xml_query/rows">
+        <!-- <h1>Rows</h1> -->
+        <tr>
+            <xsl:apply-templates select="row"/>
+        </tr>
+        <xsl:text>&#010;</xsl:text>
+    </xsl:template>
+    <xsl:template match="header/wds_xml_query/rows/row">
+        <!-- <h1>Rows Row</h1> -->
+        <xsl:choose>
+            <xsl:when test="position() = 1">
+               <!-- Do nothing on purpose -->
+            </xsl:when>
+            <xsl:otherwise>
+                <th>
+                    <xsl:value-of select="col[ 1]"/>
+                </th>
+                <xsl:text>&#010;</xsl:text>
+            </xsl:otherwise>
+        </xsl:choose>
+        <xsl:if test="position() &gt; 4">
+            <xsl:variable name="col_pos" select="position() - 5"/>
+            <xsl:variable name="col_name" select="col[ 1]"/>
+            <input type="hidden" name="V_COL_{$col_pos}" value="{$col_name}"/>
+        </xsl:if>
+    </xsl:template>
+    <!--
+         Body
+    -->
+    <xsl:template match="body/wds_xml_query/rows">
+        <!-- <h1>Data Rows</h1> -->
+        <xsl:apply-templates select="row"/>
+    </xsl:template>
+    <xsl:template match="body/wds_xml_query/rows/row">
+        <!-- <h1>Data Rows Row</h1> -->
+        <tr>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+    <xsl:template match="body/wds_xml_query/rows/row/col">
+        <!-- <h1>Data Rows Row</h1> -->
+        <xsl:choose>
+            <xsl:when test="position() = 1">
+               <xsl:variable name="key_val" select="."/>
+               <!-- <xsl:variable name="parent_pos" select="count(../preceding-sibling::row) + 1"/> -->
+               <xsl:variable name="parent_pos" select="number(../@pos) + 1"/>
+               <input type="hidden" name="V_KEY_{$parent_pos}" value="{$key_val}"/>
+            </xsl:when>
+            <xsl:when test="position() &lt; 5">
+                <td>
+                    <xsl:value-of select="."/>
+                </td>
+                <xsl:text>&#010;</xsl:text>
+            </xsl:when>
+            <xsl:otherwise>
+                <td>
+                    <xsl:variable name="curr_val" select="."/>
+                    <xsl:variable name="pos" select="position() - 5"/>
+                    <!-- <xsl:variable name="parent_pos" select="count(../preceding-sibling::row) + 1"/> -->
+                    <xsl:variable name="parent_pos" select="number(../@pos) + 1"/>
+                    <input type="text" name="V_VAL_{$pos}_{$parent_pos}" value="{$curr_val}" size="12" maxlength="12" onBlur="l_bSubmitOK = IntegerBlurred( this);"/>
+                </td>
+                <xsl:text>&#010;</xsl:text>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    <!--
+         QOH Summary
+    -->
+    <xsl:template match="qoh_summary">
+        <!-- <h1>QOH Summary Table</h1> -->
+        <div class="data-table">
+        <table cellspacing="0">
+        <xsl:text>&#010;</xsl:text>
+            <tr>
+				<xsl:for-each select="/psh_order_ship/header/wds_xml_query/rows/row">
+                    <xsl:choose>
+                        <xsl:when test="position() = 1">
+                            <th>
+                                <xsl:text></xsl:text>
+                            </th>
+                            <xsl:text>&#010;</xsl:text>
+                        </xsl:when>
+                        <xsl:when test="position() &lt; 5">
+                            <!-- Do Nothing on purpose -->
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <th>
+                                <xsl:value-of select="col[ 1]"/>
+                            </th>
+                            <xsl:text>&#010;</xsl:text>
+                        </xsl:otherwise>
+                    </xsl:choose>
+				</xsl:for-each>
+            </tr>
+            <xsl:apply-templates select="row"/>
+        </table>
+        </div>
+        <xsl:text>&#010;</xsl:text>
+        <xsl:text>&#010;</xsl:text>
+    </xsl:template>
+    <xsl:template match="qoh_summary/row">
+        <!-- <h1>QOH Rows Row</h1> -->
+        <tr>
+            <xsl:text>&#010;</xsl:text>
+            <th>
+                <xsl:value-of select="@display"/>
+            </th>
+            <xsl:text>&#010;</xsl:text>
+            <xsl:apply-templates select="val"/>
+        </tr>
+        <xsl:text>&#010;</xsl:text>
+    </xsl:template>
+    <xsl:template match="qoh_summary/row/val">
+        <td>
+            <!-- <xsl:variable name="row_idx" select="count(../preceding-sibling::row) + 1"/> -->
+            <xsl:variable name="row_idx" select="number(../@pos) + 1"/>
+            <xsl:variable name="col_idx" select="position() - 1"/>
+            <xsl:variable name="val" select="."/>
+            <input class="form-display-value" name="S_SUMMARY_{$row_idx}_{$col_idx}" value="{$val}" size="10" maxlength="10" onFocus="this.blur()"/>
+        </td>
+        <xsl:text>&#010;</xsl:text>
+    </xsl:template>
+</xsl:stylesheet>

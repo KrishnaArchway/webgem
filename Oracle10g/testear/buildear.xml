@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+
+<project name="WDS Utility File" default="all" basedir=".">
+
+    <property name="oracle.disk"       value="C:"/>
+    <property name="oracle.j2ee"       value="${oracle.disk}/OraHome_1/j2ee"/>
+
+    <property name="dev.root"          value="${oracle.disk}/CVSDevelopment/archwg/Oracle10g/testear"/>
+    <property name="dev.libs"          value="${dev.root}"/>
+
+    <property name="oracle.appdeploy"  value="${oracle.j2ee}/development/application-deployments"/>
+
+    <target name="all" depends="clean,buildjar"/>
+
+    <property name="project_name"      value="gem"/>
+
+	<!-- UTILITY:  Clean up build and distribution directories -->
+    <target name="clean">
+        <echo message="+-------------------------------------------------------"/>
+        <echo message="| Building ${project_name}.ear"/>
+        <echo message="+-------------------------------------------------------"/>
+        <delete file="${oracle.appdeploy}/${project_name}.ear"/>
+    </target>
+	
+    <!-- BUILD:  Compile library directory components -->
+    <target name="buildjar" >
+        <jar destfile="../${project_name}.ear">
+            <fileset dir=".">
+                <include name="**/*.jar"/>
+                <include name="**/*.war"/>
+                <include name="**/*.xml"/>
+            </fileset>
+        </jar>
+        <delete file="./${project_name}.war"/>
+    </target>
+	
+</project>

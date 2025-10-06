@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<project name="Meta Data Engline Compile" default="all" basedir=".">
+
+    <target name="all" depends="clean,makejavadoc"/>
+
+    <target name="clean">
+        <ant antfile="build.xml" target="cleanjavadoc" dir="../wds_utils" inheritall="false"/>
+        <ant antfile="build.xml" target="cleanjavadoc" dir="../wds_html"  inheritall="false"/>
+        <ant antfile="build.xml" target="cleanjavadoc" dir="../wds_xml"   inheritall="false"/>
+        <ant antfile="build.xml" target="cleanjavadoc" dir="../mde"       inheritall="false"/>
+        <ant antfile="build.xml" target="cleanjavadoc" dir="."            inheritall="false"/>
+    </target>
+
+    <target name="makejavadoc">
+        <ant antfile="build.xml" target="javadoc"      dir="../wds_utils" inheritall="false"/>
+        <ant antfile="build.xml" target="javadoc"      dir="../wds_html"  inheritall="false"/>
+        <ant antfile="build.xml" target="javadoc"      dir="../wds_xml"   inheritall="false"/>
+        <ant antfile="build.xml" target="javadoc"      dir="../mde"       inheritall="false"/>
+        <ant antfile="build.xml" target="javadoc"      dir="."            inheritall="false"/>
+    </target>
+
+</project>

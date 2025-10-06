@@ -1,0 +1,80 @@
+package com.wds.html;
+
+
+//=============================================================================
+// IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPO
+// IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPO
+// IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPO
+//=============================================================================
+import org.apache.log4j.Logger;
+import com.wds.utils.wds_stream;
+import java.io.*;
+import java.util.*;
+import com.wds.utils.*;
+
+import com.wds.utils.wds_stream_exception;
+
+public class wds_sel_query_nf extends wds_sel_query
+{
+    //=========================================================================
+    // PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC
+    // PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC
+    // PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC  PUBLIC
+    //=========================================================================
+
+    //=========================================================================
+    // Accessors
+    //=========================================================================
+    public int type()
+    { return wds_element.SELECTION_TYPE; }
+
+    //=========================================================================
+    // Constructors
+    //=========================================================================
+    public wds_sel_query_nf( wds_form    a_form
+                           , boolean     a_read_only
+                           , String      a_text
+                           , String      a_name
+                           , String      a_val
+                           , boolean     a_required
+                           , Vector      a_hash
+                           )
+    {
+        super( a_form
+             , a_read_only
+             , a_text
+             , a_name
+             , a_val
+             , a_required
+             , a_hash);
+    }
+
+    public wds_sel_query_nf( wds_form    a_form
+                           , boolean     a_read_only
+                           , String      a_text
+                           , String      a_name
+                           , String      a_val
+                           , boolean     a_required
+                           , Vector      a_hash
+                           , int         a_multiple_size
+                           , boolean     a_all
+                           )
+    {
+        super( a_form
+             , a_read_only
+             , a_text
+             , a_name
+             , a_val
+             , a_required
+             , a_hash
+             , a_multiple_size
+             , a_all
+             );
+    }
+    
+    protected boolean forceROSet()
+    {
+        m_log.debug( "wds_sel_query_nf::forceROSet: (" + name() + ") enter");
+        return false;
+    }
+}

@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+
+<project name="Meta Data Engline Compile" default="all" basedir=".">
+
+    <property name="new_project_name"       value="mdengine"/>
+
+    <property name="oracle.disk"            value="C:"/>
+
+    <property name="old_base_dir"           value="/CVSDevelopment/archwg"/>
+    <property name="project_dir"            value="${oracle.disk}${old_base_dir}"/>
+
+    <property name="new_base_dir"           value="/Temp/archwg_${new_project_name}"/>
+    <property name="prepare_dir"            value="${oracle.disk}${new_base_dir}"/>
+    <property name="properties_filename"    value="build.properties"/>
+    <property name="properties_path"        value="${prepare_dir}/${properties_filename}"/>
+
+    <property name="buildear_file"          value="${prepare_dir}/Oracle10g/testear/buildear.xml"/>
+    <property name="buildall_file"          value="${prepare_dir}/Oracle10g/testear/buildall.xml"/>
+    <property name="application_file"       value="${prepare_dir}/Oracle10g/testear/META-INF/application.xml"/>
+
+    <property name="new_project_dir"        value="${prepare_dir}/Source/webapps/${new_project_name}"/>
+    <property name="old_project_name"       value="mdengine"/>
+    <property name="old_project_dir"        value="${prepare_dir}/Source/webapps/${old_project_name}"/>
+
+    <property name="buildwar_file"          value="${prepare_dir}/Source/webapps/${new_project_name}/buildwar.xml"/>
+
+
+    <target name="all" depends="cleandirectory,createdirectory,replace"/>
+
+    <target name="cleandirectory">
+        <delete quiet="true">
+            <fileset dir="${prepare_dir}" />
+        </delete>
+    </target>
+    
+    <target name="createdirectory">
+        <mkdir dir="${prepare_dir}"/>
+        <propertyfile comment="Build Information" file="${properties_path}">
+            <entry key="build.date"      type="date" pattern="EEEE MMM dd, yyyy"     value="now"/>
+            <entry key="build.time"      type="date" pattern="kk:mm:ss"              value="now"/>
+            <entry key="build.timestamp" type="date" pattern="yyyy-MM-dd'T'HH:mm:ss" value="now"/>
+            <entry key="build.user.name" value="${user.name}"/>
+        </propertyfile>
+        <property file="${properties_path}" prefix="thisbuild"/>
+        <copy todir="${prepare_dir}">
+            <fileset dir="${project_dir}"/>
+        </copy>
+        <delete quiet="true">
+            <fileset dir="${prepare_dir}" includes="**/gm_web.xml" />
+            <fileset dir="${prepare_dir}" includes="**/wg_web.xml" />
+            <fileset dir="${prepare_dir}" includes="**/GM*.pdf" />
+            <fileset dir="${prepare_dir}" includes="Source/webapps/mdengine/upload/nomn/*.*" />
+            <fileset dir="${prepare_dir}" includes="Source/webapps/mdengine/upload/asn/*.*" />
+            <fileset dir="${prepare_dir}" includes="Source/clean*.sh" />
+            <fileset dir="${prepare_dir}" includes="Source/mde/*.jar" />
+            <fileset dir="${prepare_dir}" includes="Source/mde_aol/**/*.jar" />
+            <fileset dir="${prepare_dir}" includes="Source/mde/**/*.jar" />
+            <fileset dir="${prepare_dir}" includes="Source/wds_xml/**/*.jar" />
+            <fileset dir="${prepare_dir}" includes="Source/wds_html/**/*.jar" />
+            <fileset dir="${prepare_dir}" includes="Source/wds_utils/**/*.jar" />
+            <fileset dir="${prepare_dir}" includes="Source/webapps/mdengine/WEB-INF/lib/mde*.jar" />
+            <fileset dir="${prepare_dir}" includes="Source/webapps/mdengine/WEB-INF/lib/wds_*.jar" />
+            <fileset dir="${prepare_dir}" includes="Source/webapps/mdengine/WEB-INF/global*.xml" />
+            <fileset dir="${prepare_dir}" includes="Source/webapps/mdengine/docs/GM*.pdf" />
+            <fileset dir="${prepare_dir}" includes="Oracle10g/testear/buildweb*.xml" />
+            <fileset dir="${prepare_dir}" includes="Oracle10g/testear/buildim*.xml" />
+            <fileset dir="${prepare_dir}" includes="Oracle10g/*.ear" />
+            <fileset dir="${prepare_dir}" includes="**/CVS" />
+            <fileset dir="${prepare_dir}" includes="**/Book*.xml" />
+            <fileset dir="${prepare_dir}" includes="**/book*.xml" />
+        </delete>
+        <delete quiet="true" includeemptydirs="true">
+            <fileset dir="${prepare_dir}/Source/docs"/>
+            <fileset dir="${prepare_dir}/Source/sql"/>
+        </delete>
+        <echo message="Updating Build Timestamp in test_parms.jsp to ${thisbuild.build.timestamp}"/>
+        <replaceregexp file="${new_project_dir}/test_parms.jsp" flags="s">
+            <regexp pattern="[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]"/>
+            <substitution expression="${thisbuild.build.timestamp}"/>
+        </replaceregexp>
+        <echo message="Deleting old project"/>
+        <delete quiet="true" includeemptydirs="true">
+            <fileset dir="${prepare_dir}"                    includes="**/build.xml"/>
+            <fileset dir="${prepare_dir}/Source"             includes="**/buildall.xml"/>
+            <fileset dir="${prepare_dir}"                    includes="${properties_filename}"/>
+            <fileset dir="${prepare_dir}"                    includes="**/buildalljavadoc.xml"/>
+            <fileset dir="${prepare_dir}"                    includes="**/log4j*.configuration"/>
+            <fileset dir="${prepare_dir}"                    includes="**/*.sql"/>
+            <fileset dir="${prepare_dir}"                    includes="**/.*"/>
+            <fileset dir="${prepare_dir}"                    includes="**/buildwebgeemall.xml"/>
+            <fileset dir="${prepare_dir}"                    includes="**/README.TXT"/>
+            <fileset dir="${new_project_dir}/skins/gm_main"  includes="**/*.*"/>
+        </delete>
+    </target>
+    
+    <target name="replace">
+        <replace file="${application_file}" token="mdengine">
+            <replacevalue>webgem05</replacevalue>
+        </replace>
+        <replace file="${buildwar_file}" token="/CVSDevelopment/archwg">
+            <replacevalue>/Temp/archwg_mdengine</replacevalue>
+        </replace>
+        <replace dir="${prepare_dir}"
+                 includes="**/builddos.xml"
+                 token="/CVSDevelopment/archwg"
+                 value="/Temp/archwg_mdengine"
+                 >
+        </replace>
+        <replace dir="${prepare_dir}"
+                 token="mdengine_dave"
+                 value="mdengine"
+                 >
+            <include name="**/builddos.xml"/>
+            <include name="**/web.xml"/>
+            <include name="**/*.java"/>
+        </replace>
+    </target>
+                
+</project>

@@ -1,0 +1,1 @@
+java -cp '.:/home/denglish/Source/webapps/mdengine/WEB-INF/lib/wds_utils.jar:/var/java/logging-log4j-1.2.9/dist/lib/log4j-1.2.9.jar:/var/tomcat/jakarta-tomcat-5.5.4/common/lib/classes12.jar' extract_meta_data ~/backup/20050502 wg

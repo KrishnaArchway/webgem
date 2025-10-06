@@ -1,0 +1,81 @@
+;Codewright Project File (do not remove or modify this line)
+[ProjInit]
+ProjSetConfigFlags=0x04010940
+ProjCheckPath='C:\Development\java_lib\jc\\'
+
+[State]
+SysSetCwd='J:\it\Projects\LaZBoy\Prototype\20040131'
+SrchSetFlags=0x041820ab
+FileSortMode=0x12
+StateWindowFrame=88,88,864,609,0x624d35fa
+_StateHistory=FILELIST,'J:\it\Projects\LaZBoy\Prototype\20040131\lzb_order_history_fs1.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_order_summary_fs1.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_pos_catalog.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_profile.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_profile_fs1.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_search.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_template_orders.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_template_orders_fs1.html','J:\it\Projects\LaZBoy\Prototype\20040131\newlzboymainframe_ir_20.html'
+_StateHistory=SEARCH,'link','enter item','lzb_pos_catalog_fs5','all categories','<input','td><td','nbsp','selected',',','YEE'
+_StateHistory=REPLACE,'p_zip','p_pst_zip_elem','templates/fDefault.html','content=\'../templates/fDefault.html\'','document|document|document','category_items','cehckout-receipt','checkout-receipt','','lzb_pos_catalog_final_fs5'
+_StateHistory=XSYMBOL,'loadCityStates','loadStatesFromCities','first','wds_zip','CheckElemDate','CheckElemZip','out','client_js_csjs','getMainCategories','number'
+_StateHistory=EDITFILE,'J:\it\Projects\LaZBoy\Prototype\20040131\lzb_final_tabbed_fs4_no_work.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_pos_catalog_fs1.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_pos_catalog_fs2.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_final_tabbed_fs2.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_checkout_fs1.html','lzb_distribution_lists_final_fs.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_distribution_lists_final_fs4.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_pos_catalog_final_fs5.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_login_final.html','J:\it\Projects\LaZBoy\Prototype\20040131\lzb_pos_catalog_fs4.html'
+_StateHistory=DIRECTORY,'C:\9ias\Apache\Jserv\webapps\lzboy\WEB-INF','C:\Development\java_lib\com\wds\html','C:\9ias\Apache\Jserv\webapps\whirlpool','C:\temp\lzb_concept_demo','C:\9ias\Apache\Jserv\webapps\lzboy','C:\temp\lzb3','J:\it\Projects\LaZBoy\Prototype','C:\Backup\200402\20040209\lzb2','J:\it\Projects\LaZBoy\Prototype\20040131'
+_StateHistory=GOTOLINE,'15','210','246','1259','1048'
+_StateHistory=FFIND,'lzb_logout.html','lzb_final_tabbed_pages.html','lzb_pos*.html','lzb_distribution_lists_fs4.html','lzb_pos_catalog_fs5.html','All Categories','lzb_pos_catalog_fs.html','lzb_login.html','lzb_distribution_lists_final_fs.html','lzb_final_tabbed_fs1.html'
+_StateHistory=FFINDDIR,'C:\Development\java_lib\jc','C:\Development\java_lib\com\wds\html','C:\9ias\Apache\Jserv\webapps\whirlpool','C:\temp\lzb_concept_demo','C:\9ias\Apache\Jserv\webapps\lzboy','C:\temp\lzb3','J:\it\Projects\LaZBoy\Prototype','C:\Backup\200402\20040209\lzb2','J:\it\Projects\LaZBoy\Prototype\20040131'
+
+[Editor]
+VCSProject=''
+VCSProjectPath=''
+VCSProjectLocalPath=''
+ClipboardSetTermStr='\r\n',0
+ClipboardEnableTermStr=1
+ClipboardSetSepStr='\r\n',0
+ClipboardEnableSepStr=1
+ScrapSetCount=1
+
+[Compiler]
+CompilerNewExt=.htm
+CompilerNewExt=.jsp
+CompilerAssign='Microsoft C(NT-i386)','.c'
+CompilerNewExt=.pl
+CompilerNewExt=.pas
+CompilerAssign='Microsoft C(NT-i386)','.h'
+CompilerNewExt=.ini
+CompilerNewExt=.html
+CompilerAssign='Microsoft C(NT-i386)','.cpp'
+CompilerAssign='Default Compiler Settings','.*'
+CompilerNewExt=.sql
+CompilerAssign='Microsoft C(NT-i386)','.cxx'
+CompilerNewExt=.tld
+CompilerNewExt=.txt
+CompilerAssign='Microsoft Assembler','.asm'
+CompilerAssign='Microsoft C(NT-i386)','.hpp'
+CompilerAssign='Ant','.java'
+CompilerNewExt=.xml
+TagSetCmd='${HOME}${WTAGS} -oc -d -t${TAGFILE}.tag -p${TAGFILE}.ptg',0x8000060
+BrowseSetFile='C:\Development\java_lib\jc\java_lib.ptg'
+TagSetFile='C:\Development\java_lib\jc\java_lib.tag'
+CompilerAddCmd='Microsoft Assembler','',1073741840,'',16,'',16,'',16,'',0,'',0,'','','','',''
+CompilerAddResponse='Microsoft Assembler',
+CompilerAddCmd='Sun Java','${FTEE} javac -O %r%e',1073741936,'${FTEE} javac -g %r%e',112,'',144,'',144,'',0,'',0,'_JAVAErrorInfo','','','',''
+CompilerAddResponse='Sun Java',
+CompilerAddCmd='Default Compiler Settings','',1073741840,'',16,'',16,'',16,'',0,'',0,'','','','',''
+CompilerAddResponse='Default Compiler Settings',
+CompilerAddCmd='Ant','ant',1073741840,'ant',16,'',16,'',16,'',0,'',0,'','','','',''
+CompilerAddResponse='Ant',
+CompilerAddCmd='Microsoft J++','${FTEE} jvc /O %r%e',1073741936,'${FTEE} jvc /g %r%e',112,'',144,'',144,'',0,'',0,'_JakartaErrorInfo','','','',''
+CompilerAddResponse='Microsoft J++',
+CompilerAddCmd='Borland Java','${FTEE} javac -O %r%e',1073741936,'${FTEE} javac -g %r%e',112,'',144,'',144,'',0,'',0,'_BorlandJavaErrorInfo','','','',''
+CompilerAddResponse='Borland Java',
+CompilerAddCmd='Microsoft C(NT-i386)','${FTEE} cl -DSTRICT -c -W3 -G3 -D_X86_=1 -DWIN32 %r%e',1073741936,'${FTEE} cl -DSTRICT -c -W3 -G3 -D_X86_=1 -DWIN32 %r%e',112,'',144,'',144,'',0,'',0,'_MicrosoftErrorInfo','','','',''
+CompilerAddResponse='Microsoft C(NT-i386)',
+
+[VersionControl:PVCS]
+VCSSetCmd=VCS_CHECKIN_ID,'put -n -T@%Q -M@%Q %b%e',0x8000040
+VCSSetCmd=VCS_CHECKINLOCK_ID,'put -n -T@%Q -M@%Q -l %b%e',0x8000040
+VCSSetCmd=VCS_CHECKOUT_ID,'get -y %b%e',0x8000040
+VCSSetCmd=VCS_CHECKOUTLOCK_ID,'get -y -l %b%e',0x8000040
+VCSSetCmd=VCS_CHECKLOCK_ID,'vcs -y -l %b%e',0x8000040
+VCSSetCmd=VCS_CHECKUNLOCK_ID,'vcs -y -u %b%e',0x8000040
+VCSSetCmd=VCS_CHECKLABEL_ID,'vcs -y -v"${VCSLABEL}" %b%e',0x8000040
+VCSSetCmd=VCS_CHECKLOG_ID,'vlog %b%e',0x8000040
+VCSSetCmd=VCS_CHECKPROP_ID,'vlog -b %b%e',0x8000040
+VCSSetCmd=VCS_CHECKDIFF_ID,'vdiff -r %b%e',0x8000040
+VCSSetCmd=VCS_CHECKMENU_ID,'pvcsvmwn',0x8000000
+VCSSetCmd=VCS_ADD_ID,'vcs -i -t@%Q %b%e',0x8000040
+VCSSetCmd=VCS_REMOVE_ID,'del /f %b%{??v|___}e',0x8000040

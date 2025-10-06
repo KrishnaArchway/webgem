@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <xsl:apply-templates select="wds_xml_query"/>
+    </xsl:template>
+
+    <xsl:template match="wds_xml_query">
+        <style type="text/css">
+        .bps-display-matrix
+        , .bps-display-matrix table
+        , .bps-display-matrix tr
+        , .bps-display-matrix td
+        , .bps-display-matrix th
+        {
+            font-size:                  8pt;
+            font-family:                Arial;
+        }
+
+        /*
+         * This is the Business Partner List attributes.
+         */
+        .bp-list-table
+        , .bp_list-box
+        {
+            height:                     142; /* This must be in sync with f_MaxHeight in com.wds.html.wds_cb_values */
+        }
+        .bp-list-box
+        {
+            overflow:                   auto;
+            empty-cells:                show; 
+        	border:                     1px solid #AAAAAA
+        						        1px solid #666666
+        						        1px solid #666666
+        						        1px solid #AAAAAA;
+        	color:                      black;
+        	white-space:                nowrap;
+        }
+        .bp-list-cell-info
+        {
+            font-size:                  8pt;
+            font-family:                'Arial';
+            width:                      150px;
+        }
+        .bps-display-matrix td
+        {
+            padding:                    0px 4px 0px 4px;
+        	border:                     1px solid black;
+        }
+        </style>
+        <table class="bp-list-table"><tr><td>
+        <div class="bp-list-box">
+        <div class="bp-list-cell-info\">
+        <span class="bps-display-matrix">
+        <table cellspacing="0" border="3">
+            <xsl:apply-templates select="cols"/>
+            <xsl:apply-templates select="rows"/>
+        </table>
+        </span>
+        </div>
+        </div>
+        </td></tr></table>
+        <br/>
+        <p>There are <xsl:value-of select="rows/@count"/> Stores specified.</p>
+    </xsl:template>
+
+    <xsl:template match="cols">
+    </xsl:template>
+
+    <xsl:template match="rows">
+        <!-- <xsl:apply-templates select="row"/> -->
+        <xsl:for-each select="row/col">
+            <xsl:sort select="." order="ascending"/>
+            <tr><td><xsl:value-of select="."/></td></tr>
+        </xsl:for-each>
+    </xsl:template>
+    <!--
+    <xsl:template match="row">
+        <tr>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+
+    <xsl:template match="row/col">
+        <td>
+            <xsl:value-of select="."/>
+        </td>
+    </xsl:template>
+    -->
+</xsl:stylesheet>

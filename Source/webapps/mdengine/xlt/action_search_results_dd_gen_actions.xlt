@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="action_search_results_base.xlt"/>
+    <xsl:template name="show-data-table">
+        <span class="data-table">
+    	    <table class="grid-scroll-rectangle" style="height: {$grid_height};"><tr><td>
+    	    <div class="grid-scroll-box" style="height: {$grid_height};">
+            <table cellspacing="0">
+                <xsl:apply-templates select="cols"/>
+                <xsl:apply-templates select="rows"/>
+            </table>
+    	    </div>
+            </td></tr></table>
+
+            <div style="color: red; padding-left: 20px; padding-top: 10px;; font-size: 8pt;">
+            * IDs Highlighted in RED have an INACTIVE Status
+            </div>
+
+        </span>
+    </xsl:template>
+    <xsl:template match="cols">
+        <tr>
+            <th></th>
+			<th>Choose Screen</th>
+			<th> </th>
+            <xsl:apply-templates select="col"/>
+        </tr>			 
+    </xsl:template>
+    <xsl:template match="rows/row">
+	<form>
+        <tr>
+            <th>
+                <!--
+                <xsl:value-of select="col[ 10]"/>
+                <xsl:text>:</xsl:text>
+                -->
+                <xsl:value-of select="position() + $startrow"/>
+            </th>
+			<xsl:variable name="pk_val" select="@pk"/>
+            <xsl:variable name="currpos" select="position()"/>
+			<xsl:variable name="TrackingNumber" select="col[10]" />
+            <xsl:variable name="dd_str" select="concat( 'DD_Actions', position())"/>
+		    <td> 
+			    <select name="{$dd_str}" style="margin: 0; padding: 0; font-size: 7pt; font-family: Arial;">
+				<xsl:for-each select="/wds_xml_query/row_actions/action">
+					<xsl:variable name="action_id"    select="@aid"/>
+					<xsl:variable name="action_href"  select="@href"/>
+					<xsl:variable name="action_url"   select="@url"/>
+					<xsl:variable name="link_pres_id" select="@pres_id"/>
+            	        <xsl:choose>
+            	            <xsl:when test="@url != ''">
+							    <option value="{$action_url}"><xsl:value-of select="@link"/></option>
+            	            </xsl:when>
+            	            <xsl:when test="@fk">
+            					<xsl:variable name="passed_fk" select="@fk"/>
+							    <option value="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}&amp;FK={$passed_fk}"><xsl:value-of select="@link"/></option>
+            	            </xsl:when>
+            	            <xsl:otherwise>
+							    <option value="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}"><xsl:value-of select="@link"/></option>
+            	            </xsl:otherwise>
+            	        </xsl:choose>
+				</xsl:for-each>
+				</select>
+			</td>
+            <td>
+              	<input class="search-button-style" type="button" value="GO" onClick="location=this.form.{$dd_str}.options[this.form.{$dd_str}.selectedIndex].value;"/>
+            </td>
+            <xsl:apply-templates select="col"/>	
+        </tr>
+		</form>
+    </xsl:template>
+
+    <xsl:template match="rows/row/col">
+        <xsl:variable name="currpos" select="position()"/>
+        <xsl:choose>
+            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@hidden = 'true'">
+				<!-- Do Nothing -->
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:choose>
+                    <xsl:when test="string(text())">
+                        <xsl:choose>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CURRENCY'">
+                                <xsl:variable name="unit_cost" select="text()"/>
+                                <td>
+                                    <xsl:text>$</xsl:text>
+                                    <xsl:value-of select="format-number( $unit_cost, '#,##0.00')"/>
+                                </td>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CHECK'">
+                                <xsl:choose>
+                                    <xsl:when test="text() = 'Y'">
+                                        <td class="flag-true">Yes</td>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <td class="flag-false">No</td>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:choose>
+                                    <xsl:when test="(position() = 1) and (../col[ 10] = 'I')">
+                                        <td style="color: red;"><xsl:value-of select="text()"/></td>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <td><xsl:value-of select="text()"/></td>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:choose>
+                            <xsl:when test="@hasnull">
+		                        <td class="starts-with-zero-byte"></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+		                        <td></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+</xsl:stylesheet>

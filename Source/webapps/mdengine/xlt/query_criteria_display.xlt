@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+	<xsl:include href="xslt_named_templates.xlt"/>
+    
+    <xsl:variable name="amp"><xsl:text>&#038;</xsl:text></xsl:variable>
+    <xsl:variable name="semi"><xsl:text>&#059;</xsl:text></xsl:variable>
+    <xsl:variable name="gt"><xsl:text>&#062;</xsl:text></xsl:variable>
+    <xsl:variable name="lt"><xsl:text>&#060;</xsl:text></xsl:variable>
+
+    <xsl:template match="/">
+        <xsl:apply-templates select="wds_xml_query"/>
+    </xsl:template>
+
+    <xsl:template match="wds_xml_query">
+        <style type="text/css">
+        .query-critera-display-matrix
+        , .query-critera-display-matrix table
+        , .query-critera-display-matrix tr
+        , .query-critera-display-matrix td
+        , .query-critera-display-matrix th
+        {
+            font-size:                  8pt;
+            font-family:                Arial;
+        }
+        .query-critera-display-matrix th
+        , .query-critera-display-matrix td
+        {
+            padding:                    0px 4px 0px 4px;
+        }
+        .query-critera-display-matrix td
+        {
+        	border:                     1px solid black;
+        }
+        .query-critera-display-matrix th
+        {
+        	color:                      white;
+        	background-color:           #859fbc;
+        	border-left:                2px solid #a7bfde;
+        	border-top:                 2px solid #a7bfde;
+        	border-right:               2px solid #637d9a;
+        	border-bottom:              2px solid #637d9a;
+        }
+        </style>
+        <span class="query-critera-display-matrix">
+        <table cellspacing="0" border="1">
+            <xsl:apply-templates select="cols"/>
+            <xsl:apply-templates select="rows"/>
+        </table>
+        </span>
+    </xsl:template>
+
+    <xsl:template match="cols">
+        <tr>
+            <th>Category</th>
+            <th>Operator</th>
+            <th>Value</th>
+        </tr>
+    </xsl:template>
+
+    <xsl:template match="col">
+        <th>
+            <xsl:value-of select="."/>
+        </th>
+    </xsl:template>
+
+    <xsl:template match="rows">
+        <xsl:apply-templates select="row"/>
+    </xsl:template>
+
+    <xsl:template match="row">
+        <tr>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+
+    <xsl:template match="row/col">
+        <xsl:choose>
+            <xsl:when test="position() = 1">
+                <td>
+                    <xsl:value-of select="."/>
+                </td>
+            </xsl:when>
+            <xsl:otherwise>
+                <td align="center">
+                    <xsl:variable name="temp1">
+                        <xsl:call-template name="replace-text">
+                            <xsl:with-param name="text"     select="."/>
+                            <xsl:with-param name="replace"  select="concat( $amp, 'lt', $semi)"/>
+                            <xsl:with-param name="by"       select="$lt"/>
+                        </xsl:call-template>
+                    </xsl:variable>
+                    <xsl:call-template name="replace-text">
+                        <xsl:with-param name="text"     select="$temp1"/>
+                        <xsl:with-param name="replace"  select="concat( $amp, 'gt', $semi)"/>
+                        <xsl:with-param name="by"       select="$gt"/>
+                    </xsl:call-template>
+                </td>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+</xsl:stylesheet>

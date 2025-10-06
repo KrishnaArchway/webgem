@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+	<xsl:include href="xslt_named_templates.xlt"/>
+	<xsl:include href="action_results_base.xlt"/>
+
+    <xsl:template match="/wds_xml_query">
+        <style type="text/css" media="screen">
+        <!--
+            Begin Custom Part
+
+            The name of the next style needs to be
+            EXACTLY the same as the name of the Value
+            that's going to be in column 8.  The 'Status'
+            column.
+        -->
+        .Inactive
+        { color: red; }
+        <!--
+            Carry On
+        -->
+        .highlight-text
+        {
+            color:          red;
+            padding-left:   20px;
+            padding-top:    10px;
+            font-size:      8pt;
+        }
+        </style>
+        <!--
+            End Custom Part
+        -->
+        <span class="data-table">
+    	    <table class="grid-scroll-rectangle" style="height: {$grid_height};"><tr><td>
+    	    <div class="grid-scroll-box" style="height: {$grid_height};">
+            <table cellspacing="0">
+                <xsl:apply-templates select="cols"/>
+                <xsl:apply-templates select="rows"/>
+            </table>
+    	    </div>
+            </td></tr></table>
+            <!--
+                Begin Custom Part
+            -->
+            <div class="highlight-text">
+            * IDs Highlighted in RED have an INACTIVE Status
+            </div>
+            <!--
+                End Custom Part
+            -->
+        </span>
+
+        <xsl:call-template name="grid-summary"/>
+
+    </xsl:template>
+    <xsl:template match="cols">
+        <tr>
+            <th></th>
+		    <th>Select</th>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+    <xsl:template match="cols/col">
+        <xsl:choose>
+            <!--
+                Start Customized Part
+                This will hide the 'Status' column.
+            -->
+            <xsl:when test="position() = 8">
+                <!-- Do Nothing -->
+            </xsl:when>
+            <!--
+                End   Customized Part
+            -->
+            <xsl:when test="@hidden = 'true'">
+            </xsl:when>
+            <xsl:otherwise>
+                <th>
+                    <xsl:value-of select="text()"/>
+                    <xsl:call-template name="sort-column-header"/>
+                </th>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    <xsl:template match="rows">
+        <xsl:apply-templates select="row"/>
+    </xsl:template>
+    <xsl:template match="rows/row">
+        <tr>
+            <th>
+            <xsl:value-of select="position() + $startrow"/>
+            </th>
+            <td>
+    			<xsl:variable name="pk_val">
+                    <xsl:call-template name="replace-text">
+                        <xsl:with-param name="text"     select="@pk"/>
+                        <xsl:with-param name="replace"  select="$g_single_quote"/>
+                        <xsl:with-param name="by"       select="$g_escaped_single_quote"/>
+                    </xsl:call-template>
+                </xsl:variable>
+                <xsl:choose>
+                    <xsl:when test="col[ 2] != ''">
+            			<xsl:variable name="disp_val">
+                            <xsl:call-template name="replace-text">
+                                <xsl:with-param name="text"     select="col[2]"/>
+                                <xsl:with-param name="replace"  select="$g_single_quote"/>
+                                <xsl:with-param name="by"       select="$g_escaped_single_quote"/>
+                            </xsl:call-template>
+                        </xsl:variable>
+                        <a href="#" onClick="selectedValue( '{$pk_val}', '{$disp_val}');">
+                        	Select
+                        </a>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <a href="#" onClick="selectedValue( '{$pk_val}', null);">
+                        	Select
+                        </a>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </td>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+    <xsl:template match="rows/row/col">
+        <xsl:variable name="currpos" select="position()"/>
+        <xsl:choose>
+            <!--
+                Start Customized Part
+                This will hide the 'Status' column.
+            -->
+            <xsl:when test="position() = 8">
+                <!-- Do Nothing -->
+            </xsl:when>
+            <!--
+                End   Customized Part
+            -->
+            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@hidden = 'true'">
+				<!-- Do Nothing -->
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:choose>
+                    <xsl:when test="string(text())">
+                        <xsl:choose>
+                            <xsl:when test="position() = 1">
+                                <!--
+                                    Start Customized Part
+                        
+                                    adding and using row_style
+                                    variable
+                                -->
+                                <xsl:variable name="row_style" select="../col[ 8]"/>
+                                <td class="{$row_style}"><xsl:value-of select="text()"/></td>
+                                <!--
+                                       /+\
+                                        |
+                                        +-  here
+                    
+                                    End   Customized Part
+                                -->
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CURRENCY'">
+                                <xsl:variable name="unit_cost" select="text()"/>
+                                <td>
+                                    <xsl:text>$</xsl:text>
+                                    <xsl:value-of select="format-number( $unit_cost, '#,##0.00')"/>
+                                </td>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CHECK'">
+                                <xsl:choose>
+                                    <xsl:when test="text() = 'Y'">
+                                        <td class="flag-true">Yes</td>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <td class="flag-false">No</td>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <td><xsl:value-of select="text()"/></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:choose>
+                            <xsl:when test="@hasnull">
+		                        <td class="starts-with-zero-byte"></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+		                        <td></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+</xsl:stylesheet>

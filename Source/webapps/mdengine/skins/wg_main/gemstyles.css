@@ -1,0 +1,1679 @@
+/*  Header and Branding area   ****************************/
+.HbgL {
+	background-image: url(images/hdrbgl.gif);
+	background-repeat: repeat-x;
+	height: 75px;
+}
+
+.HbgR {
+	background-image: url(images/hdrbgr.gif);
+	background-repeat: repeat-x;
+	height: 75px;
+}
+
+.action-short-descr
+, .action-description
+{																												  
+    font-family:            Arial;
+    border:                 1px solid black;
+    width:                  650px;
+    padding-left:           8px;
+    padding-right:          8px;
+    padding-top:            4px;
+}
+.action-short-descr
+{
+    font-size:              9pt;
+    font-style:             italic;
+    padding-bottom:         4px;
+}
+.action-description
+{
+    font-size:              8pt;
+    padding-bottom:         8px;
+}
+.action-header td
+{
+    border-top:                 2px solid #EEEEEE;
+    border-bottom:              2px solid #CCCCCC;
+
+    border-left:                2px solid #EEEEEE;
+    border-right:               2px solid #CCCCCC;
+    background-color:           #DDDDDD;
+
+    font-size:                  9pt;
+    font-weight:                bold;
+}
+
+.screen-instruction
+{
+    font-family:                Arial;
+    font-size:                  9pt;
+    font-style:                 italic;
+
+	border-left:                1px solid #dfe6f5;
+	border-top:                 1px solid #dfe6f5;
+	border-right:               1px solid #9ca2b1;
+	border-bottom:              1px solid #9ca2b1;
+    padding:                    3px 8px 10px 8px
+}
+
+
+/* Main navigation bar **********************************/
+
+A.Mnav {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 12px;
+	color: #FFFFFF;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: middle;
+	background-image: url(images/mn-bgblue.gif);
+	background-repeat: repeat-x;
+	height: 22px;
+	padding-right: 20px;
+	padding-left: 20px;
+}
+
+A.Mnav:link {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 12px;
+	color: #FFFFFF;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: middle;
+	background-image: url(images/mn-bgblue.gif);
+	background-repeat: repeat-x;
+	height: 22px;
+	padding-right: 20px;
+	padding-left: 20px;
+}
+
+A.Mnav:hover {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 12px;
+	color: #333333;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: middle;
+	background-image: url(images/mn-bgyellow.gif);
+	background-repeat: repeat-x;
+	height: 22px;
+	padding-right: 20px;
+	padding-left: 20px;
+}
+
+.MnavBG {
+	background-image: url(images/mn-bgblue.gif);
+	background-repeat: repeat-x;
+	height: 22px;
+	width: 100%;
+}
+
+/*  Sub Navigation   **********************************/
+
+.Snav {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #797EA4;
+	text-decoration: none;
+	vertical-align: middle;
+	padding: 0, 10px, 0, 10px;
+	height: 21px;
+}
+
+.Snav:hover {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #000000;
+	text-decoration: none;
+	vertical-align: middle;
+	padding: 0, 10px, 0, 10px;
+	height: 21px;
+}
+
+.SnavBg {
+	background-image: url(images/sn-bg.gif);
+	background-color: #CCCCCC;
+	background-repeat: repeat-x;
+	height: 21px;
+	width: 100%;
+}
+
+/* Global navigation links ******************************/
+
+/* Global navigation links ******************************/
+
+A.Gnav {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #8E6A00;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: bottom;
+	background-image: url(images/mn-bgyellow.gif);
+	background-repeat: repeat-x;
+	height: 22px;
+	font-weight: normal;
+	padding-top:3px;
+	padding-right: 10px;
+	padding-left: 10px;
+	display: block;
+}
+
+A.Gnav:link {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #8E6A00;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: bottom;
+	background-image: url(images/mn-bgyellow.gif);
+	background-repeat: repeat-x;
+	height: 22px;
+	font-weight: normal;
+	padding-top:3px;
+	padding-right: 10px;
+	padding-left: 10px;
+	display: block;
+}
+
+A.Gnav:hover {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #FFFFFF;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: bottom;
+	background-image: url(images/mn-bgyellow.gif);
+	background-repeat: repeat-x;
+	height: 22px;
+	font-weight: normal;
+	padding-top:3px;
+	padding-right: 10px;
+	padding-left: 10px;
+}
+/*   Welcome Area / Login Personal Greeting - Welcome, Name  *************************/
+
+.Wname {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 12px;
+	font-style: italic;
+	font-weight: normal;
+	color: #644A00;
+	text-decoration: none;
+	vertical-align: middle;
+	padding-left: 20px;
+}
+
+TD.Wline {
+	background-image: url(images/topstripbg.gif);
+	background-repeat: repeat-x;
+	height: 27px;
+	width: 100%;
+}
+
+/*  Left Navigation Links Build  ***********************/
+
+ul#Lnav {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	background-color: #EBEBEB;
+
+}
+
+ul#Lnav li {
+	border-top: 1px solid #FFFFFF;
+	border-bottom: 1px solid #888888;
+}
+
+ul#Lnav li a:link, ul#Lnav li a:visited {
+	text-decoration: none;
+	display: block;
+	width: 100%;
+	padding-top: 3px;
+	padding-right: 0px;
+	padding-bottom: 3px;
+	padding-left: 20px;
+	background-color: #EBEBEB;
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #737373;
+}
+
+ul#Lnav li a:hover {
+	background-color: #C6C4D7;
+	color: #333333;
+}
+
+TD.Lbg {
+	background-color: #EBEBEB;
+	border-right-color: #737373;
+	border-right-width: 1px;
+	border-right-style: solid;
+	vertical-align: top;
+	width: 220px;
+}
+
+.Ltitle {
+	background-color: #EBEBEB;
+	border-bottom: 1px solid #888888;
+	font-family: "Century Gothic";
+	font-size: 10px;
+	font-style: normal;
+	color: #737373;
+	text-decoration: none;
+	font-weight: bold;
+	vertical-align: middle;
+	padding-left: 20px;
+	height: 30px;
+}
+
+/*   C - Content Area Table Data  *************************/
+
+TD.ContentArea {
+	verticle-align: top;
+	padding-top: 0px;
+	padding-right: 20px;
+	padding-bottom: 0px;
+	padding-left: 20px;
+}
+
+/*   Content Section Title  *************************/
+
+.ContentTitles {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: bold;
+	color: #737373;
+	text-decoration: none;
+	text-align: left;
+	vertical-align: bottom;
+}
+
+/*   Page Title  *************************/
+
+.PageTitle {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 22px;
+	font-style: normal;
+	font-weight: bold;
+	color: #737373;
+	text-decoration: none;
+	text-align: right;
+	vertical-align: bottom;
+	padding-left: 15px;
+}
+
+/*   Selection form  *************************/
+
+.formText {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	font-style: normal;
+	font-weight: normal;
+	color: #000000;
+	text-decoration: none;
+}
+
+.listMenu {
+	font-family: Arial, Verdana;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: normal;
+	color: #000000;
+}
+
+td	{
+	text-align:       left;
+	}
+
+/* C. Form area buttons ******************************/
+
+TD.formLinks {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #C6C4D7;
+	text-decoration: none;
+	text-align: right;
+	vertical-align: middle;
+}
+
+A.formLinks {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #737373;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: middle;
+	font-weight: bold;
+	padding-right: 10px;
+	padding-left: 10px;
+}
+
+A.formLinks:link {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #737373;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: middle;
+	font-weight: bold;
+	padding-right: 10px;
+	padding-left: 10px;
+}
+
+A.formLinks:hover {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	color: #C6C4D7;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: middle;
+	font-weight: bold;
+	padding-right: 10px;
+	padding-left: 10px;
+}
+
+
+
+
+
+
+/* C. Search / Report Results ******************************/
+
+TD.results {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	font-weight: normal;
+	color: #000000;
+	text-decoration: none;
+	text-align: left;
+	vertical-align: middle;
+	border-bottom-width: 1px;
+	border-bottom-style: dotted;
+	border-bottom-color: #999999;
+	padding-top: 3px;
+	padding-bottom: 3px;
+	width: 100%;
+}
+
+TD.resultsBold {
+	font-family: "Century Gothic", Arial, Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color: #000000;
+	text-decoration: none;
+	text-align: left;
+	vertical-align: middle;
+	border-bottom-width: 1px;
+	border-bottom-style: dotted;
+	border-bottom-color: #999999;
+	padding-right: 10px;
+	padding-top: 3px;
+	padding-bottom: 3px;
+}
+
+
+
+
+
+
+
+
+/* C. Form area buttons ******************************/
+
+TD.footerCopywrite {
+	font-family: Arial, Verdana;
+	font-size: 9px;
+	color: #737373;
+	text-decoration: none;
+	text-align: left;
+	vertical-align: bottom;
+	width: 100%;
+}
+
+TD.footerLinks {
+	font-family: Arial, Verdana;
+	font-size: 9px;
+	color: #737373;
+	text-decoration: none;
+	text-align: right;
+	vertical-align:bottom;
+}
+
+A.footerLinks {
+	font-family: Arial, Verdana;
+	font-size: 9px;
+	color: #737373;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: bottom;
+	font-weight: bold;
+	padding-right: 10px;
+	padding-left: 10px;
+}
+
+A.footerLinks:link {
+	font-family: Arial, Verdana;
+	font-size: 9px;
+	color: #737373;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: bottom;
+	font-weight: bold;
+	padding-right: 10px;
+	padding-left: 10px;
+}
+
+A.footerLinks:hover {
+	font-family: Arial, Verdana;
+	font-size: 9px;
+	color: #C6C4D7;
+	text-decoration: none;
+	text-align: center;
+	vertical-align: bottom;
+	font-weight: bold;
+	padding-right: 10px;
+	padding-left: 10px;
+}
+
+TD.RightColBg {
+	background-image: url(images/g-bglogo.gif);
+	background-repeat: no-repeat;
+}
+
+
+/*------------------------------------------------------------*/
+/* This section is MDE engine styles for this particular Skin */
+/*------------------------------------------------------------*/
+/*-------------------*/
+/* Main viewing area */
+/*-------------------*/
+body
+{
+	font-family:				Arial, Verdana;
+	font-size:					8pt;
+}
+p
+{
+	font-size:					8pt;
+}
+h6, h5, h4, h3, h2, h1
+, .presentation-description
+, .screen-description
+{
+	font-family:                "Century Gothic", Arial, Verdana;
+    color:                      #757580;
+    margin-bottom:              8px;
+}
+
+/*------------------*/
+/* Test Manu Layout */
+/*------------------*/
+.menu-layout table
+{
+    margin:                     0px 10px 16px 10px;
+}
+.menu-layout td, .menu-layout a
+{
+	color:						white;
+    font-weight:                bold;
+    padding:                    3px 10px 3px 10px;
+}
+.menu-layout a:hover
+{
+	color:						white;
+	background-color:           #fde9aa;
+	color: 			            black;
+    font-weight:                bold;
+    padding:                    3px 10px 3px 10px;
+}
+.menu-layout td
+{
+    padding:                    1px 10px 2px 10px;
+    /*
+	border-left: 				2px solid #a7bfde;
+	border-top: 				2px solid #a7bfde;
+	border-right:				2px solid #637d9a;
+	border-bottom: 				2px solid #637d9a;
+
+   	background-color : #8396a5;
+	border-left : 2px solid #a5b8c7;
+	border-top : 2px solid #a5b8c7;
+	border-right: 2px solid #617483;
+	border-bottom : 2px solid #617483;
+
+	background-color: 			#859fbc;
+   	background-color : #8396a5;
+    */
+
+	background-color : #7a89a0;
+	border-left : 2px solid #9cabc2;
+	border-top : 2px solid #9cabc2;
+	border-right: 2px solid #586780;
+	border-bottom : 2px solid #586780;
+}
+.content-area
+{
+	padding:                    15px 15px 10px 15px;
+	vertical-align:             top;
+	text-align:                 left;
+}
+
+.search-button-style
+{
+	font-family:                Arial, Verdana;
+	font-size:                  7pt;
+	font-weight:                bold;
+	background-color:           #EDFFED;
+	border-top:                 2px solid #88DD88;
+	border-right:               2px solid #55AA55;
+	border-bottom:              2px solid #55AA55;
+	border-left:                2px solid #88DD88;
+	padding:                    0px 4px 0px 4px;
+	margin:                     0px;
+}
+
+/*-------------------*/
+/* Breadcrumb Styles */
+/*-------------------*/
+.breadcrumb-table
+{
+	border-bottom:              2px solid #f9c21e;
+	padding:                    0px 6px 3px 6px;
+}
+.breadcrumb-url-cell a
+{
+	font-family:                Arial, Verdana;
+	font-size:                  8pt;
+	color:                      #333333;
+    padding:                    2px 8px 2px 8px;
+}
+.breadcrumb-url-cell a:hover
+{
+	background-color:           #fde9aa;
+}
+
+.read-only-value
+{
+	font-family:                Arial, Verdana;
+	font-size:                  8pt;
+	font-weight:                bold;
+	background-color:           #EDEDED;
+    /*
+	border-top:                 2px solid #888888;
+	border-right:               2px solid #555555;
+	border-bottom:              2px solid #000000;
+	border-left:                2px solid #000000;
+    */
+	padding:                    0px 4px 0px 4px;
+	margin-right:               8px;
+	text-align:                 left;
+}
+
+.ro-value
+{
+	font-family:                Arial, Verdana;
+	font-size:                  8pt;
+	background-color:           #dfe6f5;
+	font-weight:                bold;
+    /*
+	border-top:                 2px solid #dfe6f5;
+	border-right:               2px solid #dfe6f5;
+	border-bottom:              2px solid #dfe6f5;
+	border-left:                2px solid #dfe6f5;
+    */
+	padding:                    0px 4px 0px 4px;
+	margin-right:               8px;
+}
+
+.action-add-response-success-text
+{
+	margin:                     4px 10px 10px 4px;
+	padding:                    4px 10px 10px 4px;
+	border:                     solid lightGray 3px;
+	font-family:                Arial;
+	font-size:                  12pt;
+	font-weight:                bold;
+	font-style:                 italic;
+}
+.savemsg-text
+{
+	margin:                     4px 10px 10px 4px;
+	padding:                    4px 10px 10px 4px;
+	border:                     solid #CBCBCB;
+	color:                      #CBCBCB;
+	font-family:                Arial;
+	font-size:                  12pt;
+}
+.known-exception-return-text
+{
+	text-align:                 center;
+}
+.known-exception-return-text a
+{
+	font-family:                Arial;
+	font-size:                  12pt;
+	font-weight:                bold;
+}
+.no-results-found
+{
+	padding-left:               10px;
+	font-family:                Arial;
+	font-size:                  12pt;
+	font-weight:                bold;
+	font-style:                 italic;
+}
+.known-exception-text
+{
+	margin:                     4px 10px 10px 4px;
+	padding:                    4px 10px 10px 4px;
+	border:                     solid red 3px;
+	font-family:                Arial;
+	font-size:                  12pt;
+	font-weight:                bold;
+	font-style:                 italic;
+}
+.calendar-grid table
+{
+	width:                      100%;
+}
+.calendar-grid th
+{
+	text-align:                 center;
+    background-color:           lightBlue;
+    border-top:                 1px solid #BBBBFF;
+    border-bottom:              1px solid #000088;
+    border-left:                1px solid #BBBBFF;
+    border-right:               1px solid #000088;
+}
+.calendar-grid td
+{
+	border:                     1px solid black;
+	vertical-align:             top;
+}
+
+.day-table td
+{
+	font-family:                Arial;
+	font-size:                  7pt;
+	border:                     0px solid black;
+}
+.day-table th
+{
+	font-family:                Arial;
+	font-size:                  8pt;
+	width:                      100%;
+	border:                     0px solid black;
+	vertical-align:             top;
+	text-align:                 right;
+    background-color:           white;
+}
+.calendar-date-tasks
+{
+	font-family:                Arial;
+	font-size:                  8pt;
+}
+/*
+.calendar-grid table
+{
+	position:                   relative;
+	height:                     100%;
+	width:                      100%;
+}
+.calendar-grid th
+{
+	height:                     20px;
+	width:                      14.28%;
+	text-align:                 center;
+    background-color:           lightBlue;
+    border-top:                 1px solid #BBBBFF;
+    border-bottom:              1px solid #000088;
+    border-left:                1px solid #BBBBFF;
+    border-right:               1px solid #000088;
+}
+.calendar-grid td
+{
+	border:                     1px solid black;
+	position:                   relative;
+  	left:                       0;
+  	bottom:                     0;
+	font-family:                Verdana, Arial, 'Times New Roman';
+	font-size:                  10pt;
+	padding:                    5px;
+	color:                      black;
+}
+
+.calendar-weekend-day-text, .calendar-week-day-text
+{
+	position:                   relative;
+  	left:                       0;
+  	bottom:                     0;
+	font-family:                Verdana, Arial, 'Times New Roman';
+	font-size:                  7pt;
+	color:                      white;
+}
+.calendar-date-text
+{
+	position:                   absolute;
+  	right:                      0px;
+  	top:                        0;
+	font-family:                Verdana, Arial, 'Times New Roman';
+	font-size:                  7pt;
+	color:                      darkBlue;
+	padding:                    1px;
+}
+.calendar-date-tasks
+{
+	position:                   absolute;
+  	top:                        20px;
+  	bottom:                     15px;
+	font-family:                Arial, Verdana, 'Times New Roman';
+	font-size:                  7pt;
+	color:                      darkRed;
+}
+*/
+.all-that-apply-box
+, .grid-scroll-box
+, .bp-list-box
+, .four-to-five-cols-box
+, .two-to-three-cols-box
+{
+    overflow:            auto; 
+    empty-cells:         show; 
+}
+.grid-scroll-rectangle
+{
+    height:              490px; /* This must be in sync with grid_height variable in style sheets */
+}
+.four-to-five-cols-table
+{
+    height:              125; /* This must be in sync with grid_height variable in style sheets */
+	border-left:                4px solid #dfe6f5;
+	border-top:                 4px solid #dfe6f5;
+	border-right:               4px solid #9ca2b1;
+	border-bottom:              4px solid #9ca2b1;
+    padding:                    0;
+    margin:                     0;
+}
+.all-that-apply-table
+, .all-that-apply-box
+{
+    height:              125; /* This must be in sync with f_MaxHeight in com.wds.html.wds_cb_values */
+}
+.bp-list-box
+, .bp-list-table
+{
+    height:              132; /* This must be in sync with f_MaxHeight in com.wds.html.wds_cb_values */
+}
+.four-to-five-cols-box
+{
+    height:              85; /* This must be in sync with f_MaxHeight in com.wds.html.wds_cb_values */
+}
+.all-that-apply-box, .radio-box, .radio-horizontal, bp-list-box
+{
+	border:                     1px solid #AAAAAA
+						1px solid #666666
+						1px solid #666666
+						1px solid #AAAAAA;
+	color:                      black;
+	white-space:                nowrap;
+}
+
+.all-that-apply-text, .radio-text
+{
+	color:                      black;
+	padding:                    0px 5px 0px 8px;
+	font-size:                  8pt;
+	font-family:                Arial, Verdana;
+	/*
+	border:                     1px solid #AAAAAA
+						1px solid #666666
+						1px solid #666666
+						1px solid #AAAAAA;
+	white-space:                nowrap;
+	border:                     1px solid blue;
+	*/
+}
+.presentation-description
+{
+	font-size:                  14pt;
+}
+
+.job-task-grid table
+{
+	font-family:                Arial, Verdana;
+}
+.job-task-grid th
+{
+    border-top:                 3px solid #BBBBFF;
+    border-right:               3px solid #8888CC;
+    border-bottom:              3px solid #8888CC;
+    border-left:                3px solid #BBBBFF;
+
+	background-color:           darkBlue;
+	color:                      white;
+	text-align:                 center;
+
+	padding:                    2px 5px 2px 2px;
+}
+.job-task-grid td
+{
+	border-botom:               1px solid darkBlue;
+}
+
+.calendar-date-job-task-children-title td
+, .calendar-date-job-task-children td
+, .calendar-date-job-task-children
+, .calendar-date-job-task-parents-title td
+, .calendar-date-job-task-parents td
+, .calendar-date-job-task-parents
+{
+	font-family:                Arial;
+	vartical align:             top;
+	font-size:                  8pt;
+}
+
+.calendar-date-job-task-children-title td
+, .calendar-date-job-task-children td
+, .calendar-date-job-task-parents-title td
+, .calendar-date-job-task-parents td
+{
+	border-bottom:              1px solid darkBlue;
+	padding-bottom:             3px;
+}
+
+.calendar-date-job-task-children-title td
+, .calendar-date-job-task-parents-title td
+{
+}
+
+.calendar-date-job-task-children-title td
+, .calendar-date-job-task-children td
+, .calendar-date-job-task-children a
+, .calendar-date-job-task-children
+{
+	color:                      gray;
+	background-color:           #DDDDDD;
+	color:                      black;
+}
+.calendar-date-job-task-parents-title td
+, .calendar-date-job-task-parents td
+, .calendar-date-job-task-parents a
+, .calendar-date-job-task-parents
+{
+	font-size:                  10pt;
+	color:                      darkBlue;
+}
+
+.calendar-date-job-task-children
+, .calendar-date-job-task-parents
+{
+}
+
+.screen-description
+{
+	font-size:                  12pt;
+	padding-top:                8px;
+}
+
+.presentation-description, .screen-description
+{
+	font-family:                Arial;
+	font-weight:                bold;
+	font-style:                 italic;
+}
+
+.table-dump th, .table-dump td
+{
+    border-top:                 1px solid #BBBBFF;
+    border-bottom:              1px solid #000088;
+
+    border-left:                1px solid #BBBBFF;
+    border-right:               1px solid #000088;
+
+	padding-left:               5px;
+	padding-right:              5px;
+	padding-top:                3px;
+	padding-bottom:             3px;
+	font-size:                  7pt;
+	font-family:                'Times New Roman';
+	white-space:                nowrap;
+}
+
+.table-dump th
+{
+	/*
+	background-color:           darkBlue;
+	*/
+	color:                      white;
+	background-color:           #859fbc;
+	border-left:                2px solid #a7bfde;
+	border-top:                 2px solid #a7bfde;
+	border-right:               2px solid #637d9a;
+	border-bottom:              2px solid #637d9a;
+}
+
+.form-matrix th, .form-matrix td
+{
+    padding-left:               3px;
+    padding-right:              3px;
+    padding-top:                1px;
+    padding-bottom:             1px;
+    font-family:                'Times New Roman';
+}
+
+.form-matrix td
+{
+    font-size:                  8pt;
+    background-color:           #d7dae3;
+	border-left :               1px solid #9cabc2;
+	border-top :                1px solid #9cabc2;
+	border-right:               1px solid #586780;
+	border-bottom :             1px solid #586780;
+}
+
+.form-matrix th
+{
+	background-color :          #7a89a0;
+	border-left :               2px solid #9cabc2;
+	border-top :                2px solid #9cabc2;
+	border-right:               2px solid #586780;
+	border-bottom :             2px solid #586780;
+    font-size:                  9pt;
+    color:                      white;
+	vertical-align:             bottom;
+}
+/*-------------*/
+/* Form Styles */
+/*-------------*/
+.form-table
+{
+    /*
+	background-color:           #859fbc;
+	border-left:                2px solid #a7bfde;
+	border-top:                 2px solid #a7bfde;
+	border-right:               2px solid #637d9a;
+	border-bottom:              2px solid #637d9a;
+
+	border-left:                2px solid #ceb9ee;
+	border-top:                 2px solid #ceb9ee;
+	border-right:               2px solid #8a75aa;
+	border-bottom:              2px solid #8a75aa;
+
+	background-color:           #c2d0d1;
+	border-left:                4px solid #e4f2f3;
+	border-top:                 4px solid #e4f2f3;
+	border-right:               4px solid #a0b0b0;
+	border-bottom:              4px solid #a0b0b0;
+
+	padding:                    0px;
+    */
+
+	background-color:           #bec4d3;
+	border-left:                4px solid #dfe6f5;
+	border-top:                 4px solid #dfe6f5;
+	border-right:               4px solid #9ca2b1;
+	border-bottom:              4px solid #9ca2b1;
+
+	padding:                    5px 10px 5px 10px;
+	margin:                     0px 0px 10px 0px;
+}
+
+.form-button
+{
+	margin:                     0px 0px 0px 0px;
+	padding:                    0px 0px 0px 0px;
+}
+
+.form-button
+, .link-button
+{
+	background-color:           #c2d0d1;
+	border-left:                2px solid #e4f2f3;
+	border-top:                 2px solid #e4f2f3;
+	border-right:               2px solid #a0b0b0;
+	border-bottom:              2px solid #a0b0b0;
+	margin:                     0px 0px 0px 0px;
+	padding:                    0px 0px 0px 0px;
+    font-family:                Arial, Verdana, 'Times New Roman';
+    font-size:                  9pt;
+    font-weight:                bold;
+}
+
+.link-button
+{
+	margin:                     0px 0px 0px 0px;
+	padding:                    3px 4px 3px 5px;
+}
+
+.changes-applied-text
+{
+    text-align:                 center;
+    font-weight:                bold;
+    color:                      gray;
+    padding:                    2px 20px 2px 20px;
+    border:                     2px solid gray;
+}
+
+.adjacent-required-form-label-cell
+, .wds-frm-section
+, .adjacent-form-label-cell
+{
+	text-align:                 right;
+}
+
+.required-form-label-cell
+{
+	text-align:                 left;
+}
+
+.adjacent-required-form-label-cell
+, .required-form-label-cell
+, .append-mid-text-required
+{
+	color:                      darkRed;
+	font-weight:                bold;
+}
+
+.adjacent-required-form-label-cell
+, .required-form-label-cell
+, .adjacent-form-label-cell
+, .wds-frm-section
+, .form-label-cell
+, .append-mid-text
+, .append-mid-text-required
+, .append-mid-text
+{
+	font-family:                Arial, Verdana, Courier;
+	font-size:                  8pt;
+}
+
+.required-input
+{
+	background-color:           #FFFFCC;
+}
+
+input
+, select
+, textarea
+, .required-input input
+{
+	font-family:                Arial, Verdana, courier;
+	font-size:                  7pt;
+}
+
+input
+{
+	background-color:           white;
+}
+
+.input-widget-text, .input-help-text
+{
+	font-family:                Arial;
+	font-size:                  7pt;
+	padding-left:               6px;
+	margin:                     1px 3px 1px 3px;
+	padding:                    1px 3px 1px 3px;
+}
+
+.input-widget-text
+{
+	color:                      darkGreen;
+    /*
+	border-left:                1px solid #dfe6f5;
+	border-top:                 1px solid #dfe6f5;
+	border-right:               1px solid #9ca2b1;
+	border-bottom:              1px solid #9ca2b1;
+    */
+}
+
+.form-display-cell
+{
+    vertical-align:             center;
+}
+.form-display-value
+{
+	background-color:           #bec4d3;
+    color:                      blue;
+    border:                     0px solid #FFFFFF;
+}
+
+.input-help-text
+{
+	/*
+	font-size:                  7pt;
+	padding-left:               6px;
+	*/
+	color:                      darkBlue;
+	/*
+	border-left:                1px solid #dfe6f5;
+	border-top:                 1px solid #dfe6f5;
+	border-right:               1px solid #9ca2b1;
+	border-bottom:              1px solid #9ca2b1;
+    */
+}
+
+.wds-frm-section
+{
+	font-size:                  9pt;
+	font-weight:                bold;
+    width:                      400px;
+	vertical-align:             center;
+    text-align:                 center;
+	padding:                    0px 8px 0px 8px; /* T R B L */
+	margin:                     2px 8px 15px 8px;
+	border-top:                 2px solid #9ca2b1;
+	border-right:               2px solid #dfe6f5;
+	border-bottom:              2px solid #dfe6f5;
+	border-left:                2px solid #9ca2b1;
+    /*
+	border-bottom:              2px solid #8a75aa;
+    background-color:           #EFEFEF;
+    */
+    color:                      black;
+}
+
+.wds-frm-txt
+{
+    background-color:           #DDDDDD;
+    vertical-align:             center;
+    width:                      500px;
+    padding:                    8px;
+    font-size:                  8pt;
+
+	border-top:                 2px solid #9ca2b1;
+	border-right:               2px solid #dfe6f5;
+	border-bottom:              2px solid #dfe6f5;
+	border-left:                2px solid #9ca2b1;
+
+    margin:                     6px;
+}
+
+.breadcrumb-links a
+{
+    font-family:                Arial;
+    font-size:                  10pt;
+    font-weight:                bold;
+    color:                      darkRed;
+}
+.breadcrumb-links
+{
+    padding-bottom:             8px;
+}
+.data-table th
+, .data-table td
+, .data-table-wrap td
+{
+    /*
+    border-top:                 1px solid #BBBBFF;
+    border-right:               1px solid #8888CC;
+    border-bottom:              1px solid #8888CC;
+    border-left:                1px solid #BBBBFF;
+    */
+    padding-left:               3px;
+    padding-right:              3px;
+    padding-top:                1px;
+    padding-bottom:             1px;
+    font-family:                'Times New Roman';
+}
+.data-table th
+, .data-table-wrap th
+{
+	background-color :          #7a89a0;
+	border-left :               2px solid #9cabc2;
+	border-top :                2px solid #9cabc2;
+	border-right:               2px solid #586780;
+	border-bottom :             2px solid #586780;
+    font-size:                  9pt;
+    color:                      white;
+	vertical-align:             bottom;
+}
+.data-table td
+, .data-table-wrap td
+{
+    font-size:                  8pt;
+    background-color:           #d7dae3;
+	border-left :               1px solid #9cabc2;
+	border-top :                1px solid #9cabc2;
+	border-right:               1px solid #586780;
+	border-bottom :             1px solid #586780;
+}
+.data-table td
+{
+    white-space:                nowrap;
+}
+.data-table-wrap td
+{
+    white-space:                normal;
+}
+.report-stats
+{
+    padding-top:                4px;
+    padding-left:               10px;
+    text-align:                 left;
+    font-size:                  10pt;
+    font-family:                Arial, Verdana;
+    font-weight:                bold;
+    font-style:                 italic;
+}
+.report-rows
+{
+    border-bottom:              2px solid gray;
+    font-size:                  7pt;
+}
+.report-cols
+{
+}
+.flag-true
+{
+    /* background-color:        #AAFFAA; */
+}
+.flag-false
+{
+    /* background-color:        #FFAAAA; */
+}
+.starts-with-zero-byte
+{
+    border-top:                 4px solid #EEEEEE;
+    border-bottom:              4px solid #CCCCCC;
+
+    border-left:                4px solid #EEEEEE;
+    border-right:               4px solid #CCCCCC;
+    background-color:           #DDDDDD;
+}
+
+.grid-base-table td
+{
+    padding-right:              9px;
+}
+
+.inv-summary-header th
+, .inv-summary-header td
+{
+    font-family:                Arial;
+    padding:                    2px 4px 2px 4px;
+}
+
+.inv-summary-header table
+{
+    margin-left:                20px;
+    margin-bottom:              20px;
+}
+
+.inv-summary-header td
+{
+    font-size:                  8pt;
+	border-left :               1px solid #9cabc2;
+	border-top :                1px solid #9cabc2;
+	border-right:               1px solid #586780;
+	border-bottom :             1px solid #586780;
+    white-space:                nowrap;
+}
+
+.inv-summary-header th
+{
+	background-color :          #7a89a0;
+	border-left :               2px solid #9cabc2;
+	border-top :                2px solid #9cabc2;
+	border-right:               2px solid #586780;
+	border-bottom :             2px solid #586780;
+    font-size:                  9pt;
+    color:                      white;
+}
+.form-table-hide
+{
+    visibility: hidden;
+}
+.submit-links
+{
+    text-align:                 left;
+    padding:                    0px 0px 0px 12px;
+}
+.submit-links a
+/* .submit-link */
+{
+    font-family:                Arial, Verdana, 'Times New Roman';
+    font-size:                  9pt;
+    font-weight:                bold;
+    margin:                     0px 0px 0px 0px;
+    padding:                    0px 6px 0px 6px;
+}
+
+.submit-links a:hover
+{
+    background-color:           #CCCCCC;
+}
+
+.email-table-cell
+{
+    padding:                    8px;
+}
+
+.email-table-cell-info
+{
+    font-size:                  8pt;
+    font-family:                'Arial';
+    width:                      150px;
+}
+
+.no-wrap
+, .zero-size-no-wrap
+{
+    white-space:                nowrap;
+}
+
+.zero-size-table
+, .zero-size-no-wrap
+{
+    border:                     0px;
+    padding:                    0px;
+    margin:                     0px;
+}
+
+.estore-cell-pic
+{
+    padding-top:            80px;
+    padding-left:           10px;
+}
+.estore-cell-pic-text
+{
+    padding-left:           10px;
+    font-size:              8pt;
+}
+
+div.tableContainerFixed {
+	width:   100%;		/* table width will be 99% of this*/
+/*	height:   595px; 	 must be greater than tbody*/
+	overflow: auto;
+	margin: 0 auto;
+	}
+
+.tableContainerFixed table {
+	width: 99%;		/*100% of container produces horiz. scroll in Mozilla*/
+	border: solid 1px slategray;
+	}
+	
+.tableContainerFixed table>tbody	{  /* child selector syntax which IE6 and older do not support*/
+	overflow: auto; 
+/*	height: 435px;		   */
+	}
+
+.tableContainerFixed thead td	{
+    font-size:        8pt;
+	background-color :          #7a89a0;
+	border-left :     1px solid #9cabc2;
+	border-top :      1px solid #9cabc2;
+	border-right:     1px solid #586780;
+	border-bottom :   1px solid #586780;
+	font-weight:      bold;
+	text-align:       center;
+	position:         relative; 
+	top:              expression(document.getElementById("data").scrollTop-2); /*IE5+ only*/
+	}
+	
+.tableContainerFixed tbody td	{
+    font-size:        8pt;
+    background-color:           #EDEDED; /* #dfe6f5; #dddddd; #dfe6f5;  #a0b0b0; #d7dae3;	   */
+	border-left :     1px solid #9cabc2;
+	border-top :      1px solid #9cabc2;
+	border-right:     1px solid #586780;
+	border-bottom :   1px solid #586780;
+	padding-right:    2px;
+	text-align:       left;
+	vertical-align: top;
+    white-space:        nowrap;
+	}
+
+.wds-frm-txt-normal
+{
+    vertical-align:             center;
+    width:                      500px;
+    padding:                    8px;
+    font-size:                  8pt;
+
+    margin:                     6px;
+}
+
+.tableContainerException {
+    font-size:        8pt;
+  	font-weight:      bold;	      
+	text-align:       left;
+	vertical-align: top;
+	vertical-align: text-top;
+	background-color :          #ededed;
+	border-left :     0px solid #ededed;
+	border-top :      0px solid #ededed;
+	border-right:     0px solid #ededed;
+	border-bottom :   0px solid #ededed;
+	}
+
+.tableContainerException table {
+    font-size:        8pt;
+  	font-weight:      bold;	      
+	text-align:       left;
+	vertical-align: top;
+	vertical-align: text-top;
+	background-color :          #ededed;
+	border-left :     0px solid #ededed;
+	border-top :      0px solid #ededed;
+	border-right:     0px solid #ededed;
+	border-bottom :   0px solid #ededed;
+	}
+
+.tableContainerException table tr {
+    font-size:        8pt;
+  	font-weight:      bold;	      
+	text-align:       left;
+	vertical-align: top;
+	vertical-align: text-top;
+	background-color :          #ededed;
+	border-left :     0px solid #ededed;
+	border-top :      0px solid #ededed;
+	border-right:     0px solid #ededed;
+	border-bottom :   0px solid #ededed;
+	}
+
+.tableContainerException table tr td {
+    font-size:        8pt;
+  	font-weight:      bold;	      
+	text-align:       left;
+	vertical-align:   top;
+	background-color :          #ededed;
+	border-left :     0px solid #ededed;
+	border-top :      0px solid #ededed;
+	border-right:     0px solid #ededed;
+	border-bottom :   0px solid #ededed;
+	}
+
+/*------------------------------------------------------*/
+/* Bob L. new scrolling grid with fixed headers support */
+/*------------------------------------------------------*/
+
+div.fixedHeaderTableOuter {
+
+	background-color:           #bec4d3;
+	border-left:                4px solid #dfe6f5;
+	border-top:                 4px solid #dfe6f5;
+	border-right:               4px solid #9ca2b1;
+	border-bottom:              4px solid #9ca2b1;
+
+	padding:                    15px 0px 43px 0px; /* T R B L */
+	margin:                     0px 0px 0px 0px;
+	width: 1030px;	 
+	}
+
+div.fixedHeaderTableOuterMainPage {
+
+	background-color:           #bec4d3;
+	border-left:                4px solid #dfe6f5;
+	border-top:                 4px solid #dfe6f5;
+	border-right:               4px solid #9ca2b1;
+	border-bottom:              4px solid #9ca2b1;
+
+	padding:                    15px 0px 43px 0px; /* T R B L */
+	margin:                     0px 0px 0px 0px;	 
+	}
+
+div.fixedHeaderTableContainer {
+	/*position: relative;	/* to capture the absolutely positioned table header */*/
+	/*width: 500px;		*/
+	background-color :          #bec4d3;
+/*	padding:                    0px 0px 0px 0px; /* T R B L */*/
+	/*margin:                     0px 0px 0px 0px;*/
+	}
+
+/* this enables the table to scroll without scrolling the page */
+div.fixedHeaderInnerframe {
+	overflow: auto;	
+	width: auto;	
+	height: 258px;		/* height is required */
+	background-color :          #bec4d3;
+	}
+
+/* position the row of column heads above the table */
+.fixedHeaderTableContainer thead tr {
+	position: absolute;	/* throws the header out of the table */
+	top: 0px;
+	left: 0px;			
+	background-color :          #bec4d3;
+	}
+	
+.fixedHeaderTableContainer tfoot tr {
+	position: absolute;	/* throws the footer out of the table */
+	top: 291px;
+	left: 0px;			
+	background-color :          #bec4d3;
+	}
+
+.fixedHeaderInnerframe table {
+	border-right: solid 1px slategray;
+/*	width: 100%;*/
+	background-color :          #bec4d3;
+	}
+	
+.fixedHeaderInnerframe thead tr td	{
+    font-size:        8pt;
+	background-color :          #bec4d3;
+	border-left :     1px solid #bec4d3;
+	border-top :      1px solid #bec4d3;
+	border-right:     1px solid #bec4d3;
+	border-bottom :   1px solid #bec4d3;
+	font-weight:      bold;
+	text-align:       center;
+  /*	width:  70px; */ /*Firefox needs this*/
+	}
+	
+.fixedHeaderTitleTDSKU {
+    font-size:                  8pt;
+	background-color:           #bec4d3;
+	border-left:                1px solid #bec4d3;
+	border-top:                 1px solid #bec4d3;
+	border-right:               1px solid #bec4d3;
+	border-bottom:              1px solid #bec4d3;
+	font-weight:                bold;
+	text-align:                 left;
+  /*	width:                      140px; */ /*Firefox needs this*/
+	}
+	
+.fixedDataTDSKU{
+    font-size:                  8pt;
+	background-color:           #bec4d3;
+	border-left:                1px solid #bec4d3;
+	border-top:                 1px solid #bec4d3;
+	border-right:               1px solid #bec4d3;
+	border-bottom:              1px solid #bec4d3;
+	font-weight:                bold;
+  	/*width:                      130px;*/ /*Firefox needs this*/
+	}
+	
+.fixedHeaderInnerframe td	{
+    font-size:                  8pt;
+    background-color:           #bec4d3; /* red; #dfe6f5; #dddddd; #dfe6f5;  #a0b0b0; #d7dae3;	   */
+    /*
+    whitespace:                 nowrap;
+    */
+	border-left :               1px solid #9cabc2; 
+	border-top :                1px solid #9cabc2; 
+	border-right:               1px solid #586780; 
+	border-bottom :             1px solid #586780; 
+	padding-right:              2px;
+  	/*width:                      130px; */ /* 70px; Firefox needs this*/
+	}
+
+.fixedHeaderInnerframe tfoot td	{
+    font-size:        8pt;
+	background-color :          #bec4d3;
+	border-left :     1px solid #bec4d3;
+	border-top :      1px solid #bec4d3;
+	border-right:     1px solid #bec4d3;
+	border-bottom :   1px solid #bec4d3;
+	font-weight:      bold;
+	text-align: center;
+  	width:  70px; /*Firefox needs this*/
+	}
+
+.fixedHeaderTitle{
+    font-size:        8pt;
+	background-color :          #bec4d3;
+	/*border-left :     1px solid #9cabc2;
+	border-top :      1px solid #9cabc2;
+	border-right:     1px solid #9cabc2;
+	border-bottom :   1px solid #9cabc2;
+	*/
+	font-weight:      bold;
+	text-align:       left;
+	}
+
+td.staticHelper {
+	font-size: 11px;
+	font-family: arial;
+	white-space: nowrap;
+}
+
+.specialProjectTable {
+	width: 600px;
+	background-color:           #bec4d3;
+	margin:                     0px 0px 10px 0px;	
+}
+
+.specialProjectOuterTable {
+	width: 610px;
+	background-color:           #bec4d3;
+	border-left:                4px solid #dfe6f5;
+	border-top:                 4px solid #dfe6f5;
+	border-right:               4px solid #9ca2b1;
+	border-bottom:     			4px solid #9ca2b1;
+ 
+	margin:                     0px 0px 10px 0px;	
+}
+
+.view-value
+{
+	font-family:                Arial, Verdana;
+	font-size:                  8pt;
+	background-color:           #dfe6f5;
+	font-weight:                bold;
+	color:						gray;
+    /*
+	border-top:                 2px solid #dfe6f5;
+	border-right:               2px solid #dfe6f5;
+	border-bottom:              2px solid #dfe6f5;
+	border-left:                2px solid #dfe6f5;
+    */
+	padding:                    0px 4px 0px 4px;
+	margin-right:               8px;
+}
+
+.successmsg-text
+{
+	margin: 0px 10px 10px 4px;
+	padding: 4px 2px 6px 4px;
+	border: solid #108101;
+	color: #0A0A0A;
+	font-family: Arial;
+	font-size: 12pt;
+}

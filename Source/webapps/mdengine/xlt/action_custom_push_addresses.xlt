@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+    <xsl:template match="/">
+        <!-- <h1>Found Root</h1> -->
+        <xsl:apply-templates select="/psh_order_ship"/>
+    </xsl:template>
+    <xsl:template match="psh_order_ship">
+        <!-- <h1>Found Main Node</h1> -->
+        <xsl:variable name="grid_height" select="'125px'"/>
+        <form name="maxtrix_form" action="action_custom_push_addresses_p.jsp" method="POST">
+        <table class="four-to-five-cols-table" style="height: {$grid_height};"><tr><td>
+   	    <div class="four-to-five-cols-box" style="height: {$grid_height};">
+   	    <div class="form-matrix">
+        <table border="3" cellspacing="0">
+            <xsl:apply-templates select="header/wds_xml_query/rows"/>
+            <xsl:apply-templates select="body/wds_xml_query/rows"/>
+        </table>
+    	</div>
+    	</div>
+        </td></tr></table>
+        <xsl:apply-templates select="qoh/wds_xml_query/rows"/>
+        <br/>
+        <xsl:variable name="id" select="/psh_order_ship/@IM_PUSH_REQUEST_ID"/>
+        <input type="hidden" name="IM_PUSH_REQUEST_ID" value="{$id}"/>
+        <xsl:variable name="num_cols" select="/psh_order_ship/header/wds_xml_query/rows/@count"/>
+        <input type="hidden" name="NUM_COLS" value="{$num_cols}"/>
+        <input type="hidden" name="BTN_PRESSED" value=""/>
+        <input type="button" class="form-button" name="save" value="Remove Checked" onClick="this.form.submit();"/>
+        </form>
+    </xsl:template>
+
+    <!--
+         Header
+    -->
+    <xsl:template match="header/wds_xml_query/rows">
+        <!-- <h1>Header Rows</h1> -->
+        <tr>
+            <xsl:apply-templates select="row"/>
+            <th>Remove</th>
+        </tr>
+        <xsl:text>&#010;</xsl:text>
+    </xsl:template>
+    <xsl:template match="header/wds_xml_query/rows/row">
+        <!-- <h1>Rows Row</h1> -->
+        <xsl:choose>
+            <xsl:when test="position() = 1">
+                <!-- Do Nothing On Purpose -->
+            </xsl:when>
+            <xsl:otherwise>
+                <th>
+                    <xsl:value-of select="col[ 1]"/>
+                </th>
+            </xsl:otherwise>
+        </xsl:choose>
+        <xsl:text>&#010;</xsl:text>
+        <xsl:if test="position() &gt; 4">
+            <xsl:variable name="col_pos" select="position() - 5"/>
+            <xsl:variable name="col_name" select="col[ 1]"/>
+            <input type="hidden" name="V_COL_{$col_pos}" value="{$col_name}"/>
+        </xsl:if>
+    </xsl:template>
+
+    <!--
+         Body
+    -->
+    <xsl:template match="body/wds_xml_query/rows">
+        <!-- <h1>Data Rows</h1> -->
+        <xsl:apply-templates select="row"/>
+    </xsl:template>
+    <xsl:template match="body/wds_xml_query/rows/row">
+        <!-- <h1>Data Rows Row</h1> -->
+        <tr>
+            <xsl:apply-templates select="col"/>
+            <td>
+                <xsl:variable name="key_val" select="."/>
+                <xsl:variable name="pos" select="position()"/>
+                <input type="checkbox" name="V_CB_REMOVE_{$pos}" onClick="this.form.V_REMOVE_{$pos}.value = this.checked ? 'Y' : 'N';"/>
+                <input type="hidden" name="V_REMOVE_{$pos}" value="N"/>
+            </td>
+        </tr>
+    </xsl:template>
+    <xsl:template match="body/wds_xml_query/rows/row/col">
+        <!-- <h1>Data Rows Row</h1> -->
+        <xsl:choose>
+            <xsl:when test="position() = 1">
+                <xsl:variable name="key_val" select="."/>
+                <!-- <xsl:variable name="parent_pos" select="count(../preceding-sibling::row) + 1"/> -->
+                <xsl:variable name="parent_pos" select="number(../@pos) + 1"/>
+                <input type="hidden" name="V_KEY_{$parent_pos}" value="{$key_val}"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <td>
+                    <xsl:value-of select="."/>
+                </td>
+                <xsl:text>&#010;</xsl:text>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    <!--
+         QOH
+    -->
+    <xsl:template match="qoh/wds_xml_query/rows">
+        <!-- <h1>QOH Rows</h1> -->
+        <br/>
+        <div class="data-table">
+        <table cellspacing="0">
+        <tr>
+            <th><xsl:text></xsl:text></th>
+            <th>Number Of Orders</th>
+			<xsl:for-each select="/psh_order_ship/header/wds_xml_query/rows/row">
+                <xsl:choose>
+                    <xsl:when test="position() = 1">
+                        <!-- Do Nothing on Purpose -->
+                    </xsl:when>
+                    <xsl:when test="text() = ''">
+                        <xsl:text></xsl:text>
+                    </xsl:when>
+                    <xsl:when test="position() &gt; 5">
+                        <th>
+                            <!--
+                            <xsl:value-of select="position()"/>
+                            <xsl:text>:</xsl:text>
+                            <xsl:value-of select="number( /psh_order_ship/header/wds_xml_query/cols/@count)"/>
+                            <xsl:text>:</xsl:text>
+                            <xsl:text>:</xsl:text>
+                            -->
+                            <xsl:value-of select="col[ 1]"/>
+                        </th>
+                    </xsl:when>
+                    <xsl:otherwise>
+                    </xsl:otherwise>
+                </xsl:choose>
+    	    </xsl:for-each>
+        </tr>
+        <xsl:text>&#010;</xsl:text>
+        <xsl:apply-templates select="row"/>
+        </table>
+        </div>
+        <xsl:text>&#010;</xsl:text>
+        <xsl:text>&#010;</xsl:text>
+    </xsl:template>
+    <xsl:template match="qoh/wds_xml_query/rows/row">
+        <!-- <h1>QOH Rows Row</h1> -->
+        <tr>
+            <th>
+                <xsl:choose>
+                    <xsl:when test="position() = 1">
+                        <xsl:text>Totals To Ship:</xsl:text>
+                    </xsl:when>
+                    <xsl:when test="position() = 2">
+                        <xsl:text>Quantity Available:</xsl:text>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:text>Remaining Quantity:</xsl:text>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </th>
+            <xsl:apply-templates select="col"/>
+        </tr>
+        <xsl:text>&#010;</xsl:text>
+    </xsl:template>
+    <xsl:template match="qoh/wds_xml_query/rows/row/col">
+        <td>
+            <xsl:value-of select="."/>
+        </td>
+        <xsl:text>&#010;</xsl:text>
+    </xsl:template>
+</xsl:stylesheet>

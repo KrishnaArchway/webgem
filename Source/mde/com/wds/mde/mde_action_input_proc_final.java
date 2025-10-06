@@ -1,0 +1,63 @@
+package com.wds.mde;
+
+
+//=============================================================================
+// IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPO
+// IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPO
+// IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPORTS  IMPO
+//=============================================================================
+import com.wds.utils.*;
+import com.wds.html.*;
+import com.wds.xml.*;
+import java.util.*;
+
+// Servlet Stuff
+import javax.servlet.http.HttpSession;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.jsp.JspWriter;
+
+// Exceptions
+import java.sql.SQLException;
+import java.io.IOException;
+import java.lang.ClassNotFoundException;
+import org.xml.sax.SAXException;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerConfigurationException;
+import javax.xml.transform.TransformerException;
+
+/**
+ * This implements the grid request base.
+ */
+public class mde_action_input_proc_final
+extends mde_action_parameters_proc_response_base
+// implements mde_action_interface
+{
+    //==========================================================================
+    // public  public  public  public  public  public  public  public  public  p
+    // public  public  public  public  public  public  public  public  public  p
+    // public  public  public  public  public  public  public  public  public  p
+    //==========================================================================
+
+    //==========================================================================
+    // constructors
+    //==========================================================================
+    /**
+     * Default constructor.
+     */
+    public mde_action_input_proc_final( HttpSession          a_session
+                                      , HttpServletRequest   a_request
+                                      , HttpServletResponse  a_response
+                                      , JspWriter            a_out)
+    throws wds_properties_exception
+    {
+        super( a_session
+             , a_request
+             , a_response
+             , a_out);
+    }
+    
+    public String prefix()
+    throws wds_form_exception
+    { return ""; }
+}

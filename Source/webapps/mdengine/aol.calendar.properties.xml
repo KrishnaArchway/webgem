@@ -1,0 +1,22 @@
+<?xml version="1.0">
+<properties>
+    <propertylist name="local">
+          <property name="database_driver"             label="Database Driver"                type="string"   value="jdbc:oracle:oci8:@egemdev"/>
+          <property name="database_user"               label="Database Username"              type="string"   value="egem_prod"/>
+          <property name="database_pass"               label="Database Password"              type="string"   value="egem_prod"/>
+          <property name="database_sid"                label="Database SID"                   type="string"   value="archwg"/>
+          <property name="database_server"             label="Database Server"                type="string"   value="10.0.0.27"/>
+          <property name="database_port"               label="Database Port"                  type="string"   value="1521"/>
+
+          <property name="html_max_text_size"          label="Largest Text Field Shown"       type="number"   value="40"/>
+          <property name="html_max_int_size"           label="Integer Number of Digits"       type="number"   value="12"/>
+          <property name="html_textarea_cols"          label="Number or Columns in Textarea"  type="number"   value="40"/>
+          <property name="html_textarea_rows"          label="Number or Rows in Textarea"     type="number"   value="5"/>
+          <property name="html_dflt_rows_per_page"     label="Number or Rows in Textarea"     type="number"   value="20"/>
+
+          <property name="dbg_show_unknown_exceptions" label="Number or Rows in Textarea"     type="flag"     value="Y"/>
+
+          <property name="log_file"                    label="Log Configuration File"         type="path"     value="/var/tomcat/jakarta-tomcat-5.5.4/webapps/mdengine/WEB-INF/classes/log4j.configuration"/>
+    </propertylist>
+</properties>
+

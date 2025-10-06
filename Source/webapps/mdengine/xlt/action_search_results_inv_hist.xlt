@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="action_search_results_base.xlt"/>
+    <xsl:template name="show-data-table">
+        <span class="data-table">
+    	    <table class="grid-scroll-rectangle" style="height: {$grid_height};"><tr><td>
+    	    <div class="grid-scroll-box" style="height: {$grid_height};">
+            <table cellspacing="0">
+                <xsl:apply-templates select="cols"/>
+                <xsl:apply-templates select="rows"/>
+                <xsl:call-template name="row-totals"/>
+            </table>
+    	    </div>
+            </td></tr></table>
+        </span>
+    </xsl:template>
+    <xsl:template name="row-totals">
+        <tr>
+            <th></th>
+            <th colspan="2">Totals:</th>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 3])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 4])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 5])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 6])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 7])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 8])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 9])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 10])"/></b></td>
+            <th></th>
+<!--            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 11])"/></b></td>  -->
+        </tr>
+    </xsl:template>
+</xsl:stylesheet>

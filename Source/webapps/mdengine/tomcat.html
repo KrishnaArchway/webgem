@@ -1,0 +1,136 @@
+
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>GEM</title>
+<meta http-Equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script  src="skins/wg_main/skin.js"></script><script  src="csjs/client.js"></script><script  src="csjs/wds_dhtml.js"></script>
+<link rel="stylesheet" type="text/css" href="skins/wg_main/gemstyles.css">
+</head>
+<body bgColor="#FFFFFF" leftMargin="0" topMargin="0" marginWidth="0" marginHeight="0" onLoad="preloadImages();MM_preloadImages('skins/wg_main/images/welcome-over.gif','skins/wg_main/images/reports-over.gif','skins/wg_main/images/maintenance-over.gif','skins/wg_main/images/planning-over.gif')">
+<div id="Layer1" style="position:absolute; left:0px; top:121px; width:181px; height:27px; z-index:200; visibility: visible;" class="Wname">Welcome, Dave</div>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td valign="top">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td height="75px" background="skins/wg_main/images/hdrbgl.gif" class="hbgl"><img src="skins/wg_main/images/gem.headerlt3.gif" width="322" height="75"></td>
+</tr>
+<tr>
+<td>
+<table width="100%" height="22px" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td height="22px" class="MnavBG">
+<table height="22px" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td class="no-wrap"><a href="http://www.archway.com" class="Mnav">Archway Marketing Services</a></td><td><img src="skins/wg_main/images/mn-divider.gif"></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td height="21px" background="skins/wg_main/images/sn-bg.gif" class="SnavBg">&nbsp;</td>
+</tr>
+</table>
+</td><td width="100px"><img src="skins/wg_main/images/hrdimage.gif" width="100px" height="118px"></td><td>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td height="75px" background="skins/wg_main/images/hdrbgr.gif" class="HbgR"><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="155" height="75"><param name="movie" value="skins/wg_main/images/g.clouds.swf"><param name="quality" value="high">
+<embed src="skins/wg_main/images/G.Clouds.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="155" height="75"></embed>
+</object></td>
+</tr>
+<tr>
+<td height="22px" background="skins/wg_main/images/mn-bgyellow.gif"></td>
+</tr>
+<tr>
+<td height="21px" background="skins/wg_main/images/sn-bg.gif" class="SnavBg">&nbsp;</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td width="236px" height="27px" class="no-wrap"><img src="skins/wg_main/images/welcomebg2.gif" width="236px" height="27px"></td><td class="Wline">&nbsp;</td>
+</tr>
+</table>
+<table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td class="content-area"> 
+<br/><br/><br/>
+<h4>Application Login</h4>
+<p>WELCOME to the Global Enterprise Management system, known as GEM</p>
+
+<script >
+<!--
+
+function processf1 ( p_form, p_force)
+{
+var g_bErrorInForm = false;
+var g_ErrorString = "";
+var g_ErrorCount = 1;
+var l_str = "";
+l_str = CheckElemText( document.f1.LOGON_NAME, document.pstf1.LOGON_NAME, "User ID", true);
+if( l_str.length > 0)
+{
+    g_ErrorString += ('' + g_ErrorCount++)  +  ') ' + l_str + '\n';
+    g_bErrorInForm = true;
+}
+l_str = CheckElemText( document.f1.LOGON_PASSWORD, document.pstf1.LOGON_PASSWORD, "Password", true);
+if( l_str.length > 0)
+{
+    g_ErrorString += ('' + g_ErrorCount++)  +  ') ' + l_str + '\n';
+    g_bErrorInForm = true;
+}
+
+// check for multiple field validation if each and every field checked out
+if ((p_force == null) && (g_bErrorInForm == true))
+    alert( g_ErrorString + '\n\n Please correct then resubmit.');
+else
+    document.pstf1.submit();
+
+return false;
+} // end of processf1
+-->
+</script>
+<div class="cat-instructions">
+</div>
+
+
+<table><tr><td align="CENTER">
+<form name="f1" method="POST" onsubmit="return processf1( this);">
+<div class="form-table">
+<table border="0">
+<tr>
+<td class="adjacent-required-form-label-cell">User ID:</td><td>
+<input class="required-input" type="TEXT" name="LOGON_NAME" value="" size="30" maxlength="50"  />
+</td>
+</tr>
+
+<tr>
+<td class="adjacent-required-form-label-cell">Password:</td><td>
+<input class="required-input" type="PASSWORD" name="LOGON_PASSWORD" value="" size="30" maxlength="50"  />
+</td>
+</tr>
+
+</table>
+
+</div>
+<input class="form-submit-button" type="submit" value="Submit" />
+</form>
+</td></tr></table>
+
+<form action="logon_p.jsp" name="pstf1" method="POST">
+<input type="hidden" name="LOGON_NAME" value="" />
+<input type="hidden" name="LOGON_PASSWORD" value="" />
+</form>
+
+ </td>
+</tr>
+</table>
+</body>
+</html>
+

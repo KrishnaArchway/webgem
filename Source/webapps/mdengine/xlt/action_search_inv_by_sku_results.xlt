@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="action_search_results_base.xlt"/>
+    <xsl:template name="show-data-table">
+        <span class="data-table">
+            <table cellspacing="0">
+                <xsl:apply-templates select="cols"/>
+                <xsl:apply-templates select="rows"/>
+            </table>
+        </span>
+    </xsl:template>
+    <xsl:template match="cols">
+        <!-- Do Nothing on Purpose -->
+    </xsl:template>
+    <xsl:template match="rows/row">
+            <xsl:apply-templates select="col"/>
+			<xsl:variable name="pk_val" select="@pk"/>
+			<xsl:for-each select="/wds_xml_query/row_actions/action">
+				<xsl:variable name="action_id"    select="@aid"/>
+				<xsl:variable name="action_href"  select="@href"/>
+				<xsl:variable name="action_url"   select="@url"/>
+				<xsl:variable name="link_pres_id" select="@pres_id"/>
+				<td colspan="2">
+                    <xsl:choose>
+                        <xsl:when test="@url != ''">
+   					        <a href="{$action_url}">
+                				<xsl:value-of select="@link"/>
+   				        	</a>
+                        </xsl:when>
+                        <xsl:when test="@fk">
+            				<xsl:variable name="passed_fk" select="@fk"/>
+                    	    <a href="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}&amp;FK={$passed_fk}">
+            					<xsl:value-of select="@link"/>
+            				</a>
+                        </xsl:when>
+                        <xsl:otherwise>
+                    	    <a href="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}">
+	    			        	<xsl:value-of select="@link"/>
+            				</a>
+                        </xsl:otherwise>
+                    </xsl:choose>
+				</td>
+			</xsl:for-each>
+    </xsl:template>
+    <xsl:template match="rows/row/col">
+        <xsl:variable name="currpos" select="position()"/>
+        <xsl:choose>
+            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@hidden = 'true'">
+				<!-- Do Nothing -->
+            </xsl:when>
+            <xsl:otherwise>
+                <tr>
+                    <th>
+                        <xsl:value-of select="/wds_xml_query/cols/col[$currpos]"/>
+                    </th>
+                <xsl:choose>
+                    <xsl:when test="string(text())">
+                        <xsl:choose>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CURRENCY'">
+                                <xsl:variable name="unit_cost" select="text()"/>
+                                <td>
+                                    <xsl:text>$</xsl:text>
+                                    <xsl:value-of select="format-number( $unit_cost, '#,##0.00')"/>
+                                </td>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CHECK'">
+                                <xsl:choose>
+                                    <xsl:when test="text() = 'Y'">
+                                        <td class="flag-true">Yes</td>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <td class="flag-false">No</td>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <td><xsl:value-of select="text()"/></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:choose>
+                            <xsl:when test="@hasnull">
+		                        <td class="starts-with-zero-byte"></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+		                        <td></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:otherwise>
+                </xsl:choose>
+                </tr>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+</xsl:stylesheet>

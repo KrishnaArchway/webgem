@@ -1,0 +1,46 @@
+Buildfile: build.xml
+
+clean:
+
+compile:
+    [javac] Compiling 28 source files
+    [javac] Note: Some input files use unchecked or unsafe operations.
+    [javac] Note: Recompile with -Xlint:unchecked for details.
+      [jar] Building jar: /home/denglish/Source/wds_html/wds_html.jar
+  [javadoc] Generating Javadoc
+  [javadoc] Javadoc execution
+  [javadoc] Loading source files for package com.wds.html...
+  [javadoc] Constructing Javadoc information...
+  [javadoc] Standard Doclet version 1.5.0
+  [javadoc] Building tree for all the packages and classes...
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_form.java:312: warning - @param argument "a_int" is not a parameter name.
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:83: warning - Tag @see: reference not found: JspWriter
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:83: warning - Tag @see: reference not found: HttpSession
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:83: warning - Tag @see: reference not found: HttpServletRequest
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:83: warning - Tag @see: reference not found: HttpServletResponse
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:116: warning - Tag @see: reference not found: JspWriter
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:116: warning - Tag @see: reference not found: HttpServletRequest
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:142: warning - Tag @see: reference not found: JspWriter
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:142: warning - Tag @see: reference not found: HttpServletRequest
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:211: warning - Tag @see: reference not found: JspWriter
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:211: warning - Tag @see: reference not found: HttpSession
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_html_page.java:211: warning - Tag @see: reference not found: HttpServletRequest
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_text.java:32: warning - Tag @see: reference not found: wds_single
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_text.java:63: warning - Tag @see: reference not found: wds_single
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_text.java:98: warning - Tag @see: reference not found: wds_single
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_textarea.java:45: warning - Parameter "a_cols" is documented more than once.
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_textarea.java:75: warning - Tag @see: reference not found: wds_element.
+  [javadoc] /home/denglish/Source/wds_html/com/wds/html/wds_textarea.java:112: warning - Tag @see: reference not found: wds_element.
+  [javadoc] Building index for all the packages and classes...
+  [javadoc] Building index for all classes...
+  [javadoc] Generating /home/denglish/Source/wds_html/docs/stylesheet.css...
+  [javadoc] 18 warnings
+
+finally:
+     [copy] Copying 1 file to /home/denglish/Source/webapps/mdengine/WEB-INF/lib
+   [delete] Deleting 28 files from /home/denglish/Source/wds_html
+
+all:
+
+BUILD SUCCESSFUL
+Total time: 10 seconds

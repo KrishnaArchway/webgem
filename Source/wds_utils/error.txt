@@ -1,0 +1,26 @@
+Buildfile: build.xml
+
+clean:
+
+compile:
+    [javac] Compiling 12 source files
+    [javac] /home/denglish/Source/wds_utils/com/wds/utils/wds_rowset.java:17: unreported exception java.sql.SQLException; must be caught or declared to be thrown
+    [javac]     { return m_rsmd.getColumnCount(); }
+    [javac]                                   ^
+    [javac] /home/denglish/Source/wds_utils/com/wds/utils/wds_utils.java:75: warning: [deprecation] encode(java.lang.String) in java.net.URLEncoder has been deprecated
+    [javac]         return URLEncoder.encode( l_str);
+    [javac]                          ^
+    [javac] /home/denglish/Source/wds_utils/com/wds/utils/wds_utils.java:147: cannot find symbol
+    [javac] symbol  : method Replace(java.lang.String,java.lang.String,java.lang.String)
+    [javac] location: class com.wds.utils.wds_utils
+    [javac]     { return Replace( a_str, "'", "''"); }
+    [javac]              ^
+    [javac] Note: /home/denglish/Source/wds_utils/com/wds/utils/wds_utils.java uses unchecked or unsafe operations.
+    [javac] Note: Recompile with -Xlint:unchecked for details.
+    [javac] 2 errors
+    [javac] 1 warning
+
+BUILD FAILED
+/home/denglish/Source/wds_utils/build.xml:32: Compile failed; see the compiler error output for details.
+
+Total time: 6 seconds

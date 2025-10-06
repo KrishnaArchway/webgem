@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:variable name="count"           select="/wds_xml_query/rows/@count"/>
+    <xsl:variable name="startrow"        select="/wds_xml_query/rows/@startrow"/>
+    <xsl:variable name="endbefore"       select="/wds_xml_query/rows/@endbefore"/>
+    <xsl:variable name="max_rows"        select="number( /wds_xml_query/rows/@endbefore) - number( /wds_xml_query/rows/@startrow)"/>
+    <xsl:variable name="more"            select="/wds_xml_query/rows/@more"/>
+    <xsl:variable name="grid_height"     select="'490px'"/>
+
+    <!--
+    <xsl:variable name="passed_r"        select="/wds_xml_query/@passedr"/>
+    -->
+    <xsl:variable name="scrn_id"         select="/wds_xml_query/@scrn_id"/>
+    <xsl:variable name="main_pres_id"    select="/wds_xml_query/@mainpid"/>
+    <xsl:variable name="total_rows"      select="/wds_xml_query/@total_size"/>
+    <xsl:variable name="last_page_start" select="$total_rows - $count"/>
+    <!--
+    <xsl:variable name="next_page"       select="/wds_xml_query/@return_page"/>
+    -->
+    <xsl:variable name="nextrow"   	     select="$endbefore"/>
+    <xsl:variable name="prevrow"   	     select="$startrow - ($endbefore - $startrow)"/>
+    <xsl:variable name="firstrow"  	     select="$startrow + 1"/>
+    <xsl:variable name="lastrow"   	     select="$endbefore"/>
+
+    <xsl:variable name="pres_id"         select="/wds_xml_query/@pres_id"/>
+    <xsl:variable name="this_action_id"  select="/wds_xml_query/@aid"/>
+    <xsl:variable name="frmname"         select="/wds_xml_query/@frmname"/>
+    <xsl:variable name="fldname"         select="/wds_xml_query/@fldname"/>
+    <xsl:variable name="filternames"     select="/wds_xml_query/@filternames"/>
+    <xsl:variable name="filtervalues"    select="/wds_xml_query/@filtervalues"/>
+
+    <xsl:variable name="column_sorting"  select="'0'"/>
+
+    <xsl:template match="/">
+        <xsl:apply-templates select="/wds_xml_query"/>
+    </xsl:template>
+ 
+    <xsl:template name="sort-column-header">
+        <xsl:if test="$column_sorting = '1'">
+        <xsl:variable name="obcol" select="@colname"/>
+        <xsl:choose>
+	    	<xsl:when test="/wds_xml_query/@filter">
+	    		<xsl:variable name="scrn_filter" select="/wds_xml_query/@filter"/>
+				<br/>
+				<a href="?PRES_ID={$pres_id}&amp;ob={$obcol}&amp;filter={$scrn_filter}&amp;AID={$this_action_id}&amp;FLDNAME={$fldname}&amp;FRMNAME={$frmname}&amp;FILTERNAMES={$filternames}&amp;FILTERVALUES={$filtervalues}"><img border="0" src="images/sm_asc.gif"/></a>
+				<a href="?PRES_ID={$pres_id}&amp;ob={$obcol}+desc&amp;filter={$scrn_filter}&amp;AID={$this_action_id}&amp;FLDNAME={$fldname}&amp;FRMNAME={$frmname}&amp;FILTERNAMES={$filternames}&amp;FILTERVALUES={$filtervalues}"><img border="0" src="images/sm_desc.gif"/></a>
+	    	</xsl:when>
+		    <xsl:otherwise>
+				<br/>
+				<a href="?PRES_ID={$pres_id}&amp;ob={$obcol}&amp;FLDNAME={$fldname}&amp;FRMNAME={$frmname}&amp;FILTERNAMES={$filternames}&amp;FILTERVALUES={$filtervalues}"><img border="0" src="images/sm_asc.gif"/></a>
+				<a href="?PRES_ID={$pres_id}&amp;ob={$obcol}+desc&amp;FLDNAME={$fldname}&amp;FRMNAME={$frmname}&amp;FILTERNAMES={$filternames}&amp;FILTERVALUES={$filtervalues}"><img border="0" src="images/sm_desc.gif"/></a>
+        	</xsl:otherwise>
+        </xsl:choose>
+        </xsl:if>
+    </xsl:template>
+    
+    <xsl:template name="print-last-recursive-page-count">
+        <xsl:param name="current_row_num"/>
+        <xsl:param name="this_recursion_idx"/>
+        <xsl:variable name="dbg" select="concat( 'this_recursion_idx: ', $this_recursion_idx, ' max_rows: ', $max_rows, ' last_page_start: ', $last_page_start, ' current_row_num: ', $current_row_num, ' ')"/>
+        <xsl:if test="($max_rows != 0) and ($last_page_start != 0)">
+            <xsl:if test="$this_recursion_idx &gt; 0">
+                <xsl:variable name="pre_page_row" select="$this_recursion_idx - $max_rows"/>
+                <xsl:call-template name="print-last-recursive-page-count">
+                    <xsl:with-param name="current_row_num"    select="$current_row_num"/>
+                    <xsl:with-param name="this_recursion_idx" select="$pre_page_row"/>
+                </xsl:call-template>
+            </xsl:if>
+            <xsl:variable name="this_page_number" select="($this_recursion_idx div $max_rows) + 1"/>
+            <xsl:choose>
+                <xsl:when test="$this_recursion_idx = $firstrow - 1">
+                    <option selected="selected" value="{$this_recursion_idx}">
+                        <!--
+                        <xsl:value-of select="$dbg"/>
+                        -->
+                        <xsl:text>Page </xsl:text>
+                        <xsl:value-of select="$this_page_number"/>
+                    </option>
+                </xsl:when>
+                <xsl:otherwise>
+                    <option value="{$this_recursion_idx}">
+                        <!--
+                        <xsl:value-of select="$dbg"/>
+                        -->
+                        <xsl:text>Page </xsl:text>
+                        <xsl:value-of select="$this_page_number"/>
+                    </option>
+                </xsl:otherwise>
+            </xsl:choose>
+        </xsl:if>
+    </xsl:template>
+    
+    <xsl:template name="grid-summary">
+        <div class="report-stats">
+            <form name="temp" method="POST" action="#">
+                <table class="grid-base-table" cellspacing="0">
+                    <tr>
+                        <td>
+                            <div class="report-rows">
+                                Showing rows <xsl:value-of select="$firstrow"/> to <xsl:value-of select="$firstrow + $count - 1"/> of <xsl:value-of select="$total_rows"/>
+                            </div>
+                        </td>
+                        <xsl:variable name="sq">
+                            <xsl:text>&#x27;</xsl:text>
+                        </xsl:variable>
+                        <xsl:variable name="on_click_js_lh" select="concat( 'this.form.PRES_ID.value = ', $sq, $pres_id, $sq, '; '
+                                                                          , 'this.form.AID.value = ', $sq, $this_action_id, $sq, '; '
+                                                                          , 'this.form.FRMNAME.value = ', $sq, $frmname, $sq, '; '
+                                                                          , 'this.form.FLDNAME.value = ', $sq, $fldname, $sq, '; '
+                                                                          , 'this.form.FILTERNAMES.value = ', $sq, $filternames, $sq, '; '
+                                                                          , 'this.form.FILTERVALUES.value = ', $sq, $filtervalues, $sq, '; '
+                                                                          , 'this.form.br.value = ', $sq
+                                                                          )"/>
+                        <xsl:variable name="on_click_js_rh" select="concat( $sq, '; '
+                                                                          , 'this.form.submit();'
+                                                                          )"/>
+                        <xsl:if test="$startrow > 0">
+                        <td>
+                            <xsl:variable name="on_click_js1" select="concat( $on_click_js_lh, '0', $on_click_js_rh)"/>
+                            <input class="form-button" type="button" name="first" value="First" 
+                                   onClick="{$on_click_js1}"/>
+                        </td>
+                        <td>
+                            <xsl:variable name="on_click_js2" select="concat( $on_click_js_lh, $prevrow, $on_click_js_rh)"/>
+                            <input class="form-button" type="button" name="prev" value="Previous" 
+                                   onClick="{$on_click_js2}"/>
+                        </td>
+                        </xsl:if>
+                        <xsl:if test="$more = 'true'">
+                        <td>
+                            <xsl:variable name="on_click_js3" select="concat( $on_click_js_lh, $nextrow, $on_click_js_rh)"/>
+                            <input class="form-button" type="button" name="next" value="Next" 
+                                   onClick="{$on_click_js3}"/>
+                        </td>
+                        <td>
+                            <xsl:variable name="on_click_js4" select="concat( $on_click_js_lh, $last_page_start, $on_click_js_rh)"/>
+                            <input class="form-button" type="button" name="last" value="Last" 
+                                   onClick="{$on_click_js4}"/>
+                        </td>
+                        </xsl:if>
+                        <xsl:if test="($startrow &gt; 0) or ($more = 'true')">
+                            <xsl:variable name="last_page_start" select="$total_rows - $count"/>
+                            <td>
+                                <!--
+                                <h5>
+                                    <xsl:text>max_rows:</xsl:text>
+                                    <xsl:value-of select="$max_rows"/>
+                                    <xsl:text> last_page_start:</xsl:text>
+                                    <xsl:value-of select="$last_page_start"/>
+                                    <xsl:text> startrow:</xsl:text>
+                                    <xsl:value-of select="$startrow"/>
+                                </h5>
+                                -->
+                                <span class="report-rows">
+                                    <xsl:text>Page:</xsl:text>
+                                </span>
+                                <xsl:text></xsl:text>
+                                <xsl:variable name="on_page_js" 
+                                              select="concat( 'this.form.PRES_ID.value = ', $sq, $pres_id, $sq, '; '
+                                                            , 'this.form.AID.value = ', $sq, $this_action_id, $sq, '; '
+                                                            , 'this.form.FRMNAME.value = ', $sq, $frmname, $sq, '; '
+                                                            , 'this.form.FLDNAME.value = ', $sq, $fldname, $sq, '; '
+                                                            , 'this.form.FILTERNAMES.value = ', $sq, $filternames, $sq, '; '
+                                                            , 'this.form.FILTERVALUES.value = ', $sq, $filtervalues, $sq, '; '
+                                                            , 'this.form.br.value = this.value; '
+                                                            , 'this.form.submit();'
+                                                            )"/>
+                                <style type="text/css">
+                                .page-dd-text select
+                                {
+                                    font-family:    Arial;
+                                    font-size:      8pt;
+                                    padding-right:  6px;
+                                }
+                                </style>
+                                <span class="page-dd-text">
+                                <select name="goto_page_number" onChange="{$on_page_js}">
+                                <xsl:choose>
+                                    <xsl:when test="($total_rows mod $max_rows) = 0">
+                                        <xsl:call-template name="print-last-recursive-page-count">
+                                            <xsl:with-param name="this_recursion_idx" select="$total_rows - $max_rows"/>
+                                            <xsl:with-param name="current_row_num"    select="$startrow"/>
+                                        </xsl:call-template>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <xsl:call-template name="print-last-recursive-page-count">
+                                            <xsl:with-param name="this_recursion_idx" select="$total_rows - ($total_rows mod $max_rows)"/>
+                                            <xsl:with-param name="current_row_num"    select="$startrow"/>
+                                        </xsl:call-template>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                                </select>
+                                </span>
+                            </td>
+                        </xsl:if>
+                        <!--
+                        -->
+                    </tr>
+                </table>
+
+            <input type="hidden" name="AID" value="0"/>
+            <input type="hidden" name="PRES_ID" value="0"/>
+            <input type="hidden" name="FRMNAME" value="0"/>
+            <input type="hidden" name="FLDNAME" value="0"/>
+            <input type="hidden" name="FILTERNAMES" value="0"/>
+            <input type="hidden" name="FILTERVALUES" value="0"/>
+			<xsl:if test="@ob">
+				<xsl:variable name="orderby" select="@ob"/>
+				<input type="hidden" name="ob" value="{$orderby}"/>
+			</xsl:if>
+			<xsl:if test="@filter">
+	    		<xsl:variable name="scrn_filter" select="@filter"/>
+				<input type="hidden" name="filter" value="{$scrn_filter}"/>
+			</xsl:if>
+            <input type="hidden" name="br" value="0"/>
+            </form>
+        </div>
+    </xsl:template>
+
+</xsl:stylesheet>

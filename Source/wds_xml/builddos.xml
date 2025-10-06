@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+
+<project name="WDS Utility File" default="all" basedir=".">
+
+    <property name="oracle.disk"       value="C:"/>
+    <property name="oracle.home"       value="${oracle.disk}/OraHome_1"/>
+    <property name="oracle.j2ee"       value="${oracle.home}/j2ee"/>
+    <property name="oracle.libs"       value="${oracle.home}/lib"/>
+
+    <property name="oracle.apphome"    value="${oracle.j2ee}/development"/>
+    <property name="oracle.appdeploy"  value="${oracle.apphome}/application-deployments"/>
+
+    <property name="dev.root"          value="${oracle.disk}/CVSDevelopment/archwg/Source/webapps/mdengine"/>
+    <property name="dev.libs"          value="${dev.root}/WEB-INF/lib"/>
+    <property name="env.libs"          value="${dev.root}/WEB-INF/lib"/>
+
+    <property name="wds_utils.jar"   value="${dev.libs}/wds_utils.jar"/>
+    <property name="wds_html.jar"    value="${dev.libs}/wds_html.jar"/>
+    <property name="servletapi.jar"  value="${env.libs}/servlet.jar"/>
+    <property name="mail.jar"        value="${env.libs}/mail.jar"/>
+    <property name="log.jar"         value="${env.libs}/log4j-1.2.9.jar"/>
+    <property name="upload.jar"      value="${env.libs}/commons-fileupload-1.0.jar"/>
+	<property name="ftpupload.jar"      value="${env.libs}/commons-net-1.4.1.jar"/>
+	<property name="classes12.jar"      value="${env.libs}/classes12.jar"/>
+    <property name="xercesImpl.jar"      value="${env.libs}/xercesImpl.jar"/>
+    
+    <property name="javac.classpath" value="${wds_utils.jar}:${wds_html.jar}:${servletapi.jar}:${mail.jar}:${log.jar}:${upload.jar}:${ftpupload.jar}:${classes12.jar}:${xercesImpl.jar}"/>
+
+    <target name="all" depends="clean,compile,finally"/>
+    <!-- 
+       ========================================================================
+         Help on usage. List available targets
+       ========================================================================
+    -->
+    <target name="usage">
+
+        <echo message=""/>
+        <echo message="${project.fullname} build file"/>
+        <echo message="------------------------------------------------------"/>
+        <echo message=""/>
+        <echo message=" Available targets are :"/>
+        <echo message=""/>
+        <echo message=" compile --> compiles all estore classes"/>
+        <echo message=""/>
+
+    </target>
+
+    <!-- BUILD:  Compile library directory components -->
+    <target name="compile">
+        <javac srcdir="." classpath="${javac.classpath}" deprecation="on"/>
+        <jar jarfile="./wds_xml.jar" basedir="." includes="**/*.class,**/*.xml"/>
+        <!--
+        <javadoc sourcepath="." destdir="docs" classpath="${javac.classpath}">
+            <package name="com.wds.xml"/>
+        </javadoc>
+        -->
+    </target>
+	
+	<!-- UTILITY:  Clean up build and distribution directories -->
+    <target name="clean">
+        <echo message="+-------------------------------------------------------"/>
+        <echo message="| Building wds_xml.jar"/>
+        <echo message="+-------------------------------------------------------"/>
+        <delete>
+            <fileset dir="." includes="**/*.class" />
+        </delete>
+    </target>
+	
+	<!-- UTILITY:  Finally: Move the jar file -->
+    <target name="finally">
+        <copy file="./wds_xml.jar" todir="${dev.libs}"/>
+        <delete>
+            <fileset dir="." includes="**/*.class" />
+        </delete>
+    </target>
+
+</project>

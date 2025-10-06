@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+<!--
+    This stylesheet is used to convert the following rowset of menu values.
+
+    <?xml version="1.0" encoding="ISO-8859-1"?>
+    <wds_xml_session>
+        <items count="5">\
+            <item name="USER_ID" value="GEM_ADM"/>
+            <item name="BUSINESS_PARTNER_ID" value="1118030"/>
+            <item name="SKIN_DIR" value="?"/>
+            <item name="USER_NAME" value="HFN BEN"/>
+            <item name="CLIENT" value="9"/>
+        </items>
+        <breadcrumbs count="6">
+            <breadcrumb aid="MRQ" title="Main Menu" url="action_menu_request.jsp?x=x&PRES_ID=0"/>
+            <breadcrumb aid="SRQ192" title="Search Business Partner Maintenance" url="action_search_request.jsp?x=x&AID=192&I=17eed9521bbab2d11fbb1dc97b0850ccb5be8db5bf72463f9dbcc4e0f3e4dd9e26692be53ba1a5658558d59adbfd9f0083dd08e33da78e6b&AID=192"/>
+            <breadcrumb aid="SRL192" title="Search Business Partner Maintenance" url="action_search_results.jsp?x=x&AID=192&PRES_ID=99"/>
+            <breadcrumb aid="URQ132" title="Business Partner Reporting Level Maintainance" url="action_update_request.jsp?x=x&AID=132&PRES_ID=144&I=8c10ff6c6b936c7c4a497f651871c590f25417105418372ecd4509f2459d247fe798842636f52eaed36167206e6bc7fd477f535f829a0bebd73a5a2d602e60f2fcf97fda6ccfcea2"/>
+            <breadcrumb aid="PRQ132" title="Add Bp Report Level" url="action_parameters_fks_request.jsp?x=x&AID=132&PRES_ID=492&FK=8a4150b4fd2737384107c78623dc7aab343f473c9580fd791120304a3849b1ee5ff79ce091bac3a07361a64daae666083d0c05c265a0d09ba66d9110694f7cccbc5c8b7a2a0378fc"/>
+            <breadcrumb aid="PRQ115" title="Add Bp Report Level" url="action_parameters_fks_request.jsp?x=x&AID=115&PRES_ID=492&FK=dae5383cbb46f7aa0c3cbf4c38f54ffc74fab01167e05d7371a109b0b622c7f02bdf71870400b1a375dc2fb3c20a61d8c2c24de2c1af6b32c88daee7426487f9"/>
+        </breadcrumbs>
+    </wds_xml_session>
+
+-->
+
+    <!-- The Newline text -->
+    <xsl:variable name="CRLF"><xsl:text>
+</xsl:text></xsl:variable>
+
+	<xsl:template match="/">
+		<h1>Root</h1>
+		<xsl:apply-templates select="wds_xml_session"/>
+	</xsl:template>
+	<xsl:template match="wds_xml_session">
+        <style type="text/css">
+        .table-dump-session th, .table-dump-session td
+        {
+            border-top:                 1px solid #BBBBFF;
+            border-bottom:              1px solid #000088;
+        
+            border-left:                1px solid #BBBBFF;
+            border-right:               1px solid #000088;
+        
+        	padding-left:               2px;
+        	padding-right:              2px;
+        	padding-top:                1px;
+        	padding-bottom:             1px;
+        	font-size:                  8pt;
+        	font-family:                'Times New Roman';
+        	white-space:                nowrap;
+        }
+        
+        .table-dump-session th
+        {
+        	/*
+        	background-color:           darkBlue;
+        	*/
+        	color:                      white;
+        	background-color:           #859fbc;
+        	border-left:                1px solid #a7bfde;
+        	border-top:                 1px solid #a7bfde;
+        	border-right:               1px solid #637d9a;
+        	border-bottom:              1px solid #637d9a;
+        }
+        </style>
+        <!--
+		<h1>wds_xml_query</h1>
+        -->
+		<h4>Session Data</h4>
+		<xsl:apply-templates select="items"/>
+		<xsl:apply-templates select="breadcrumbs"/>
+	</xsl:template>
+	<xsl:template match="items">
+        <span class="table-dump-session">
+        <table cellspacing="0">
+            <tr><th colspan="2">Session Items</th></tr>
+            <tr><th>Name</th><th>Value</th></tr>
+		    <xsl:apply-templates select="item"/>
+        </table>
+        </span>
+        <br/>
+	</xsl:template>
+	<xsl:template match="item">
+        <tr>
+            <td><xsl:value-of select="@name"/></td>
+            <td><xsl:value-of select="@value"/></td>
+        </tr>
+	</xsl:template>
+	<xsl:template match="breadcrumbs">
+        <span class="table-dump-session">
+        <table cellspacing="0">
+            <tr><th colspan="3">Session Breadcrumbs</th></tr>
+            <tr><th>AID</th><th>Title</th><th>url</th></tr>
+    		<xsl:apply-templates select="breadcrumb"/>
+        </table>
+        </span>
+        <br/>
+	</xsl:template>
+	<xsl:template match="breadcrumb">
+        <tr>
+            <td><xsl:value-of select="@aid"/></td>
+            <td><xsl:value-of select="@title"/></td>
+            <td><xsl:value-of select="@url"/></td>
+        </tr>
+	</xsl:template>
+</xsl:stylesheet>

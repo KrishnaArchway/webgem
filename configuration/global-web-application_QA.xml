@@ -1,0 +1,548 @@
+<?xml version = '1.0' standalone = 'yes'?>
+<!DOCTYPE orion-web-app PUBLIC "//Evermind//Orion web-application" "http://xmlns.oracle.com/ias/dtds/orion-web-9_04.dtd">
+<orion-web-app jsp-cache-directory="./persistence" servlet-webdir="/servlet" jsp-timeout="0" jsp-cache-tlds="on">
+
+	<!-- The mime-mappings for this server -->
+	<mime-mappings path="./mime.types"/>
+
+	<session-tracking/><web-app>
+                <!--
+		<servlet>
+			<servlet-name>xsl</servlet-name>
+			<servlet-class>com.evermind.servlet.XSLServlet</servlet-class>
+			<init-param>
+				<param-name>defaultContentType</param-name>
+				<param-value>text/html</param-value>
+			</init-param>
+		</servlet>
+                -->
+      <servlet>
+         <servlet-name>jsp</servlet-name>
+         <servlet-class>oracle.jsp.runtimev2.JspServlet</servlet-class>
+
+         <!-- you can disable page scope listener if you
+			     don't need this function. -->
+         <init-param>
+            <param-name>check_page_scope</param-name>
+            <param-value>true</param-value>
+         </init-param>
+         <!-- you can set main_mode to "justrun" to speed up
+			     JSP dispatching, if you don't need to recompile
+			     your JSP anymore. You can always switch your
+			     main_mode. Please see our doc for details -->
+			<!--
+			<init-param>
+				<param-name>main_mode</param-name>
+				<param-value>justrun</param-value>
+			</init-param>
+			-->
+			<!--MODIFICATIONS AS RECOMMENDED BY COMSPEC-->
+       <!--
+            ENVIRONMENT DEPENDENT: EMAIL
+            This should be set to true if you want emails sent in the case of an
+            exception.
+        -->
+        <init-param>
+            <param-name>send_exception_email</param-name>
+            <param-value>false</param-value>
+        </init-param>
+        <!--
+
+            This is used to select one of the three methods of presenting pop-ups
+
+ 
+
+            1) popup          : This uses the popup.  The advantage, is there are no
+
+                                back button issues, the disadvantage is it conflicts with
+
+                                a popup blocker.
+
+ 
+
+            2) client_forward : This uses the client side method of URL forwarding.
+
+                                The advantage is it doesn't get intercepted by by
+
+                                the security window as the server_forward method.
+
+                                The disadvantage is the 'double back problems'.
+
+ 
+
+            3) server_forward : This uses the server forwarding solution which utilizes
+
+                                the javax.servlet.http.HttpServletResponse.redirect to
+
+                                accomplish the task.  It does not work at all.
+
+ 
+
+        -->
+
+        <init-param>
+
+            <param-name>report_presentation_method</param-name>
+
+            <param-value>client_forward</param-value>
+
+        </init-param>
+
+        <!--
+            If this is set to true, the required drop downs will always have
+            and blank item in a required drop down list list.  In the absense
+            of any other defualts it will be selected when the list is first
+            presented.
+        -->
+        <init-param>
+            <param-name>require_empty_selection</param-name>
+            <param-value>true</param-value>
+        </init-param>
+
+        <!--
+            This is the URL for the reports that will be followed if any of
+the
+            reports returned from the URL begines with the bar delimited
+values
+            specified in http_report_url_checklist
+        -->
+        <init-param>
+            <param-name>http_report_base</param-name>
+			  <!-- EGEMDEV, EGEMTST, EGEMQA  SETTING    <param-value>http://uxdev.archway.com</param-value> 
+			  -->  
+			  <!-- EGEM    SETTING                      <param-value>http://webgem.archway.com</param-value> 
+			  -->      
+            <param-value>http://uxdev.archway.com</param-value>     
+        </init-param>
+        <!--
+            A list of bar delimeted ('|') values that identify an absolute
+URL vs. a
+            relative.  If the URL (case insesitive) starts with any of the
+values
+            in this list, then the URL is not altered.
+        -->
+        <init-param>
+            <param-name>http_report_url_checklist</param-name>
+            <param-value>HTTP:|HTTPS:</param-value>
+        </init-param>
+        <!--
+            XML translation requires a complete URL.  This is the base of
+            that URL for this application.
+        -->
+        <init-param>
+            <param-name>http_base</param-name>
+		 <!-- EGEMDEV SETTING <param-value>webgem05</param-value> 
+			  -->
+		 <!-- EGEMQA  SETTING <param-value>mdengine</param-value>   
+			  -->  
+		 <!-- EGEM    SETTING <param-value>webgem05</param-value> 
+			  -->                
+            <param-value>http://localhost:7778/mdengine</param-value>
+        </init-param>
+        <!--
+						ADDED ON 05/12/2005 TO TAKE ADVANTAGE OF NEW FEATURE
+            If this is set to true, then a "Refreshing Page" message will appear
+            when a dependent control is blurred.
+        -->
+        <init-param>
+            <param-name>dependency_change_message</param-name>
+            <param-value>false</param-value>
+        </init-param>
+
+        <!--
+            This should be set to 0 (zero) to get the web gem menu it.
+            Using other numbers will active the wg_screen_actions version
+            of the menu used mostly for testing.
+        -->
+        <init-param>
+            <param-name>menu_presentation_id</param-name>
+            <!-- WG Menu       <param-value>227</param-value> -->
+            <!-- Calendar Menu <param-value>187</param-value> -->
+            <!-- Menu Menu     <param-value>288</param-value> -->
+            <param-value>0</param-value>
+        </init-param>
+        <!--
+            This parameter is to be set to true in production.  If you want
+            to access any of the Meta Data menus, then you need to set this
+            to false.  This is usually done in development
+        -->
+        <init-param>
+            <param-name>lock_menu</param-name>
+		 <!-- EGEMDEV SETTING <param-value>false</param-value> 
+			  -->
+		 <!-- EGEMQA  SETTING <param-value>false</param-value>   
+			  -->  
+		 <!-- EGEM    SETTING <param-value>true</param-value> 
+			  -->    
+			  <param-value>false</param-value>     
+        </init-param>
+        <!--
+            If this is set to true, then the menu is ceched after the first
+            login screen.  During development however, you may want to see
+            changes in the menu definition on a real time basis, in which
+            case it should be set to false.
+        -->
+        <init-param>
+            <param-name>cache_menu</param-name>
+			 <!-- EGEMDEV SETTING       <param-value>false</param-value> 
+			  -->
+			 <!-- EGEMQA & EGEM SETTING <param-value>true</param-value> 
+			  -->  
+			  <param-value>false</param-value>   
+        </init-param>
+        <!--
+            Used by the form library to specify the max character length for
+            any input text based item except the textarea.
+        -->
+        <init-param>
+            <param-name>max_text_size</param-name>
+            <param-value>40</param-value>
+        </init-param>
+        <!--
+            This will be used as the default field size for an integer
+            or WG_WIDGET_TYPE_CODE = 'NUM'.
+        -->
+        <init-param>
+            <param-name>max_int_size</param-name>
+            <param-value>12</param-value>
+        </init-param>
+        <!--
+            These next two are for the textarea parameter
+            or WG_WIDGET_TYPE_CODE = 'TEXTAREA'.
+        -->
+        <init-param>
+            <param-name>textarea_rows</param-name>
+            <param-value>5</param-value>
+        </init-param>
+        <init-param>
+            <param-name>textarea_cols</param-name>
+            <param-value>90</param-value>
+        </init-param>
+
+        <!--
+            This is the default number of rows being returned on a page
+            for a grid.
+        -->
+        <init-param>
+            <param-name>max_rows_per_page</param-name>
+            <param-value>20</param-value>
+        </init-param>
+        <!-- Environment Dependent Attributes -->
+        <!--
+            This is the path from root of the log file.
+        -->
+        <init-param>
+            <param-name>log_property_file</param-name>
+        <param-value>/ob/midtier/j2ee/OC4J_WebGem05/config/log4j.configuration</param-value>
+        </init-param>
+        <!--
+            This scope of the URI for the JDBC database connect string.
+            This will be expanded further using the parameters below.
+        -->
+        <init-param>
+            <param-name>uri</param-name>
+            <param-value>jdbc:oracle:thin</param-value>
+        </init-param>
+        <!--
+            The database driver.
+        -->
+        <init-param>
+            <param-name>driver</param-name>
+            <param-value>oracle.jdbc.driver.OracleDriver</param-value>
+        </init-param>
+        <!--
+            The Oracle sid value
+        -->
+        <init-param>
+            <param-name>sid</param-name>
+			<!-- EGEMDEV SETTING <param-value>egemdev</param-value> 
+			  -->
+			<!-- EGEMQA  SETTING <param-value>egemqa</param-value>   
+			  -->  
+			<!-- EGEM    SETTING <param-value>egem</param-value> 
+			  -->      
+			  <param-value>egemqa</param-value> 
+        </init-param>
+        <!--
+            The database server IP address.
+        -->
+        <init-param>
+            <param-name>server</param-name>
+			<!-- EGEMDEV SETTING <param-value>egemdev</param-value> 
+			  -->
+			<!-- EGEMQA  SETTING <param-value>egemqa</param-value>   
+			  -->  
+			<!-- EGEM    SETTING <param-value>egem</param-value> 
+			  -->      
+			  <param-value>egemqa</param-value> 
+        </init-param>
+        <!--
+            The database port.  I believe 1521 is the default.
+        -->
+        <init-param>
+            <param-name>port</param-name>
+            <param-value>1521</param-value>
+        </init-param>
+        <!--
+            The username for the initial logon to the database
+        -->
+        <init-param>
+            <param-name>username</param-name>
+            <param-value>webapp</param-value>
+            <!-- <param-value>webgem05web</param-value> -->
+        </init-param>
+        <!--
+            The password for the initial logon to the database
+        -->
+        <init-param>
+            <param-name>password</param-name>
+            <param-value>webapp_oracle</param-value>
+        </init-param>
+        <!--
+            Used this in development to see the applications stack
+            traces as unknown exceptions are being caught.
+        -->
+        <init-param>
+            <param-name>show_unknown_exceptions</param-name>
+			 <!-- EGEMDEV & EGEMQA  SETTING <param-value>true</param-value> 
+			  -->  
+			 <!-- EGEM    SETTING <param-value>false</param-value> 
+			  -->      
+			 <param-value>false</param-value> 
+        </init-param>
+        <!--
+            This is the action ID for the 'Change Password' skin
+            button.
+        -->
+        <init-param>
+            <param-name>change_password_action_id</param-name>
+            <param-value>340</param-value>
+        </init-param>
+        <!--
+            This is the Presentation ID for the 'Change Password' skin
+            button.
+        -->
+        <init-param>
+            <param-name>change_password_presentation_id</param-name>
+            <param-value>282</param-value>
+        </init-param>
+        <!--
+            This showd the screen ID information when a screen is being
+displayed.
+        -->
+        <init-param>
+            <param-name>show_page_screen_id</param-name>
+			<!-- EGEMDEV & EGEMQA  SETTING <param-value>true</param-value>   
+			-->  
+			   <!-- EGEM    SETTING <param-value>false</param-value> 
+			-->      
+			<param-value>false</param-value>     
+        </init-param>
+        <!--
+            This is the error email destination.
+        -->
+        <init-param>
+            <param-name>error_email_to</param-name>
+			 <!-- EGEMDEV SETTING <param-value>geoff_erickson@archway.com</param-value> 
+			  -->
+			 <!-- EGEMQA  SETTING <param-value>michelle_endres@archway.com</param-value> 
+			  -->  
+			 <!-- EGEM    SETTING <param-value>michelle_endres@archway.com</param-value> 
+			  -->      
+            <param-value>michelle_endres@archway.com</param-value>
+        </init-param>
+        <!--
+            This is the error email's from address.
+        -->
+        <init-param>
+            <param-name>error_email_from</param-name>
+            <param-value>DEV_WebGem@webgroup.archway.com</param-value>
+        </init-param>
+        <!--
+            This is the PORT of the SMTP server that is sending the
+            error email.
+        -->
+        <init-param>
+            <param-name>smtp_port</param-name>
+            <param-value>25</param-value>
+        </init-param>
+        <!--
+            This is the HOST SMTP server that is sending the
+            error email.
+        -->
+        <init-param>
+            <param-name>smtp_host</param-name>
+            <param-value>juliet</param-value>
+        </init-param>
+        <!--
+            This is the subject of the error emails being sent.
+        -->
+        <init-param>
+            <param-name>exception_email_subject</param-name>
+            <param-value>WebGem Exception</param-value>
+        </init-param>
+        <!--
+            Setting this to true will utilize a datasource instead
+            of the JDBC connection parameters.  If it is true, then
+            it will use the next parameter (datasource_name) as the name
+            of the datasource.
+
+            Support for this was not provided at the time of first release.
+        -->
+        <init-param>
+            <param-name>use_datasource</param-name>
+            <param-value>false</param-value>
+        </init-param>
+        <init-param>
+            <param-name>datasource_name</param-name>
+            <param-value>jdbc/egemDS</param-value>
+        </init-param>
+
+        <!--
+            If a client skin will be customized, it must appear in this
+list.
+            Each item MUST HAVE a bar delimiter on either side of it.
+
+            Note how a single entry needs to have the bar delimiters on
+either
+            side of the client number
+
+            0 customized skins: <param-value></param-value>
+            1 customized skins: <param-value>|195|</param-value>
+            2 or more customized skins:
+<param-value>|195|2|...|</param-value>
+        -->
+        <init-param>
+            <param-name>custom_skins</param-name>
+            <param-value>|195|</param-value>
+        </init-param>
+	
+        <!--
+            Should we include the base menu in breadcrumbs?
+            If the base menu is not locked, then this could be different
+            then the skins base menu.  That is why you would want it.
+        -->
+        <init-param>
+            <param-name>breadcrumb_base_menu</param-name>
+            <param-value>true</param-value>
+        </init-param>
+	<!--
+            This is the default skin directory from the /skins location, a
+            subdirectory in the applications root.  There is one for GM and
+            on for Web Gem.
+            <param-value>wg_main</param-value> is used for Web GEM.
+            <param-value>gm_main</param-value> is used for GM.
+	-->
+  	<init-param>
+            <param-name>default_skin_dir</param-name>
+            <param-value>wg_main</param-value>
+    	</init-param>
+
+
+			<!--END OF MODIFICATIONS AS RECOMMENDED BY COMSPEC-->
+
+         <load-on-startup>0</load-on-startup>
+      </servlet>
+      <servlet>
+         <servlet-name>rmi</servlet-name>
+         <servlet-class>com.evermind.server.rmi.RMIHttpTunnelServlet</servlet-class>
+      </servlet>
+      <servlet>
+         <servlet-name>rmip</servlet-name>
+         <servlet-class>com.evermind.server.rmi.RMIHttpTunnelProxyServlet</servlet-class>
+      </servlet>
+      <servlet>
+         <servlet-name>ssi</servlet-name>
+         <servlet-class>com.evermind.server.http.SSIServlet</servlet-class>
+      </servlet>
+      <servlet>
+         <servlet-name>cgi</servlet-name>
+         <servlet-class>com.evermind.server.http.CGIServlet</servlet-class>
+      </servlet>
+      <servlet>
+         <servlet-name>perl</servlet-name>
+         <servlet-class>com.evermind.server.http.CGIServlet</servlet-class>
+         <init-param>
+            <param-name>interpreter</param-name>
+            <param-value>perl</param-value>
+         </init-param>
+      </servlet>
+      <servlet>
+         <servlet-name>php</servlet-name>
+         <servlet-class>com.evermind.server.http.CGIServlet</servlet-class>
+         <init-param>
+            <param-name>interpreter</param-name>
+            <param-value>php</param-value>
+         </init-param>
+      </servlet>
+      <servlet>
+      	<servlet-name>ReportPassThroughServlet</servlet-name>
+      	<display-name>WebGemLink</display-name>
+      	<description>Provides a pass through from new WebGem to old web gem reports</description>
+      	<servlet-class>com.wds.action.ReportPassThroughServlet</servlet-class>
+      </servlet>
+      
+      <servlet-mapping>
+         <servlet-name>rmi</servlet-name>
+         <url-pattern>/*.tunnelrmi</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>rmip</servlet-name>
+         <url-pattern>/*.tunnelrmip</url-pattern>
+      </servlet-mapping>
+
+      <servlet-mapping>
+         <servlet-name>jsp</servlet-name>
+         <url-pattern>/*.jsp</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>jsp</servlet-name>
+         <url-pattern>/*.JSP</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>jsp</servlet-name>
+         <url-pattern>/*.jspx</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>jsp</servlet-name>
+         <url-pattern>/*.sqljsp</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>jsp</servlet-name>
+         <url-pattern>/*.SQLJSP</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>cgi</servlet-name>
+         <url-pattern>/*.cgi</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>perl</servlet-name>
+         <url-pattern>/*.pl</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>php</servlet-name>
+         <url-pattern>/*.php</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>php</servlet-name>
+         <url-pattern>/*.php3</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>php</servlet-name>
+         <url-pattern>/*.phtml</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+         <servlet-name>ssi</servlet-name>
+         <url-pattern>/*.shtml</url-pattern>
+      </servlet-mapping>
+      <servlet-mapping>
+      	<servlet-name>ReportPassThroughServlet</servlet-name>
+      	<url-pattern>WebGemLink</url-pattern>
+      </servlet-mapping>
+      
+      <session-config><session-timeout>60</session-timeout></session-config><welcome-file-list>
+         <welcome-file>index.html</welcome-file>
+         <welcome-file>default.jsp</welcome-file>
+      </welcome-file-list>
+   </web-app>
+</orion-web-app>

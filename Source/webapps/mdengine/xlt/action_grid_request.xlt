@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:variable name="count"           select="/wds_xml_query/rows/@count"/>
+    <xsl:variable name="startrow"        select="/wds_xml_query/rows/@startrow"/>
+    <xsl:variable name="endbefore"       select="/wds_xml_query/rows/@endbefore"/>
+    <xsl:variable name="more"            select="/wds_xml_query/rows/@more"/>
+
+    <xsl:variable name="this_action_id"  select="/wds_xml_query/@aid"/>
+    <xsl:variable name="pres_id"         select="/wds_xml_query/@pres_id"/>
+    <xsl:variable name="scrn_id"         select="/wds_xml_query/@scrn_id"/>
+    <xsl:variable name="main_pres_id"    select="/wds_xml_query/@mainpid"/>
+
+    <xsl:variable name="nextrow"   	     select="$endbefore"/>
+    <xsl:variable name="prevrow"   	     select="$startrow - ($endbefore - $startrow)"/>
+    <xsl:variable name="firstrow"  	     select="$startrow + 1"/>
+    <xsl:variable name="lastrow"   	     select="$endbefore"/>
+    <xsl:template match="/">
+        <xsl:apply-templates select="/wds_xml_query"/>
+    </xsl:template>
+    <xsl:template match="/wds_xml_query">
+        <span class="data-table">
+            <table cellspacing="0">
+                <xsl:apply-templates select="cols"/>
+                <xsl:apply-templates select="rows"/>
+            </table>
+        </span>
+    </xsl:template>
+    <xsl:template match="cols">
+        <tr>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+    <xsl:template match="cols/col">
+        <xsl:choose>
+            <xsl:when test="@hidden = 'true'">
+            </xsl:when>
+            <xsl:otherwise>
+                <th>
+					<xsl:variable name="obcol" select="@colname"/>
+                    <xsl:value-of select="text()"/>
+                </th>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    <xsl:template match="rows">
+        <xsl:apply-templates select="row"/>
+    </xsl:template>
+    <xsl:template match="rows/row">
+        <tr>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+    <xsl:template match="rows/row/col">
+        <xsl:variable name="currpos" select="position()"/>
+        <xsl:choose>
+            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@hidden = 'true'">
+				<!-- Do Nothing -->
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:choose>
+                    <xsl:when test="string(text())">
+                        <xsl:choose>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CURRENCY'">
+                                <xsl:variable name="unit_cost" select="text()"/>
+                                <td>
+                                    <xsl:text>$</xsl:text>
+                                    <xsl:value-of select="format-number( $unit_cost, '#,##0.00')"/>
+                                </td>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CHECK'">
+                                <xsl:choose>
+                                    <xsl:when test="text() = 'Y'">
+                                        <td class="flag-true">Yes</td>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <td class="flag-false">No</td>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <td><xsl:value-of select="text()"/></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:choose>
+                            <xsl:when test="@hasnull">
+		                        <td class="starts-with-zero-byte"></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+		                        <td></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+</xsl:stylesheet>

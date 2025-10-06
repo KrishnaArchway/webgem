@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="action_search_results_base.xlt"/>
+    <xsl:template name="show-data-table">
+        <span class="data-table">
+    	    <table class="grid-scroll-rectangle" style="height: {$grid_height};"><tr><td>
+    	    <div class="grid-scroll-box" style="height: {$grid_height};">
+            <table cellspacing="0">
+                <xsl:apply-templates select="cols"/>
+                <xsl:apply-templates select="rows"/>
+            </table>
+    	    </div>
+            </td></tr></table>
+        </span>
+    </xsl:template>
+    <xsl:template match="cols">
+        <tr>
+            <th></th>
+            <xsl:apply-templates select="col"/>
+			<th>Shipper</th>
+        </tr>			 
+    </xsl:template>
+    <xsl:template match="rows/row">
+	<form>
+        <tr>
+            <th>
+                <xsl:value-of select="position() + $startrow"/>
+            </th>
+            <xsl:apply-templates select="col"/>	
+            <xsl:variable name="currpos" select="position()"/>
+			<xsl:variable name="TrackingNumber" select="col[4]" />
+			<td>
+				<xsl:if test="contains(col[3],'FED')">
+              		<input class="form-button" type="button" value="Select" onClick="window.open('http://www.fedex.com/Tracking?ascend_header=1&amp;clienttype=dotcom&amp;cntry_code=us&amp;language=english&amp;tracknumbers={$TrackingNumber}')"/> 
+				</xsl:if>
+				<xsl:if test="contains(col[3],'UPS')">
+				    <input class="form-button" type="button" value="Select" onClick="window.open('http://wwwapps.ups.com/WebTracking/processInputRequest?HTMLVersion=5.0&amp;sort_by=status&amp;Requester=UPSHome&amp;term_warn=yes&amp;tracknums_displayed=5&amp;TypeOfInquiryNumber=T&amp;loc=en_US&amp;InquiryNumber1={$TrackingNumber}&amp;InquiryNumber2=&amp;InquiryNumber3=&amp;InquiryNumber4=&amp;InquiryNumber5=&amp;AgreeToTermsAndConditions=yes;')"/>
+				</xsl:if>
+			</td>
+        </tr>
+	</form>
+    </xsl:template>
+	
+</xsl:stylesheet>

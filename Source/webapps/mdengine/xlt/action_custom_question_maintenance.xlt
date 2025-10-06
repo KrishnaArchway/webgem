@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:decimal-format name="usd" decimal-separator="." grouping-separator=","/>
+
+    <!--
+    <xsl:variable  name="http_base"  select="concat( /composite_matrix/@http_base, '/')"/>
+    <xsl:variable  name="http_base"  select="''"/>
+    -->
+    <xsl:variable  name="http_base"  select="''"/>
+
+    <xsl:variable  name="same_page"  select="/composite_matrix/@same_page"/>
+    <xsl:variable  name="next_page"  select="/composite_matrix/@next_page"/>
+
+    <xsl:variable  name="cr"><xsl:text>&#010;</xsl:text></xsl:variable>
+
+    <xsl:template match="/">
+        <xsl:apply-templates select="/composite_matrix"/>
+    </xsl:template>
+
+    <xsl:template match="/composite_matrix">
+        <!--
+            TESTING HTML TEMPLATE
+        <html>
+        <title>Test Page</title>
+        <head>
+        <link rel="stylesheet" type="text/css" href="{$http_base}skins/wg_main/gemstyles.css"/>
+        <script language="JavaScript" src="{$http_base}csjs/client.js"/>
+        <script language="JavaScript" src="{$http_base}csjs/aol_question_maintenance.js"/>
+        </head>
+        <body>
+        -->
+
+        <script language="JavaScript">
+        var l_validate = new manageQuestionGrid( 9, 5);
+        </script>
+
+        <style type="text/css">
+        .quest-bounding-box
+        {
+	        border:             1px solid #AAAAAA
+						        1px solid #666666
+						        1px solid #666666
+						        1px solid #AAAAAA;
+	        color:              black;
+	        white-space:        nowrap;
+            overflow:           auto; 
+            empty-cells:        show; 
+        }
+        .quest-bounding-box
+        , .quest-bounding-table
+        {
+            height:                     350; /* This must be in sync with f_MaxHeight in com.wds.html.wds_cb_values */
+        }
+        .data-table td
+        {
+            vertical-align:             top;
+        }
+        .data-table th
+        {
+        	border-left :               1px solid #9cabc2;
+        	border-top :                1px solid #9cabc2;
+        	border-right:               1px solid #586780;
+        	border-bottom :             1px solid #586780;
+            vertical-align:             top;
+        }
+        .question-col
+        {
+            width:                      300px;
+        }
+        .read-only-date
+        {
+        	background-color:           #EDEDED;
+            /*
+        	font-family:                Arial, Verdana;
+        	font-size:                  8pt;
+        	font-weight:                bold;
+        	background-color:           #EDEDED;
+        	border-top:                 2px solid #888888;
+        	border-right:               2px solid #555555;
+        	border-bottom:              2px solid #000000;
+        	border-left:                2px solid #000000;
+        	padding:                    0px 4px 0px 4px;
+        	margin-right:               8px;
+        	text-align:                 left;
+            */
+        }
+        .floating-header
+        {
+            margin:                     0px 0px 0px 7px;
+            padding:                    0px;
+        }
+        .date-col-width
+        {
+            width:                      85px;
+        }
+        .profile-col-width
+        {
+            width:                      58px;
+        }
+        .cycle-col-width
+        {
+            width:                      40px;
+        }
+        .abbrev-col-width
+        {
+            width:                      95px;
+        }
+        .question-num-col-width
+        {
+            width:                      40px;
+        }
+        .gen-ord-col-width
+        {
+            width:                      50px;
+        }
+        .profile-header
+        {
+            font-size:                  9.5pt;
+            font-weight:                bold;
+            padding:                    15px 10px 3px 0px;
+        }
+        </style>
+
+        <!-- <h1>/composite_matrix</h1> -->
+
+            <xsl:apply-templates select="/composite_matrix/questions"/>
+
+        <!--
+        </body>
+        </html>
+        -->
+
+    </xsl:template>
+
+    <xsl:template match="/composite_matrix/questions">
+        <!-- <h1>/composite_matrix/questions</h1> -->
+        <span class="data-table">
+        <form method="POST" action="" name="chg_frm">
+        <table cellspacing="0">
+            <th>Gen Ord</th>
+            <td>
+                <xsl:call-template name="make-select-widget-code">
+                    <xsl:with-param name="widget_name"  select="'GEN_ORD'"/>
+                    <xsl:with-param name="widget_value" select="''"/>
+                    <xsl:with-param name="dd_list"      select="/composite_matrix/gen_ord_dd/wds_xml_query/rows/row"/>
+                </xsl:call-template>
+            </td>
+            <th>Open Date</th>
+            <td>
+                <xsl:call-template name="make-date-widget">
+                    <xsl:with-param name="widget_name"  select="'OPEN_DATE'"/>
+                    <xsl:with-param name="widget_value" select="''"/>
+                    <xsl:with-param name="locked"       select="/composite_matrix/@lck_aa_open"/>
+                    <xsl:with-param name="form_name"    select="'chg_frm'"/>
+                </xsl:call-template>
+            </td>
+            <th>Close Date</th>
+            <td>
+                <xsl:call-template name="make-date-widget">
+                    <xsl:with-param name="widget_name"  select="'CLOSE_DATE'"/>
+                    <xsl:with-param name="widget_value" select="''"/>
+                    <xsl:with-param name="locked"       select="'0'"/>
+                    <xsl:with-param name="form_name"    select="'chg_frm'"/>
+                </xsl:call-template>
+            </td>
+            <td>
+                <input type="button" class="search-button-style" name="CHG_BTN" value="Apply Changes To All" onClick="l_validate.makeChangeToAll( this.form, document.ques_main); return false;"/>
+            </td>
+        </table>
+        </form>
+        </span>
+
+        <form method="POST" action="{$next_page}" name="ques_main">
+        <span class="data-table">
+
+
+        <div class="floating-header">
+        <table cellspacing="0">
+            <tr>
+                <th class="cycle-col-width">Cycle</th>
+                <th class="abbrev-col-width">Abbreviation</th>
+                <th class="question-num-col-width">Num</th>
+                <th class="question-col">Questions</th>
+                <th class="date-col-width">Open Date</th>
+                <th class="date-col-width">Close Date</th>
+                <th class="gen-ord-col-width">Gen Ord</th>
+                <th class="profile-col-width">Profile</th>
+            </tr>
+        </table>
+        </div>
+
+        <table class="quest-bounding-table"><tr><td>
+        <div class="quest-bounding-box">
+        <table cellspacing="0">
+        <!--
+            <tr>
+                <th>Cycle</th>
+                <th>Abbrev</th>
+                <th>Num</th>
+                <th>Questions</th>
+                <th>Open Date</th>
+                <th>Close Date</th>
+                <th>Gen Ord</th>
+                <th>Profile</th>
+            </tr>
+
+            <tr>
+                <td colspan="8">
+                    <table cellspacing="0">
+                        <tr>
+                            <th>Cycle</th>
+                            <th>Abbrev</th>
+                            <th>Num</th>
+                            <th>Questions</th>
+                            <th>Open Date</th>
+                            <th>Close Date</th>
+                            <th>Gen Ord</th>
+                            <th>Profile</th>
+                        <tr>
+                    </table>
+                </td>
+            </tr>
+        -->
+            <xsl:apply-templates select="/composite_matrix/questions/wds_xml_query/rows/row"/>
+        </table>
+        </div>
+        </td></tr></table>
+        </span>
+
+        <xsl:if test="/composite_matrix/@profiles">
+            <xsl:variable name="question_number" select="/composite_matrix/@PROFILE_QUESTION_NUMBER"/>
+            <xsl:for-each select="/composite_matrix/questions/wds_xml_query/rows/row">
+                <xsl:if test="(col[ 4] = $question_number) and (col[ 2] = /composite_matrix/@PROFILE_JOB_NUMBER_ID)">
+                    <div class="profile-header">
+                        <xsl:text>Profiles for question </xsl:text>
+                        <xsl:value-of select="$question_number"/>
+                        <xsl:text>: </xsl:text>
+                        <xsl:value-of select="col[ 3]"/>
+                    </div>
+                </xsl:if>
+            </xsl:for-each>
+
+            <span class="data-table">
+            <table cellspacing="0">
+                <tr>
+                    <th>Profile</th>
+                    <th>Valid Flag</th>
+                </tr>
+                <xsl:apply-templates select="/composite_matrix/profile_matrix/wds_xml_query/rows/row"/>
+                <!--
+                <tr>
+                    <td>
+                        <xsl:call-template name="make-select-widget">
+                            <xsl:with-param name="widget_name"  select="'PROFILE_ID_0'"/>
+                            <xsl:with-param name="widget_value" select="''"/>
+                            <xsl:with-param name="dd_list"      select="/composite_matrix/aol_profile_lov/wds_xml_query/rows/row"/>
+                        </xsl:call-template>
+                    </td>
+                    <td>
+                        <xsl:call-template name="make-checkbox-widget">
+                            <xsl:with-param name="widget_name"  select="'PROFILE_ACTIVE_0'"/>
+                            <xsl:with-param name="widget_value" select="'Y'"/>
+                        </xsl:call-template>
+                    </td>
+                    <input type="hidden" name="OLD_PROFILE_ID_0" value="0"/>
+                </tr>
+                -->
+            </table>
+            </span>
+
+            <input type="hidden" name="NUM_PROFILES" value="{/composite_matrix/profile_matrix/wds_xml_query/@total_size}"/>
+        </xsl:if>
+
+        <br/><input class="form-button" type="submit" name="save" value="Save Changes" onClick="return l_validate.verifyDates( this.form);"/>
+
+        <input type="hidden" name="NUM_QUESTIONS" value="{/composite_matrix/questions/wds_xml_query/@total_size}"/>
+
+        <input type="hidden" name="CLIENT"        value="{/composite_matrix/@CLIENT}"/>
+        <input type="hidden" name="CYCLE"         value="{/composite_matrix/@CYCLE}"/>
+        <input type="hidden" name="PARTNER"       value="{/composite_matrix/@PARTNER}"/>
+        <input type="hidden" name="QUES_END_DATE" value="{/composite_matrix/@QUES_END_DATE}"/>
+
+        <xsl:if test="/composite_matrix/@PROFILE_JOB_NUMBER_ID">
+            <input type="hidden" name="PROFILE_JOB_NUMBER_ID"    value="{/composite_matrix/@PROFILE_JOB_NUMBER_ID}"/>
+            <input type="hidden" name="PROFILE_QUESTION_NUMBER"  value="{/composite_matrix/@PROFILE_QUESTION_NUMBER}"/>
+        </xsl:if>
+
+        </form>
+    </xsl:template>
+
+    <xsl:template match="/composite_matrix/profile_matrix/wds_xml_query/rows/row">
+        <!-- <h1>/composite_matrix/profile_matrix/wds_xml_query/rows/row</h1> -->
+        <tr>
+            <td>
+                <xsl:call-template name="make-select-widget">
+                    <xsl:with-param name="widget_name"  select="concat( 'PROFILE_ID_', position())"/>
+                    <xsl:with-param name="widget_value" select="col[ 1]"/>
+                    <xsl:with-param name="dd_list"      select="/composite_matrix/aol_profile_lov/wds_xml_query/rows/row"/>
+                </xsl:call-template>
+            </td>
+            <td>
+                <xsl:call-template name="make-checkbox-widget">
+                    <xsl:with-param name="widget_name"  select="concat( 'PROFILE_ACTIVE_', position())"/>
+                    <xsl:with-param name="widget_value" select="col[ 2]"/>
+                </xsl:call-template>
+            </td>
+            <!--
+            <xsl:variable name="id_name" select="concat( 'OLD_PROFILE_ID_', position())"/>
+            <input type="hidden" name="{$id_name}" value="{col[ 1]}"/>
+            -->
+        </tr>
+    </xsl:template>
+
+    <xsl:template match="/composite_matrix/questions/wds_xml_query/rows/row">
+        <!-- <h1>/composite_matrix/questions/wds_xml_query/rows/row</h1> -->
+        <xsl:if test="(position() mod 10) = 1">
+            <!--
+            <tr>
+                <th>Cycle</th>
+                <th>Abbrev</th>
+                <th>Num</th>
+                <th>Questions</th>
+                <th>Open Date</th>
+                <th>Close Date</th>
+                <th>Gen Ord</th>
+                <th>Profile</th>
+            </tr>
+            -->
+        </xsl:if>
+        <tr>
+            <td class="cycle-col-width"><xsl:value-of select="col[ 1]"/></td>
+            <td class="abbrev-col-width"><xsl:value-of select="col[ 3]"/></td>
+            <td class="question-num-col-width"><xsl:value-of select="col[ 4]"/></td>
+            <td class="question-col"><xsl:value-of select="col[ 5]"/></td>
+            <td class="date-col-width">
+                <xsl:call-template name="make-date-widget">
+                    <xsl:with-param name="widget_name"  select="concat( 'OPEN_DATE_', position())"/>
+                    <xsl:with-param name="widget_value" select="col[ 7]"/>
+                    <xsl:with-param name="locked"       select="col[ 9]"/>
+                </xsl:call-template>
+            </td>
+            <td class="date-col-width">
+                <xsl:call-template name="make-date-widget">
+                    <xsl:with-param name="widget_name"  select="concat( 'CLOSE_DATE_', position())"/>
+                    <xsl:with-param name="widget_value" select="col[ 8]"/>
+                    <xsl:with-param name="locked"       select="'0'"/>
+                </xsl:call-template>
+            </td>
+            <td class="gen-ord-col-width">
+                <xsl:call-template name="make-select-widget-code">
+                    <xsl:with-param name="widget_name"  select="concat( 'GEN_ORD_', position())"/>
+                    <xsl:with-param name="widget_value" select="col[ 6]"/>
+                    <xsl:with-param name="dd_list"      select="/composite_matrix/gen_ord_dd/wds_xml_query/rows/row"/>
+                </xsl:call-template>
+            </td>
+            <td class="profile-col-width">
+                <input type="button" class="search-button-style" name="PRF_BTN_{position()}" value="Profile" onClick="var l_url = l_validate.profileButtonPressed( '{$same_page}', this.form, '{col[ 10]}'); if( l_url != '') location.href = l_url; return false;"/>
+            </td>
+
+            <xsl:variable name="job_id_name"   select="concat( 'JOB_ID_', position())"/>
+            <xsl:variable name="ques_num_name" select="concat( 'QUES_NUM_', position())"/>
+
+            <input type="hidden" name="{$job_id_name}"   value="{col[ 2]}"/>
+            <input type="hidden" name="{$ques_num_name}" value="{col[ 4]}"/>
+        </tr>
+    </xsl:template>
+
+    <xsl:template name="make-date-widget">
+        <xsl:param name="widget_name"/>
+        <xsl:param name="widget_value"/>
+        <xsl:param name="locked"/>
+        <xsl:param name="form_name" select="'ques_main'"/>
+        <xsl:choose>
+            <xsl:when test="$locked = '1'">
+                <input type="text" class="read-only-date" onFocus="this.blur();" readonly="readonly" name="{$widget_name}" value="{$widget_value}" size="10" maxlength="10"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <input type="text" name="{$widget_name}" value="{$widget_value}" size="10" maxlength="10"/>
+        	    <a href="javascript:popupCalendar( document.{$form_name}.{$widget_name});"><img src="{$http_base}images/calendar.gif" border="0"/></a>
+            </xsl:otherwise>
+        </xsl:choose>
+        <input type="hidden" name="{concat( 'OLD_', $widget_name)}" value="{$widget_value}"/>
+    </xsl:template>
+
+    <xsl:template name="make-text-widget">
+        <xsl:param name="widget_name"/>
+        <xsl:param name="widget_value"/>
+        <xsl:param name="size"/>
+        <xsl:param name="maxlength"/>
+        <input type="text" name="{$widget_name}" value="{$widget_value}" size="$size" maxlength="$maxlength"/>
+        <input type="hidden" name="{concat( 'OLD_', $widget_name)}" value="{$widget_value}"/>
+    </xsl:template>
+
+    <xsl:template name="make-select-widget-code">
+        <xsl:param name="widget_name"/>
+        <xsl:param name="widget_value"/>
+        <xsl:param name="dd_list"/>
+        <select name="{$widget_name}">
+            <option value="-null-"> </option>
+    	    <xsl:for-each select="$dd_list">
+                <xsl:choose>
+                    <xsl:when test="col[ 1] = $widget_value">
+                        <option value="{col[ 1]}" selected="selected"><xsl:value-of select="col[ 1]"/></option>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <option value="{col[ 1]}"><xsl:value-of select="col[ 1]"/></option>
+                    </xsl:otherwise>
+                </xsl:choose>
+    	    </xsl:for-each>
+        </select>
+        <input type="hidden" name="{concat( 'OLD_', $widget_name)}" value="{$widget_value}"/>
+    </xsl:template>
+
+    <xsl:template name="make-select-widget">
+        <xsl:param name="widget_name"/>
+        <xsl:param name="widget_value"/>
+        <xsl:param name="dd_list"/>
+        <select name="{$widget_name}">
+            <option value="-null-"> </option>
+    	    <xsl:for-each select="$dd_list">
+                <xsl:choose>
+                    <xsl:when test="col[ 1] = $widget_value">
+                        <option value="{col[ 1]}" selected="selected"><xsl:value-of select="col[ 2]"/></option>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <option value="{col[ 1]}"><xsl:value-of select="col[ 2]"/></option>
+                    </xsl:otherwise>
+                </xsl:choose>
+    	    </xsl:for-each>
+        </select>
+        <input type="hidden" name="{concat( 'OLD_', $widget_name)}" value="{$widget_value}"/>
+    </xsl:template>
+
+    <xsl:template name="make-checkbox-widget">
+        <xsl:param name="widget_name"/>
+        <xsl:param name="widget_value"/>
+        
+        <xsl:variable name="cb_shown"  select="concat( 'CB_', $widget_name)"/>
+        <xsl:choose>
+            <xsl:when test="$widget_value = 'Y'">
+                <input type="checkbox" onClick="this.form.{$widget_name}.value = this.checked ? 'Y' : 'N';" name="{$cb_shown}" value="Y" checked="checked"/>
+                <input type="hidden" name="{$widget_name}" value="Y"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <input type="checkbox" onClick="this.form.{$widget_name}.value = this.checked ? 'Y' : 'N';" name="{$cb_shown}" value="N"/>
+                <input type="hidden" name="{$widget_name}" value="N"/>
+            </xsl:otherwise>
+        </xsl:choose>
+        <input type="hidden" name="{concat( 'OLD_', $widget_name)}" value="{$widget_value}"/>
+    </xsl:template>
+
+</xsl:stylesheet>

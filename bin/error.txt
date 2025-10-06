@@ -1,0 +1,22 @@
+Buildfile: build.xml
+
+compile:
+    [javac] Compiling 1 source file
+    [javac] /home/denglish/Java/iText/examples/extract_email_pdfs/extract_email_pdfs.java:450: cannot find symbol
+    [javac] symbol  : class extract_meta_data
+    [javac] location: class extract_email_pdfs
+    [javac]         extract_meta_data l_this = new extract_meta_data ();
+    [javac]         ^
+    [javac] /home/denglish/Java/iText/examples/extract_email_pdfs/extract_email_pdfs.java:450: cannot find symbol
+    [javac] symbol  : class extract_meta_data
+    [javac] location: class extract_email_pdfs
+    [javac]         extract_meta_data l_this = new extract_meta_data ();
+    [javac]                                        ^
+    [javac] Note: /home/denglish/Java/iText/examples/extract_email_pdfs/extract_email_pdfs.java uses unchecked or unsafe operations.
+    [javac] Note: Recompile with -Xlint:unchecked for details.
+    [javac] 2 errors
+
+BUILD FAILED
+/home/denglish/Java/iText/examples/extract_email_pdfs/build.xml:26: Compile failed; see the compiler error output for details.
+
+Total time: 4 seconds

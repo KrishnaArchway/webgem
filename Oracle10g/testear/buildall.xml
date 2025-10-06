@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+
+<project name="Meta Data Engline Compile" default="all" basedir=".">
+
+    <target name="gm" depends="clean,commonjars,deployment,archive"/>
+    <target name="all" depends="clean,commonjars,wgjars,deployment,archive"/>
+
+    <target name="clean">
+        <delete>
+            <fileset dir="../.." includes="**/*.ear" />
+            <fileset dir="../.." includes="**/wds_*.jar" />
+            <fileset dir="../.." includes="**/mde*.jar" />
+        </delete>
+    </target>
+
+    <target name="commonjars">
+        <ant antfile="builddos.xml" dir="../../Source/wds_utils"         inheritall="false"/>
+        <ant antfile="builddos.xml" dir="../../Source/wds_html"          inheritall="false"/>
+        <ant antfile="builddos.xml" dir="../../Source/wds_xml"           inheritall="false"/>
+        <ant antfile="builddos.xml" dir="../../Source/mde"               inheritall="false"/>
+    </target>
+
+    <target name="wgjars">
+        <ant antfile="builddos.xml" dir="../../Source/mde_aol"           inheritall="false"/>
+    </target>
+
+    <target name="deployment">
+        <ant antfile="buildwar.xml" dir="../../Source/webapps/mdengine"  inheritall="false"/>
+        <ant antfile="buildear.xml" dir="."                              inheritall="false"/>
+    </target>
+
+    <target name="archive">
+        <zip destfile="../mdengine_source.zip">
+            <fileset dir="../..">
+                <include name="**/*.*"/>
+                <exclude name="**/*.ear"/>
+                <exclude name="**/wds_*.jar"/>
+                <exclude name="**/mde.jar"/>
+            </fileset>
+        </zip>
+        <delete>
+            <fileset dir="../.." includes="**/wds_*.jar" />
+            <fileset dir="../.." includes="**/mde.jar" />
+        </delete>
+    </target>
+
+</project>

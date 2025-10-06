@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+    <xsl:template match="/">
+        <xsl:apply-templates select="html_doc"/>
+    </xsl:template>
+    <xsl:template match="html_doc">
+        <xsl:apply-templates select="html_content"/>
+    </xsl:template>
+    <xsl:template match="html_content">
+        <html>
+            <head>
+                <title>GEM</title>
+                <meta http-Equiv="Content-Type" content="text/html; charset=ISO-8859-1"/>
+                <!--
+                    The <b></b> tags in the script tags are intentional.  For some reason
+                    some XML translations will convert
+
+                    <script  src="skins/wg_main/skin.js"></script>
+
+                    to
+
+                    <script  src="skins/wg_main/skin.js"/>
+
+                    and some browsers will not work as a result.  It does not matter if white
+                    space or comments are added between the tags, the result is still the
+                    same.  The only way I got it to work was by putting in the "dummy" or
+                    "unused" tags "<b></b>" between the begin and end script tag.
+                -->
+                <script  src="skins/wg_main/skin.js"><b></b></script>
+                <script  src="csjs/client.js"><b></b></script>
+                <script  src="csjs/wds_dhtml.js"><b></b></script>
+                <xsl:if test="/html_doc/@multi_form">
+                <script  src="csjs/wds_multi_form.js"><b></b></script>
+                </xsl:if>
+                <link rel="stylesheet" type="text/css" href="skins/wg_main/gemstyles.css"/>
+                <style type="text/css" media="print">
+                .branding
+                {
+                    visibility: hidden;
+                }
+                </style>
+                <script >
+                <xsl:choose>
+                    <xsl:when test="/html_doc/@pick_value">
+                    var l_bPickValue = true;
+                    </xsl:when>
+                    <xsl:otherwise>
+                    var l_bPickValue = false;
+                    </xsl:otherwise>
+                </xsl:choose>
+                </script>
+                <script>
+                function onLoadSkin()
+                {
+                    if( typeof(this['onPageLoad']) != 'undefined'
+                      ? typeof(this['onPageLoad']) == 'function'
+                      : false)
+                        onPageLoad();
+                }
+                </script>
+            </head>
+            <body bgColor="#FFFFFF" leftMargin="0" topMargin="0" marginWidth="0" marginHeight="0" onLoad="preloadImages();MM_preloadImages('skins/wg_main/images/welcome-over.gif','skins/wg_main/images/reports-over.gif','skins/wg_main/images/maintenance-over.gif','skins/wg_main/images/planning-over.gif'); onLoadSkin();">
+            
+                <xsl:choose>
+                    <xsl:when test="/html_doc/@hide_branding">
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <div class="branding">
+                        <xsl:if test="/html_doc/@logged">
+                            <xsl:if test="/html_doc/html_data/@user_name">
+                                <div id="Layer1" style="font-weight: bold; position:absolute; left:220px; top:128px; width:300px; height:27px; z-index:200; visibility: visible;" class="Wname">
+                                    <xsl:value-of select="/html_doc/html_data/@user_name"/>
+                                </div>
+                            </xsl:if>
+                        </xsl:if>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td valign="top">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                            <td height="75px" background="skins/wg_main/images/hdrbgl.gif" class="hbgl"><img src="skins/wg_main/images/gem.headerlt3.gif" width="322" height="75"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <table width="100%" height="22px" border="0" cellpadding="0" cellspacing="0">
+                                                    <tr>
+                                                        <td height="22px" class="MnavBG">
+                                                            <table height="22px" border="0" cellpadding="0" cellspacing="0">
+                                                                <tr>
+                                                                    <xsl:if test="/html_doc/@logged">
+                                                                        <xsl:variable name="menu_pid" select="/html_doc/@menupid"/>
+                                                                        <td class="no-wrap"><a href="action_menu_request.jsp?x=x&amp;PRES_ID={$menu_pid}" class="Mnav">Menu</a></td>
+                                                                        <td><img src="skins/wg_main/images/mn-divider.gif"/></td>
+                                                                    </xsl:if>
+                                                                    <!--<td class="no-wrap"><a href="http://www.archway.com" class="Mnav">Archway Marketing Services</a></td>-->
+                                                                    <!--<td><img src="skins/wg_main/images/mn-divider.gif"/></td>-->
+                                                                    <!--
+                                                                    <td class="no-wrap"><a href="#" class="Mnav">Item C</a></td>
+                                                                    <td><img src="skins/wg_main/images/mn-divider.gif"/></td>
+                                                                    <td class="no-wrap"><a href="#" class="Mnav">Item D</a></td>
+                                                                    <td><img src="skins/wg_main/images/mn-divider.gif"/></td>
+                                                                    -->
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td height="21px" background="skins/wg_main/images/sn-bg.gif" class="SnavBg"> </td>
+                                        </tr>
+                                    </table>
+                                </td>
+
+                                <td width="100px"><img src="skins/wg_main/images/hrdimage.gif" width="100px" height="118px"/></td>
+                                <td>
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                            <td height="75px" background="skins/wg_main/images/hdrbgr.gif" class="HbgR">
+                                              <!--  <object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="155" height="75">
+                                                    <param name="movie" value="skins/wg_main/images/g.clouds.swf"/>
+                                                    <param name="quality" value="high"/>
+                                                    <embed src="skins/wg_main/images/G.Clouds.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="155" height="75"></embed>
+						</object>
+						-->
+						<img src="skins/wg_main/images/gemLogo.png"></img>
+						
+					    </td>
+                                        </tr>
+                                        <tr>
+                                            <td height="22px" background="skins/wg_main/images/mn-bgyellow.gif">
+                                                <xsl:if test="/html_doc/@logged">
+                                                    <table border="0" cellspacing="0" cellpadding="0">
+                                                        <tr>
+                                                            <xsl:variable name="chpwd_pid" select="/html_doc/html_data/@chpwd_pid"/>
+                                                            <xsl:variable name="action_id" select="/html_doc/html_data/@action_id"/>
+                                                            <td class="no-wrap"><a href="action_procedure_request.jsp?I={$chpwd_pid}&amp;AID={$action_id}" class="Gnav" style="white-space: nowrap;">Change Password</a></td>
+                                                            <td width="2px"><img src="skins/wg_main/images/mn-divider.gif"/></td>
+                                                            <td class="no-wrap"><a href="logon.jsp" class="Gnav">Logout</a></td>
+                                                            <!--
+                                                            <td width="2px"><img src="skins/wg_main/images/mn-divider.gif"/></td>
+                                                            <td class="no-wrap"><a href="http://www.nba.com" class="Gnav">NBA</a></td>
+                                                            -->
+                                                        </tr>
+                                                    </table>
+                                                </xsl:if>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td height="21px" background="skins/wg_main/images/sn-bg.gif" class="SnavBg"> </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                        </div>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td width="236px" height="27px" class="no-wrap"><img class="branding" src="skins/wg_main/images/welcomebg2.gif" width="236px" height="27px"/></td>
+                        <td class="Wline"> </td>
+                    </tr>
+                </table>
+                <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td class="content-area">
+                            <xsl:value-of disable-output-escaping="yes" select="."/>
+                            <!--
+                            <xsl:call-template name="br-replace">
+                                <xsl:with-param name="clob" select="."/>
+                            </xsl:call-template>
+                            -->
+                        </td>
+                    </tr>
+                </table>
+            </body>
+        </html>
+    </xsl:template>
+    <xsl:template name="br-replace">
+        <xsl:param name="clob"/>
+        <!-- </xsl:text> on next line on purpose to get newline -->
+        <xsl:variable name="cr"><xsl:text>
+ </xsl:text></xsl:variable>
+        <xsl:choose>
+            <xsl:when test="contains($clob,$cr)">
+                <xsl:value-of disable-output-escaping="yes" select="substring-before($clob,$cr)"/>
+                <xsl:call-template name="br-replace">
+                    <xsl:with-param name="clob" select="substring-after($clob,$cr)"/>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:value-of select="$clob"/>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+</xsl:stylesheet>

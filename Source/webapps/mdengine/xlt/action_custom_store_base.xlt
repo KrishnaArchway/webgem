@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:variable name="nb"><xsl:text></xsl:text></xsl:variable>
+    <xsl:variable name="cr"><xsl:text>&#010;</xsl:text></xsl:variable>
+    <xsl:variable name="sq"><xsl:text>&#039;</xsl:text></xsl:variable>
+    <xsl:variable name="gt"><xsl:text>&#062;</xsl:text></xsl:variable>
+    <xsl:variable name="lt"><xsl:text>&#060;</xsl:text></xsl:variable>
+    <xsl:variable name="lcb"><xsl:text>&#123;</xsl:text></xsl:variable>
+    <xsl:variable name="rcb"><xsl:text>&#125;</xsl:text></xsl:variable>
+    <xsl:variable name="tab"><xsl:text>&#009;</xsl:text></xsl:variable>
+    <xsl:variable name="tcr">    
+        <xsl:text>    </xsl:text>
+        <xsl:text>&#010;</xsl:text>
+    </xsl:variable>
+    
+    <!-- ======================================================================
+    | table-footer (Named Template)
+    ======================================================================= --> 
+    <xsl:template name="table-footer">
+        <table cellspacing="0">
+            <tr>
+                <td style="padding-bottom: 9px;">
+                    <br/><p>Showing records
+                        <xsl:value-of select="number( /bp_page_data/@START_ROW) + 1"/>
+                        through
+                        <xsl:choose>
+                            <xsl:when test="number( /bp_page_data/@TOTAL_NUM_BPS) &lt; number( /bp_page_data/@END_BEFORE)">
+                                <xsl:value-of select="number( /bp_page_data/@TOTAL_NUM_BPS)"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:value-of select="number( /bp_page_data/@END_BEFORE)"/>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                        of
+                        <xsl:value-of select="number( /bp_page_data/@TOTAL_NUM_BPS)"/><br/>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <xsl:variable name="prev_button_text" select="concat( 'Prev ', /bp_page_data/@page_size)"/>
+                    <xsl:variable name="next_button_text" select="concat( 'Next ', /bp_page_data/@page_size)"/>
+                    <xsl:if test="/bp_page_data/@START_ROW != '0'">
+                        <input class="form-button" type="button" name="first_button" value="First"               onClick="this.form.btn_pressed.value = 'first_button'; processForm( this.form);"/>
+                        <input class="form-button" type="button" name="prev_button"  value="{$prev_button_text}" onClick="this.form.btn_pressed.value = 'prev_button';  processForm( this.form);"/>
+                    </xsl:if>
+                    <xsl:if test="/bp_page_data/@MORE = 'Y'">
+                        <input class="form-button" type="button" name="next_button"  value="{$next_button_text}" onClick="this.form.btn_pressed.value = 'next_button';  processForm( this.form);"/>
+                        <input class="form-button" type="button" name="last_button"  value="Last"                onClick="this.form.btn_pressed.value = 'last_button';  processForm( this.form);"/>
+                    </xsl:if>
+                    <xsl:value-of select="$nb"/>
+                    <xsl:value-of select="$nb"/>
+                    <xsl:value-of select="$nb"/>
+                    <xsl:value-of select="$nb"/>
+                    <input class="form-button" type="button" name="back_button"  value="Back"  onClick="this.form.btn_pressed.value = 'back_button';  processForm( this.form);"/>
+                    <input class="form-button" type="button" name="save_button"  value="Save"  onClick="this.form.btn_pressed.value = 'save_button';  processForm( this.form);"/>
+                    <input type="hidden" name="btn_pressed" value="NOT SET"/>
+        
+                    <xsl:call-template name="hidden-elements"/>
+                </td>
+            </tr>
+        </table>
+    </xsl:template>
+
+    <xsl:template name="hidden-elements">
+        <xsl:variable name="profile_id_var"   select="/bp_page_data/@PROFILE_ID"/>
+        <xsl:variable name="attribute_id_var" select="/bp_page_data/@ATTRIBUTE_ID"/>
+        <xsl:variable name="partner_id_var"   select="/bp_page_data/@PARTNER_ID"/>
+        <xsl:variable name="state_id_var"     select="/bp_page_data/@STATE_ID"/>
+        <xsl:variable name="sort_by_var"      select="/bp_page_data/@SORT_BY"/>
+        <xsl:variable name="status_var"       select="/bp_page_data/@STATUS"/>
+        <xsl:variable name="more_var"         select="/bp_page_data/@MORE"/>
+        <xsl:variable name="start_row_var"    select="/bp_page_data/@START_ROW"/>
+        <xsl:variable name="end_before_var"   select="/bp_page_data/@END_BEFORE"/>
+        
+        <input type="hidden" name="PROFILE_ID"   value="{$profile_id_var}"/>
+        <input type="hidden" name="ATTRIBUTE_ID" value="{$attribute_id_var}"/>
+        <input type="hidden" name="PARTNER_ID"   value="{$partner_id_var}"/>
+        <input type="hidden" name="STATE_ID"     value="{$state_id_var}"/>
+        <input type="hidden" name="SORT_BY"      value="{$sort_by_var}"/>
+        <input type="hidden" name="STATUS"       value="{$status_var}"/>
+        <input type="hidden" name="MORE"         value="{$more_var}"/>
+        <input type="hidden" name="START_ROW"    value="{$start_row_var}"/>
+        <input type="hidden" name="END_BEFORE"   value="{$end_before_var}"/>
+    </xsl:template>
+
+</xsl:stylesheet>

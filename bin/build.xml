@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+
+<project name="Meta Data Engline Compile" default="all" basedir=".">
+
+
+    <property name="wds_utils.jar"   value="/home/denglish/Source/wds_utils/wds_utils.jar"/>
+    <property name="log.jar"         value="/var/java/logging-log4j-1.2.9/dist/lib/log4j-1.2.9.jar"/>
+    <property name="javac.classpath" value="${wds_utils.jar}:${log.jar}"/>
+
+    <target name="all" depends="compile"/>
+
+    <!-- 
+        <target name="all" depends="utils,compile"/>
+       ========================================================================
+         Help on usage. List available targets
+       ========================================================================
+    -->
+
+    <!-- BUILD:  Compile library directory components -->
+    <target name="utils">
+		<ant antfile="../../wds_utils/build.xml" inheritall="false"/>
+    </target>
+	
+    <!-- BUILD:  Compile library directory components -->
+    <target name="compile">
+        <javac srcdir="." classpath="${javac.classpath}" deprecation="on"/>
+    </target>
+
+</project>

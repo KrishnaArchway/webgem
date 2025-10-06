@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <xsl:apply-templates select="/wds_xml_query"/>
+    </xsl:template>
+
+    <xsl:template match="/wds_xml_query">
+        <style type="text/css">
+        .menu-message
+        {
+            padding:                0px 20px 5px 20px;
+            font-family:            Arial, Verdana, 'Times New Roman';
+            font-size:              10pt;
+        }
+        </style>
+        <!-- <h1>menu_messages.xlt</h1> -->
+        <xsl:choose>
+            <xsl:when test="/wds_xml_query/rows/@count = '0'">
+            </xsl:when>
+            <xsl:when test="/wds_xml_query/rows/@count = '1'">
+                <div class="menu-message">
+                    <xsl:value-of select="/wds_xml_query/rows/row/col[ 2]"/>
+                </div>
+            </xsl:when>
+            <xsl:otherwise>
+                <div class="menu-message">
+                    <ul>
+                    <xsl:for-each select="rows/row">
+                        <li><xsl:value-of select="./col[ 2]"/></li>
+                    </xsl:for-each>
+                    </ul>
+                </div>
+            </xsl:otherwise>
+        </xsl:choose>
+
+    </xsl:template>
+
+</xsl:stylesheet>

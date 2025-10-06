@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:variable name="box_height"  select="'472'"/>
+    <xsl:variable name="next_page"   select="action_custom_sku_pkg_profiles_save.jsp"/>
+    <xsl:variable name="rows_per_bp" select="/bp_page_data/@rows_per_bp"/>
+    <xsl:variable name="select_null_val"  select="'-null-'"/>
+
+    <xsl:include href="action_custom_store_base.xlt"/>    
+
+    <!--
+        Use these values for testing the HTTP base object.
+    <xsl:variable name="debug"       select="'1'"/>
+    <xsl:variable name="http_base"   select="'http://158.60.140.193:89/mdengine_dave/'"/>
+    <xsl:variable name="image_base"  select="'http://158.60.140.193:89/mdengine_dave/'"/>
+        User these in production
+    <xsl:variable name="debug"       select="/bp_page_data/@debug"/>
+    <xsl:variable name="http_base"   select="''"/>
+    <xsl:variable name="image_base"  select="''"/>
+    -->
+    <xsl:variable name="debug"       select="/bp_page_data/@debug"/>
+    <xsl:variable name="http_base"   select="''"/>
+    <xsl:variable name="image_base"  select="''"/>
+    
+    <!-- ======================================================================
+    | Root Template
+    ======================================================================= --> 
+    <xsl:template match="/">
+        <xsl:apply-templates select="/bp_page_data"/>
+    </xsl:template>
+ 
+    <!-- ======================================================================
+    | Root Node Template
+    ======================================================================= --> 
+    <xsl:template match="/bp_page_data">
+        <script language="JavaScript" src="{$http_base}csjs/client.js"><b></b></script>
+        <script language="JavaScript" src="{$http_base}csjs/wds_dhtml.js"><b></b></script>
+        <script language="JavaScript" src="{$http_base}csjs/action_custom_sku_pkg_profiles.js"><b></b></script>
+        <link rel="stylesheet" type="text/css" href="{$http_base}skins/wg_main/gemstyles.css"/>
+        <style type="text/css">
+        .main-table-design input
+        {
+            font-family:                Courier;
+            font-size:                  8pt;
+            padding:                    0px;
+            margin:                     0px;
+            /*
+            border:                     1px solid black;
+            */
+        }
+        .main-table-design th
+        , .main-table-design td
+        {
+            font-family:                'Arial';
+            font-size:                  8pt;
+            padding:                    0px 3px 0px 3px;
+            white-space:                nowrap;
+        }
+        .main-table-design th
+        {
+        	background-color :          #7a89a0;
+        	border-left :               2px solid #9cabc2;
+        	border-top :                2px solid #9cabc2;
+        	border-right:               2px solid #586780;
+        	border-bottom :             2px solid #586780;
+            color:                      white;
+        }
+        .main-table-design td
+        {
+            margin:                     0px;
+            border:                     1px solid black;
+        }
+        .top-border-black
+        {
+            border-top:                 2px solid black;
+        }
+        .top-border-gray
+        {
+            border-top:                 2px solid #CBCBCB;
+        }
+        .invisible-border
+        {
+            border-top:                 2px solid white;
+        }
+        .profile-title
+        {
+            text-align:                 left;
+            font-family:                Arial;
+            font-size:                  12pt;
+            font-weight:                bold;
+            background-color:           #FFCC66;
+            padding:                    3px 20px 3px 20px;
+        }
+        .skus-scroll-rectangle
+        {
+            height:              <xsl:value-of select="$box_height"/>px; /* This must be in sync with grid_height variable in style sheets */
+        }
+        .skus-scroll-box
+        {
+            overflow:            auto;
+            empty-cells:         show; 
+        }
+        </style>
+        <script language="JavaScript">
+        var g_iNumSkusPerPage    = <xsl:value-of select="/bp_page_data/@page_size"/>;
+        var g_iNumSkusTotal      = <xsl:value-of select="/bp_page_data/@TOTAL_NUM_SKUS"/>;
+        var g_iNumSkusShown      = <xsl:value-of select="/bp_page_data/@skus_shown"/>;
+        </script>
+        <xsl:if test="$debug = '1'">
+            <table cellpadding="0" border="2">
+                <tr><th>page_size         </th><td><xsl:value-of select="/bp_page_data/@page_size"/>         </td></tr>
+                <tr><th>TOTAL_NUM_SKUS    </th><td><xsl:value-of select="/bp_page_data/@TOTAL_NUM_SKUS"/>    </td></tr>
+                <tr><th>skus_shown        </th><td><xsl:value-of select="/bp_page_data/@skus_shown"/>        </td></tr>
+                <tr><th>PARTNER_ID        </th><td><xsl:value-of select="/bp_page_data/@PARTNER_ID"/>        </td></tr>
+                <tr><th>PROFILE_ID        </th><td><xsl:value-of select="/bp_page_data/@PROFILE_ID"/>        </td></tr>
+                <tr><th>END_BEFORE        </th><td><xsl:value-of select="/bp_page_data/@END_BEFORE"/>        </td></tr>
+                <tr><th>MORE              </th><td><xsl:value-of select="/bp_page_data/@MORE"/>              </td></tr>
+                <tr><th>SORT_BY           </th><td><xsl:value-of select="/bp_page_data/@SORT_BY"/>           </td></tr>
+                <tr><th>START_ROW         </th><td><xsl:value-of select="/bp_page_data/@START_ROW"/>         </td></tr>
+                <tr><th>debug             </th><td><xsl:value-of select="/bp_page_data/@debug"/>             </td></tr>
+                <tr><th>no_value_chages   </th><td><xsl:value-of select="/bp_page_data/@no_value_chages"/>   </td></tr>
+                <tr><th>num_rows          </th><td><xsl:value-of select="/bp_page_data/@num_rows"/>          </td></tr>
+            </table>
+        </xsl:if>
+        <xsl:apply-templates select="skus"/>
+    </xsl:template>
+ 
+    <xsl:template match="/bp_page_data/skus">
+        <xsl:if test="$debug = '1'">
+            <h4>/bp_page_data/skus</h4>
+        </xsl:if>
+
+        <!-- The Apply All section -->
+        <span class="main-table-design">
+        <form name="apply_all" method="POST" action="action_custom_sku_pkg_profiles_save.jsp?apply_all=Y">
+        <xsl:value-of select="$cr"/>
+        <table cellspacing="0">
+        <xsl:value-of select="$cr"/>
+            <tr>
+            <xsl:value-of select="$cr"/>
+                <th>Change To</th>
+                <xsl:value-of select="$cr"/>
+                <td>
+                <xsl:value-of select="$cr"/>
+                    <select name="APPLY_ALL_PROFILE">
+                    <xsl:value-of select="$cr"/>
+                        <option value="{$select_null_val}"></option>
+                        <xsl:value-of select="$cr"/>
+                	<xsl:for-each select="/bp_page_data/profiles/wds_xml_query/rows/row">
+                        <xsl:variable name="this_nomn_id_name" select="col[ 1]"/>
+                        <xsl:variable name="this_nomn_id_val"  select="col[ 2]"/>
+                        <option value="{$this_nomn_id_name}"><xsl:value-of select="$this_nomn_id_val"/></option>
+                        <xsl:value-of select="$cr"/>
+                    </xsl:for-each>
+                    </select>
+                    <xsl:value-of select="$cr"/>
+                </td>
+                <xsl:value-of select="$cr"/>
+                <td>
+                <xsl:value-of select="$cr"/>
+                    <div class="link-button">
+                    <a href="#" onClick="if( document.apply_all.APPLY_ALL_PROFILE.selectedIndex == 0) alert( 'Nothing Selected'); else document.apply_all.submit(); return false;">** Apply</a>
+                    </div>
+                </td>
+                <xsl:value-of select="$cr"/>
+            </tr>
+            <xsl:value-of select="$cr"/>
+        </table>
+        <xsl:value-of select="$cr"/>
+        <xsl:call-template name="hidden-elements2"/>
+        </form>
+        <xsl:value-of select="$cr"/>
+        </span>
+        <xsl:value-of select="$cr"/>
+
+        <!-- Notes -->
+        <div class="small-text">
+        <ol>
+            <li class="small-text">** Pressing the above <b>Apply</b> links will <b>apply the changes specified
+                to all <xsl:value-of select="number( /bp_page_data/@TOTAL_NUM_SKUS)"/> records</b>.
+            </li>
+        </ol>
+        </div>
+
+        <form name="main" method="POST" action="action_custom_sku_pkg_profiles_p.jsp">
+        <table class="bps-scroll-rectangle" style="height: {$box_height}"><tr><td>
+        <div class="bps-scroll-box" style="height: {$box_height}; border: 2px solid black;">
+            <!-- The Main Table -->
+            <span class="main-table-design">
+            <table cellspacing="0">
+                <tr>
+                    <th>Stock Number</th>
+                    <th>SKU Description</th>
+                    <th>PKG Profile</th>
+                </tr>
+                <xsl:apply-templates select="wds_xml_query/rows/row"/>
+            </table>
+            </span>
+        </div>
+        </td></tr></table>
+
+        <xsl:call-template name="table-footer2"/>
+        </form>
+
+    </xsl:template>
+
+    <xsl:template match="/bp_page_data/skus/wds_xml_query/rows/row">
+        <!--
+        <xsl:if test="$debug = '1'">
+            <tr><td colspan="4">/bp_page_data/skus/wds_xml_query/rows</td></tr>
+        </xsl:if>
+        -->
+        <tr>
+        <xsl:value-of select="$cr"/>
+            <td><xsl:value-of select="col[ 2]"/></td>
+            <xsl:value-of select="$cr"/>
+            <td><xsl:value-of select="col[ 3]"/></td>
+            <xsl:value-of select="$cr"/>
+            <!--
+            <td><xsl:call-template name="nbsp_disp"><xsl:with-param name="val" select="col[ 6]"/></xsl:call-template></td>
+            <xsl:value-of select="$cr"/>
+            <td><xsl:call-template name="profile_dd"><xsl:with-param name="val" select="col[ 5]"/></xsl:call-template></td>
+            <xsl:value-of select="$cr"/>
+            -->
+            <td>
+            <xsl:value-of select="$cr"/>
+                <xsl:call-template name="profile_dd">
+                    <xsl:with-param  name="appender" select="position()"/>
+                </xsl:call-template>
+            </td>
+            <xsl:value-of select="$cr"/>
+        </tr>
+        <xsl:value-of select="$cr"/>
+    </xsl:template>
+
+    <xsl:template name="profile_dd">
+    
+        <xsl:param  name="appender"/>
+
+        <xsl:variable name="db_rec_id_name" select="concat( 'V_ID_',          $appender)"/>
+        <xsl:variable name="nomn_id_name"   select="concat( 'V_NOMN_ID_',     $appender)"/>
+        <xsl:variable name="old_val_name"   select="concat( 'V_PROF_ID_OLD_', $appender)"/>
+        <xsl:variable name="new_val_name"   select="concat( 'V_PROF_ID_NEW_', $appender)"/>
+
+        <xsl:variable name="db_rec_id_val"  select="col[ 4]"/>
+        <xsl:variable name="nomn_id_val"    select="col[ 1]"/>
+        <xsl:variable name="old_val_val"    select="col[ 5]"/>
+        
+        <!--
+        <xsl:if test="$debug = '1'">
+            <xsl:text>db_rec_id_val:</xsl:text><xsl:value-of select="$old_val_val"/><br/>
+            <xsl:text>nomn_id_val:</xsl:text><xsl:value-of select="$nomn_id_val"/><br/>
+            <xsl:text>old_val_val:</xsl:text><xsl:value-of select="$old_val_val"/><br/>
+        </xsl:if>
+        -->
+        
+        <input type="hidden" name="{$db_rec_id_name}" value="{$db_rec_id_val}"/>
+        <xsl:value-of select="$cr"/>
+        <input type="hidden" name="{$nomn_id_name}"   value="{$nomn_id_val}"/>
+        <xsl:value-of select="$cr"/>
+        <input type="hidden" name="{$old_val_name}"   value="{$old_val_val}"/>
+        <xsl:value-of select="$cr"/>
+        
+        <select name="{$new_val_name}">
+        <xsl:value-of select="$cr"/>
+            <option value="{$select_null_val}"></option>
+            <xsl:value-of select="$cr"/>
+    	<xsl:for-each select="/bp_page_data/profiles/wds_xml_query/rows/row">
+            <xsl:variable name="this_nomn_id_name" select="col[ 1]"/>
+            <xsl:variable name="this_nomn_id_val"  select="col[ 2]"/>
+            <xsl:choose>
+                <xsl:when test="col[ 1] = $old_val_val">
+                    <option value="{$this_nomn_id_name}" selected="selected"><xsl:value-of select="$this_nomn_id_val"/></option>
+                    <xsl:value-of select="$cr"/>
+                </xsl:when>
+                <xsl:otherwise>
+                    <option value="{$this_nomn_id_name}"><xsl:value-of select="$this_nomn_id_val"/></option>
+                    <xsl:value-of select="$cr"/>
+                </xsl:otherwise>
+            </xsl:choose>
+        </xsl:for-each>
+        </select>
+        <xsl:value-of select="$cr"/>
+    </xsl:template>
+
+    <xsl:template name="nbsp_disp">
+        <xsl:param name="val"/>
+        <xsl:choose>
+            <xsl:when test="$val = ''">
+                <xsl:text></xsl:text>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:value-of select="$val"/>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | table-footer (Named Template)
+    ======================================================================= --> 
+    <xsl:template name="table-footer2">
+        <table cellspacing="0">
+            <tr>
+                <td style="padding-bottom: 9px;">
+                    <br/><p>Showing records
+                        <xsl:value-of select="number( /bp_page_data/@START_ROW) + 1"/>
+                        through
+                        <xsl:choose>
+                            <xsl:when test="number( /bp_page_data/@TOTAL_NUM_SKUS) &lt; number( /bp_page_data/@END_BEFORE)">
+                                <xsl:value-of select="number( /bp_page_data/@TOTAL_NUM_SKUS)"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:value-of select="number( /bp_page_data/@END_BEFORE)"/>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                        of
+                        <xsl:value-of select="number( /bp_page_data/@TOTAL_NUM_SKUS)"/><br/>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <xsl:variable name="prev_button_text" select="concat( 'Prev ', /bp_page_data/@page_size)"/>
+                    <xsl:variable name="next_button_text" select="concat( 'Next ', /bp_page_data/@page_size)"/>
+                    <xsl:if test="/bp_page_data/@START_ROW != '0'">
+                        <input class="form-button" type="button" name="first_button" value="First"               onClick="dalert('a1'); this.form.btn_pressed.value = 'first_button'; dalert('a2'); processForm( this.form);"/>
+                        <input class="form-button" type="button" name="prev_button"  value="{$prev_button_text}" onClick="dalert('b1'); this.form.btn_pressed.value = 'prev_button';  dalert('b2'); processForm( this.form);"/>
+                    </xsl:if>
+                    <xsl:if test="/bp_page_data/@MORE = 'Y'">
+                        <input class="form-button" type="button" name="next_button"  value="{$next_button_text}" onClick="dalert('c1'); this.form.btn_pressed.value = 'next_button';  dalert('c2'); processForm( this.form);"/>
+                        <input class="form-button" type="button" name="last_button"  value="Last"                onClick="dalert('d1'); this.form.btn_pressed.value = 'last_button';  dalert('d2'); processForm( this.form);"/>
+                    </xsl:if>
+                    <xsl:value-of select="$nb"/>
+                    <xsl:value-of select="$nb"/>
+                    <xsl:value-of select="$nb"/>
+                    <xsl:value-of select="$nb"/>
+                    <input class="form-button" type="button" name="back_button"  value="Back"  onClick="dalert('e1'); this.form.btn_pressed.value = 'back_button';  dalert('e2'); processForm( this.form);"/>
+                    <input class="form-button" type="button" name="save_button"  value="Save"  onClick="dalert('f1'); this.form.btn_pressed.value = 'save_button';  dalert('f2'); processForm( this.form);"/>
+                    <input type="hidden" name="btn_pressed" value="NOT SET"/>
+        
+                    <xsl:call-template name="hidden-elements2"/>
+                </td>
+            </tr>
+        </table>
+    </xsl:template>
+
+    <xsl:template name="hidden-elements2">
+        <xsl:variable name="profile_id_var"   select="/bp_page_data/@PROFILE_ID"/>
+        <xsl:variable name="partner_id_var"   select="/bp_page_data/@PARTNER_ID"/>
+        <xsl:variable name="sort_by_var"      select="/bp_page_data/@SORT_BY"/>
+        <xsl:variable name="more_var"         select="/bp_page_data/@MORE"/>
+        <xsl:variable name="start_row_var"    select="/bp_page_data/@START_ROW"/>
+        <xsl:variable name="end_before_var"   select="/bp_page_data/@END_BEFORE"/>
+        
+        <input type="hidden" name="PROFILE_ID"   value="{$profile_id_var}"/>
+        <input type="hidden" name="PARTNER_ID"   value="{$partner_id_var}"/>
+        <input type="hidden" name="SORT_BY"      value="{$sort_by_var}"/>
+        <input type="hidden" name="MORE"         value="{$more_var}"/>
+        <input type="hidden" name="START_ROW"    value="{$start_row_var}"/>
+        <input type="hidden" name="END_BEFORE"   value="{$end_before_var}"/>
+    </xsl:template>
+
+</xsl:stylesheet>

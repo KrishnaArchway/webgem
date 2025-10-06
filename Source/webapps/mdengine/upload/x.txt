@@ -1,0 +1,21 @@
+        <!--
+            This is used to select one of the three methods of presenting pop-ups
+
+            1) popup          : This uses the popup.  The advantage, is there are no
+                                back button issues, the disadvantage is it conflicts with
+                                a popup blocker.
+
+            2) client_forward : This uses the client side method of URL forwarding.
+                                The advantage is it doesn't get intercepted by by
+                                the security window as the server_forward method.
+                                The disadvantage is the 'double back problems'.
+
+            3) server_forward : This uses the server forwarding solution which utilizes
+                                the javax.servlet.http.HttpServletResponse.redirect to
+                                accomplish the task.  It does not work at all.
+
+        -->
+        <init-param>
+            <param-name>report_presentation_method</param-name>
+            <param-value>popup</param-value>
+        </init-param>

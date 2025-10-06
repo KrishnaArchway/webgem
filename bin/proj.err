@@ -1,0 +1,14 @@
+Buildfile: build.xml
+
+clean:
+   [delete] Deleting 20 files from C:\Development\java_lib\jc
+
+compile:
+    [javac] Compiling 21 source files to C:\Development\java_lib\jc
+      [jar] Building jar: C:\Development\java_lib\jc\wds_utils.jar
+
+all:
+
+BUILD SUCCESSFUL
+
+Total time: 3 seconds

@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+
+<project name="Meta Data Engline Compile" default="all" basedir=".">
+
+    <property name="oracle.disk"       value="C:"/>
+    <property name="oracle.home"       value="${oracle.disk}/OraHome_1"/>
+    <property name="oracle.j2ee"       value="${oracle.home}/j2ee"/>
+    <property name="oracle.libs"       value="${oracle.home}/lib"/>
+
+    <property name="oracle.apphome"    value="${oracle.j2ee}/development"/>
+    <property name="oracle.appdeploy"  value="${oracle.apphome}/application-deployments"/>
+
+    <property name="dev.root"          value="${oracle.disk}/CVSDevelopment/archwg/Source/webapps/mdengine"/>
+    <property name="dev.libs"          value="${dev.root}/WEB-INF/lib"/>
+    <property name="env.libs"          value="${dev.root}/WEB-INF/lib"/>
+
+    <property name="wds_utils.jar"     value="${dev.libs}/wds_utils.jar"/>
+    <property name="wds_html.jar"      value="${dev.libs}/wds_html.jar"/>
+    <property name="wds_xml.jar"       value="${dev.libs}/wds_xml.jar"/>
+    <property name="mail.jar"          value="${env.libs}/mail.jar"/>
+    <property name="servletapi.jar"    value="${env.libs}/servlet.jar"/>
+    <property name="log.jar"           value="${env.libs}/log4j-1.2.9.jar"/>
+
+    <property name="javac.classpath" value="${wds_utils.jar}:${log.jar}:${wds_html.jar}:${wds_xml.jar}:${servletapi.jar}:${mail.jar}"/>
+
+    <target name="all" depends="clean,compile,finally"/>
+
+    <!-- 
+       ========================================================================
+         Help on usage. List available targets
+       ========================================================================
+    -->
+    <target name="usage">
+
+        <echo message=""/>
+        <echo message="${project.fullname} build file"/>
+        <echo message="------------------------------------------------------"/>
+        <echo message=""/>
+        <echo message=" Available targets are :"/>
+        <echo message=""/>
+        <echo message=" compile --> compiles all estore classes"/>
+        <echo message=""/>
+
+    </target>
+
+    <!-- BUILD:  Compile library directory components -->
+    <target name="compile">
+        <javac srcdir="." classpath="${javac.classpath}" deprecation="on"/>
+        <jar jarfile="./mde.jar" basedir="." includes="**/*.class"/>
+        <!--
+        <javadoc sourcepath="." destdir="docs" classpath="${javac.classpath}">
+            <package name="com.wds.mde"/>
+        </javadoc>
+        -->
+    </target>
+	
+	<!-- UTILITY:  Clean up build and distribution directories -->
+    <target name="clean">
+        <echo message="+-------------------------------------------------------"/>
+        <echo message="| Building mde.jar"/>
+        <echo message="+-------------------------------------------------------"/>
+        <delete>
+            <fileset dir="." includes="**/*.class" />
+        </delete>
+    </target>
+	
+	<!-- UTILITY:  Finally: Move the jar file -->
+    <target name="finally">
+        <copy file="./mde.jar" todir="${dev.libs}"/>
+        <delete>
+            <fileset dir="." includes="**/*.class" />
+        </delete>
+    </target>
+
+</project>

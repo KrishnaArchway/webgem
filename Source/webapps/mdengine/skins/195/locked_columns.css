@@ -1,0 +1,42 @@
+div.tableContainer
+{
+	height:                 295px; 	/* must be greater than tbody*/
+	overflow:               auto;
+	margin:                 0 auto;
+}
+
+table
+{
+	border:                 solid 1px slategray;
+}
+	
+table tbody
+{  /* child selector syntax which IE6 and older do not support*/
+    overflow:               auto; 
+	height:                 235px;
+}
+	
+thead td
+{
+	position:               relative; 
+	top:                    expression(document.getElementById("data").scrollTop-2); /*IE5+ only*/
+}
+	
+td
+{
+}
+
+tfoot td
+{
+	text-align:             center;
+	font-size:              11px;
+	font-weight:            bold;
+	background-color:       papayawhip;
+	color:                  steelblue;
+	border-top:             solid 2px slategray;
+}
+
+td:last-child
+{
+    padding-right:          20px;
+} /*prevent Mozilla scrollbar from hiding cell content*/

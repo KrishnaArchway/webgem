@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <xsl:apply-templates select="wds_xml_query"/>
+    </xsl:template>
+
+    <xsl:template match="wds_xml_query">
+        <style type="text/css">
+        .error-matrix
+        , .error-matrix table
+        , .error-matrix tr
+        , .error-matrix td
+        , .error-matrix th
+        {
+            font-family:                Arial;
+        }
+        .error-matrix th
+        {
+            font-size:                  10pt;
+        	background-color:           #aa0000;
+        	border-left:                2px solid #cc2222;
+        	border-top:                 2px solid #cc2222;
+        	border-right:               2px solid #880000;
+        	border-bottom:              2px solid #880000;
+            padding:                    0px 4px 0px 4px;
+        	color:                      white;
+        }
+        .error-matrix td
+        {
+            font-size:                  9pt;
+            padding:                    2px 4px 2px 4px;
+        	border:                     1px solid black;
+        }
+        </style>
+        <div class="known-exception-text">
+        <p>There are errors in data you enetered on the previous page.  All Invalid Stock Numbers will be removed from the input matrix.  The resons will be listed below:</p>
+        <span class="error-matrix">
+        <table cellspacing="0">
+        <xsl:apply-templates select="cols"/>
+        <xsl:apply-templates select="rows/row">
+            <xsl:sort select="col[ 1]"/>
+        </xsl:apply-templates>
+        </table>
+        </span>
+        </div>
+    </xsl:template>
+
+    <xsl:template match="cols">
+        <tr>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+
+    <xsl:template match="cols/col">
+        <th><xsl:value-of select="."/></th>
+    </xsl:template>
+
+    <xsl:template match="rows/row">
+        <tr>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+    
+    <xsl:template match="rows/row/col">
+        <td><xsl:value-of select="."/></td>
+    </xsl:template>
+</xsl:stylesheet>

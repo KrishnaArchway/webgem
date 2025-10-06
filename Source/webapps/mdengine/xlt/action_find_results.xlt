@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="xslt_named_templates.xlt"/>
+	<xsl:include href="action_find_results_base.xlt"/>
+    <xsl:template match="rows/row">
+        <tr>
+            <th>
+            <xsl:value-of select="position() + $startrow"/>
+            </th>
+            <td>
+                <xsl:variable name="pk_val">
+                    <xsl:call-template name="replace-text">
+                        <xsl:with-param name="text"     select="@pk"/>
+                        <xsl:with-param name="replace"  select="$g_single_quote"/>
+                        <xsl:with-param name="by"       select="$g_escaped_single_quote"/>
+                    </xsl:call-template>
+                </xsl:variable>
+                <a href="#" onClick="selectedValue( '{$pk_val}');">
+                	Select
+                </a>
+            </td>
+            <xsl:apply-templates select="col"/>
+        </tr>
+    </xsl:template>
+</xsl:stylesheet>

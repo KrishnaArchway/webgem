@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="action_search_results_base.xlt"/>
+    <xsl:template name="show-data-table">
+        <span class="data-table">
+    	    <table><tr><td>
+    	    <div>
+            <table cellspacing="0">
+                <xsl:apply-templates select="cols"/>
+                <xsl:apply-templates select="rows"/>
+            </table>
+    	    </div>
+            </td></tr></table>
+        </span>
+    </xsl:template>
+    <xsl:template name="row-totals">
+        <tr>
+            <th>Total</th>
+            <th></th>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 2])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 3])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 4])"/></b></td>
+            <td><b><xsl:value-of select="sum( rows/row[*]/col[ 5])"/></b></td>								   
+        </tr>
+    </xsl:template>
+</xsl:stylesheet>

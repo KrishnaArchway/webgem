@@ -1,0 +1,1 @@
+java -cp '.:/home/denglish/Source/webapps/mdengine_test/WEB-INF/lib/wds_utils.jar:/var/tomcat/jakarta-tomcat-5.5.4/common/lib/log4j-1.2.9.jar:/var/tomcat/jakarta-tomcat-5.5.4/common/lib/classes12.jar:/var/tomcat/jakarta-tomcat-5.5.4/common/lib/servlet-api.jar' test_calculations

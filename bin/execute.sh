@@ -1,0 +1,1 @@
+java -cp '.:/home/denglish/Java/iText/jars/itext-1.3.jar:/home/denglish/Source/wds_utils/wds_utils.jar:/var/java/logging-log4j-1.2.9/dist/lib/log4j-1.2.9.jar' EmailResponses

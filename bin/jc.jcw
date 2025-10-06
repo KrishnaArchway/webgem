@@ -1,0 +1,16 @@
+<?xml?>
+<workspace>
+	<settings>
+		<label>jc</label>
+	</settings>
+	<users>
+		<user>
+			<path>jc.jcu</path>
+		</user>
+	</users>
+	<projects>
+		<project>
+			<path>jc.jcp</path>
+		</project>
+	</projects>
+</workspace>

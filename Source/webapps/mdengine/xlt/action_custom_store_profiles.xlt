@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:variable name="box_height"  select="'472'"/>
+    <xsl:variable name="next_page"   select="action_custom_store_profiles_save.jsp"/>
+    <xsl:variable name="rows_per_bp" select="/bp_page_data/@rows_per_bp"/>
+
+    <xsl:include href="action_custom_store_base.xlt"/>    
+
+    <!--
+        Use these values for testing the HTTP base object.
+    <xsl:variable name="debug"       select="'1'"/>
+    <xsl:variable name="http_base"   select="'http://158.60.140.193:89/mdengine_arch/'"/>
+    <xsl:variable name="image_base"  select="'http://158.60.140.193:89/mdengine_arch/'"/>
+        User these in production
+    <xsl:variable name="debug"       select="/bp_page_data/@debug"/>
+    <xsl:variable name="http_base"   select="''"/>
+    <xsl:variable name="image_base"  select="''"/>
+    -->
+    <xsl:variable name="debug"       select="'0'"/>
+    <xsl:variable name="http_base"   select="''"/>
+    <xsl:variable name="image_base"  select="''"/>
+    
+    <!-- ======================================================================
+    | Root Template
+    ======================================================================= --> 
+    <xsl:template match="/">
+        <xsl:apply-templates select="/bp_page_data"/>
+    </xsl:template>
+ 
+    <!-- ======================================================================
+    | Root Node Template
+    ======================================================================= --> 
+    <xsl:template match="/bp_page_data">
+        <script language="JavaScript" src="{$http_base}csjs/client.js"><b></b></script>
+        <script language="JavaScript" src="{$http_base}csjs/wds_dhtml.js"><b></b></script>
+        <script language="JavaScript" src="{$http_base}csjs/action_custom_store_profiles.js"><b></b></script>
+        <link rel="stylesheet" type="text/css" href="{$http_base}skins/wg_main/gemstyles.css"/>
+        <style type="text/css">
+        .main-table-design input
+        {
+            font-family:                Courier;
+            font-size:                  8pt;
+            padding:                    0px;
+            margin:                     0px;
+            /*
+            border:                     1px solid black;
+            */
+        }
+        .main-table-design th
+        , .main-table-design td
+        {
+            font-family:                'Arial';
+            font-size:                  8pt;
+            padding:                    0px 3px 0px 3px;
+            white-space:                nowrap;
+        }
+        .main-table-design th
+        {
+        	background-color :          #7a89a0;
+        	border-left :               2px solid #9cabc2;
+        	border-top :                2px solid #9cabc2;
+        	border-right:               2px solid #586780;
+        	border-bottom :             2px solid #586780;
+            color:                      white;
+        }
+        .main-table-design td
+        {
+            margin:                     0px;
+            /*
+            border:                     1px solid black;
+            */
+        }
+        .top-border-black
+        {
+            border-top:                 2px solid black;
+        }
+        .top-border-gray
+        {
+            border-top:                 2px solid #CBCBCB;
+        }
+        .invisible-border
+        {
+            border-top:                 2px solid white;
+        }
+        .profile-title
+        {
+            text-align:                 left;
+            font-family:                Arial;
+            font-size:                  12pt;
+            font-weight:                bold;
+            background-color:           #FFCC66;
+            padding:                    3px 20px 3px 20px;
+        }
+        .bps-scroll-rectangle
+        {
+            height:              <xsl:value-of select="$box_height"/>px; /* This must be in sync with grid_height variable in style sheets */
+        }
+        .bps-scroll-box
+        {
+            overflow:            auto;
+            empty-cells:         show; 
+        }
+        </style>
+        <script language="JavaScript">
+        var g_iNumBpsPerPage    = <xsl:value-of select="/bp_page_data/@page_size"/>;
+        var g_iNumBpsTotal      = <xsl:value-of select="/bp_page_data/@TOTAL_NUM_BPS"/>;
+        var g_iNumBpsShown      = <xsl:value-of select="/bp_page_data/@bps_shown"/>;
+        var g_iNumChildProfiles = <xsl:value-of select="/bp_page_data/@num_child_profiles"/>;
+        var g_iRowsPerBP        = <xsl:value-of select="/bp_page_data/@rows_per_bp"/>;
+        </script>
+        <xsl:if test="$debug = '1'">
+            <table cellpadding="0" border="2">
+                <tr><th>page_size         </th><td><xsl:value-of select="/bp_page_data/@page_size"/>         </td></tr>
+                <tr><th>TOTAL_NUM_BPS     </th><td><xsl:value-of select="/bp_page_data/@TOTAL_NUM_BPS"/>     </td></tr>
+                <tr><th>bps_shown         </th><td><xsl:value-of select="/bp_page_data/@bps_shown"/>         </td></tr>
+                <tr><th>num_child_profiles</th><td><xsl:value-of select="/bp_page_data/@num_child_profiles"/></td></tr>
+                <tr><th>rows_per_bp       </th><td><xsl:value-of select="/bp_page_data/@rows_per_bp"/>       </td></tr>
+            </table>
+        </xsl:if>
+        <xsl:apply-templates select="data"/>
+        <xsl:apply-templates select="super_matrix/wds_xml_query"/>
+    </xsl:template>
+ 
+    <!-- ======================================================================
+    | bp_page_data/data
+    ======================================================================= --> 
+    <xsl:template match="bp_page_data/data">
+        <!-- <h1>Found bp_page_data/data</h1> -->
+        <!--
+        <div class="profile-title">Package Profile: <xsl:value-of select="profile_name"/></div>
+        -->
+    </xsl:template>
+
+    <!-- ======================================================================
+    | bp_page_data/super_matrix/wds_xml_query
+    ======================================================================= --> 
+    <xsl:template match="bp_page_data/super_matrix/wds_xml_query">
+        <!-- <h1>Found bp_page_data/super_matrix/wds_xml_query</h1> -->
+        <form name="main_grid" method="POST" action="{$next_page}">
+
+            <span class="main-table-design">
+    
+            <!-- The header table -->
+            <table cellspacing="0">
+            <tr>
+                <td>
+                    <table cellspacing="0">
+                        <xsl:call-template name="table-column-header">
+                            <xsl:with-param name="start_on_col" select="3"/>
+                        </xsl:call-template>
+                        <xsl:apply-templates select="rows/row[ position() &lt; number( /bp_page_data/@rows_per_bp) + 1]">
+                            <xsl:with-param name="start_on_col" select="3"/>
+                            <xsl:with-param name="delim_char"   select="''"/>
+                        </xsl:apply-templates>
+                        <tr>
+                            <td class="top-border-black"><xsl:text></xsl:text></td>
+                            <td class="top-border-black"><xsl:text></xsl:text></td>
+                            <td class="top-border-black"><xsl:text></xsl:text></td>
+                            <td class="top-border-black"><xsl:text></xsl:text></td>
+                            <td class="top-border-black"><xsl:text></xsl:text></td>
+                            <td class="top-border-black"><xsl:text></xsl:text></td>
+                        </tr>
+                     </table>
+                </td>
+                <td valign="center" style="padding-left: 6px;">
+                    <table cellspacing="0"><tr><td align="center" valign="center">
+                        <div class="link-button">
+                        <a href="#" onClick="applyAll( document.main_grid, 'current'); return false;">** Apply Current</a>
+                        </div>
+                    </td></tr><tr><td>
+                        <div class="link-button">
+                        <a href="#" onClick="applyAll( document.main_grid, 'future'); return false;">** Apply Future</a>
+                        </div>
+                    </td></tr></table>
+                </td>
+                <td valign="center" style="padding-left: 6px;">
+                    <div class="link-button">
+                    <a href="#" onClick="applyAll( document.main_grid); return false;">** Apply All</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <ol>
+                        <li>The gray section contains <em>future</em> values.  They are scheduled to 
+                            change on a future date specified in the "Eff. Date" field.<br/>The rest of 
+                            the form elements are <em>current</em> system values.
+                        </li>
+                        <li>If the values in either the future or current section are blank, then the
+                            associated records will be deleted.</li>
+                        <li>** Pressing the above <b>Apply</b> links will <b>apply the changes specified
+                            to all <xsl:value-of select="number( /bp_page_data/@TOTAL_NUM_BPS)"/> records</b>.
+                        </li>
+                    </ol>
+                </td>
+            </tr>
+            </table>
+
+            <table class="bps-scroll-rectangle" style="height: {$box_height}"><tr><td>
+            <div class="bps-scroll-box" style="height: {$box_height}; border: 2px solid black;">
+                <table cellspacing="0">
+                    <xsl:apply-templates select="cols"/>
+                    <xsl:apply-templates select="rows">
+                        <xsl:with-param name="start_on_col" select="1"/>
+                        <xsl:with-param name="delim_char"   select="'_'"/>
+                    </xsl:apply-templates>
+                </table>
+            </div>
+            </td></tr></table>
+    
+            </span>
+            
+            <xsl:call-template name="table-footer"/>
+        
+        </form>
+
+    </xsl:template>
+    
+    <!-- ======================================================================
+    | cols
+    ======================================================================= --> 
+    <xsl:template match="cols">
+        <xsl:call-template name="table-column-header">
+            <xsl:with-param name="start_on_col" select="1"/>
+        </xsl:call-template>
+    </xsl:template>
+
+    <xsl:template name="table-column-header">
+        <xsl:param name="start_on_col"/>
+        <tr>
+            <xsl:if test="$start_on_col = 1">
+                <th><xsl:text></xsl:text></th>
+                <th>Store</th>
+                <th>State, City</th>
+            </xsl:if>
+            <th>Eff. Date</th>
+            <xsl:if test="$start_on_col = 1">
+                <th>Ranking</th>
+            </xsl:if>
+            <th>Min</th>
+            <th>Max</th>
+            <th>Child Profiles</th>
+            <th>Opt Profile</th>
+            <th>ROMs This Diplay</th>
+            <th>Valid?</th>
+        </tr>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | col
+    ======================================================================= --> 
+    <xsl:template match="col">
+        <!-- <h1>Found col</h1> -->
+        <th>
+            <xsl:value-of select="."/>
+        </th>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | rows
+    ======================================================================= --> 
+    <xsl:template match="rows">
+        <xsl:param name="start_on_col"/>
+        <xsl:param name="delim_char"/>
+        <!-- <h1>Found rows</h1> -->
+        <xsl:apply-templates select="row">
+            <xsl:with-param name="start_on_col" select="$start_on_col"/>
+            <xsl:with-param name="delim_char"   select="$delim_char"/>
+        </xsl:apply-templates>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | row
+    ======================================================================= -->
+    <xsl:template match="row">
+        <xsl:param name="start_on_col"/>
+        <xsl:param name="delim_char"/>
+        <xsl:call-template name="set-row-styles">
+            <xsl:with-param name="start_on_col" select="$start_on_col"/>
+            <xsl:with-param name="delim_char"   select="$delim_char"/>
+        </xsl:call-template>
+    </xsl:template>
+
+    <xsl:template name="set-row-styles">
+        <xsl:param name="start_on_col"/>
+        <xsl:param name="delim_char"/>
+        <xsl:variable name="pound_symbol"><xsl:text>&#035;</xsl:text></xsl:variable>
+        <xsl:choose>
+            <xsl:when test="(position() mod number( /bp_page_data/@rows_per_bp)) = 1">
+                <xsl:call-template name="do-row">
+                    <xsl:with-param name="main_row_style"      select="'top-border-black'"/>
+                    <xsl:with-param name="middle_border_style" select="'top-border-black'"/>
+                    <xsl:with-param name="sched_row_style"     select="'top-border-black'"/>
+                    <xsl:with-param name="extra_style"         select="''"/>
+                    <xsl:with-param name="start_on_col"        select="$start_on_col"/>
+                    <xsl:with-param name="delim_char"          select="$delim_char"/>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:when test="(position() mod number( /bp_page_data/@rows_per_bp)) = (number( /bp_page_data/@num_child_profiles) + 1)">
+                <xsl:call-template name="do-row">
+                    <xsl:with-param name="main_row_style"      select="'invisible-border'"/>
+                    <xsl:with-param name="middle_border_style" select="'top-border-black'"/>
+                    <xsl:with-param name="sched_row_style"     select="'top-border-black'"/>
+                    <xsl:with-param name="extra_style"         select="concat( 'background-color: ', $pound_symbol, 'CBCBCB')"/>
+                    <xsl:with-param name="start_on_col"        select="$start_on_col"/>
+                    <xsl:with-param name="delim_char"          select="$delim_char"/>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:choose>
+                    <xsl:when test="     ((position() mod number( /bp_page_data/@rows_per_bp)) &lt; (number( /bp_page_data/@num_child_profiles) + 1))
+                                     and ((position() mod number( /bp_page_data/@rows_per_bp)) != 0)">
+                        <xsl:call-template name="do-row">
+                            <xsl:with-param name="main_row_style"      select="'invisible-border'"/>
+                            <xsl:with-param name="middle_border_style" select="'invisible-border'"/>
+                            <xsl:with-param name="sched_row_style"     select="'invisible-border'"/>
+                            <xsl:with-param name="extra_style"         select="''"/>
+                            <xsl:with-param name="start_on_col"        select="$start_on_col"/>
+                            <xsl:with-param name="delim_char"          select="$delim_char"/>
+                        </xsl:call-template>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:call-template name="do-row">
+                            <xsl:with-param name="main_row_style"      select="'invisible-border'"/>
+                            <xsl:with-param name="middle_border_style" select="'top-border-gray'"/>
+                            <xsl:with-param name="sched_row_style"     select="'top-border-gray'"/>
+                            <xsl:with-param name="extra_style"         select="concat('background-color: ', $pound_symbol, 'CBCBCB')"/>
+                            <xsl:with-param name="start_on_col"        select="$start_on_col"/>
+                            <xsl:with-param name="delim_char"          select="$delim_char"/>
+                        </xsl:call-template>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | do-row (Named Template)
+    ======================================================================= --> 
+    <xsl:template name="do-row">
+        <xsl:param name="main_row_style"/>
+        <xsl:param name="middle_border_style"/>
+        <xsl:param name="sched_row_style"/>
+        <xsl:param name="extra_style"/>
+        <xsl:param name="start_on_col"/>
+        <xsl:param name="delim_char"/>
+        <tr>
+        <xsl:value-of select="$cr"/>
+            <xsl:if test="$start_on_col = 1">
+                <xsl:if test="(position() mod number( /bp_page_data/@rows_per_bp)) = 1">
+                    <th rowspan="{$rows_per_bp}">
+                        <xsl:value-of select="floor((position() - 1) div number( /bp_page_data/@rows_per_bp)) + 1"/>
+                    </th>
+                </xsl:if>
+                <td class="{$main_row_style}" style="border-left: 1px solid black;"> <!-- Store -->
+                    <xsl:choose>
+                        <xsl:when test="(position() mod number( /bp_page_data/@rows_per_bp)) = 1">
+                            <xsl:value-of select="col[ 2]"/>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <xsl:text></xsl:text>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                </td>
+                <xsl:value-of select="$cr"/>
+                <td class="{$main_row_style}"> <!-- State, City -->
+                    <xsl:if test="(position() mod number( /bp_page_data/@rows_per_bp)) = 1">
+                        <xsl:value-of select="col[ 3]"/>
+                    </xsl:if>
+                </td>
+                <xsl:value-of select="$cr"/>
+            </xsl:if>
+            <td class="{$middle_border_style}" style="{$extra_style}"> <!-- Eff. Date -->
+                <xsl:choose>
+                    <xsl:when test="(position() mod number( /bp_page_data/@rows_per_bp)) = ((number( /bp_page_data/@num_child_profiles) + 1) mod number( /bp_page_data/@rows_per_bp))">
+                        <xsl:variable name="eff_date_new" select="concat( 'V_EFFD_NEW', $delim_char, position())"/>
+                        <xsl:variable name="eff_date_old" select="concat( 'V_EFFD_OLD', $delim_char, position())"/>
+                        <xsl:variable name="eff_date_msg" select="concat( 'Effective Date on row ', position())"/>
+                        <xsl:variable name="eff_date_js"  select="concat( ''
+                                                                        , 'l_tmpstr = CheckElemDate( this, this, ', $sq, $eff_date_msg, $sq, ', false);', $cr
+                                                                        , 'if( l_tmpstr.length != 0)', $cr
+                                                                        , '{', $cr
+                                                                        , 'alert( ', $sq, 'Please correct then resbmit:\r\n\r\n', $sq, ' + l_tmpstr);', $cr
+                                                                        , 'this.focus();', $cr
+                                                                        , 'this.select();', $cr
+                                                                        , '}', $cr
+                                                                        )"/>
+                        <xsl:choose>
+                            <xsl:when test="$delim_char = '_'">
+                                <xsl:variable name="eff_date_val" select="col[ 4]"/>
+                                <input type="text"   name="{$eff_date_new}" value="{$eff_date_val}" onBlur="{$eff_date_js}" size="10" maxlength="10"/>
+                                <xsl:text></xsl:text>
+                                <a href="javascript:popupCalendar( document.main_grid.{$eff_date_new});"><img src="{$image_base}images/calendar.gif" border="0"/></a>
+                                <xsl:value-of select="$cr"/>
+                                <input type="hidden" name="{$eff_date_old}" value="{$eff_date_val}"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <input type="text"   name="{$eff_date_new}" value="" onBlur="{$eff_date_js}" size="10" maxlength="10"/>
+                                <xsl:text></xsl:text>
+                                <a href="javascript:popupCalendar( document.main_grid.{$eff_date_new});"><img src="{$image_base}images/calendar.gif" border="0"/></a>
+                                <xsl:value-of select="$cr"/>
+                                <input type="hidden" name="{$eff_date_old}" value=""/>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:text></xsl:text>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </td>
+            <xsl:value-of select="$cr"/>
+            <xsl:if test="$delim_char = '_'">
+                <td class="{$middle_border_style}" style="text-align: center; {$extra_style}"> <!-- Ranking -->
+                    <xsl:choose>
+                        <xsl:when test="(((position() mod number( /bp_page_data/@rows_per_bp)) = 1) and (col[ 5] != ''))">
+                            <xsl:value-of select="col[ 5]"/>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <xsl:text></xsl:text>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                </td>
+                <xsl:value-of select="$cr"/>
+            </xsl:if>
+            <td class="{$middle_border_style}" style="{$extra_style}"> <!-- Min -->
+                <xsl:choose>
+                    <xsl:when test="    ((position() mod number( /bp_page_data/@rows_per_bp)) = 1)
+                                     or ((position() mod number( /bp_page_data/@rows_per_bp)) = ((number( /bp_page_data/@num_child_profiles) + 1) mod number( /bp_page_data/@rows_per_bp)))">
+                        <xsl:variable name="parent_min_new" select="concat( 'V_PMIN_NEW', $delim_char, position())"/>
+                        <xsl:variable name="parent_min_old" select="concat( 'V_PMIN_OLD', $delim_char, position())"/>
+                        <xsl:choose>
+                            <xsl:when test="$delim_char = '_'">
+                                <xsl:variable name="parent_min_val" select="col[ 6]"/>
+                                <input type="text"   name="{$parent_min_new}" value="{$parent_min_val}" size="5" maxlength="12"/>
+                                <xsl:value-of select="$cr"/>
+                                <input type="hidden" name="{$parent_min_old}" value="{$parent_min_val}"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <input type="text"   name="{$parent_min_new}" value="" size="5" maxlength="12"/>
+                                <xsl:value-of select="$cr"/>
+                                <input type="hidden" name="{$parent_min_old}" value=""/>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:text></xsl:text>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </td>
+            <xsl:value-of select="$cr"/>
+            <td class="{$middle_border_style}" style="{$extra_style}"> <!-- Max -->
+                <xsl:choose>
+                    <xsl:when test="    ((position() mod number( /bp_page_data/@rows_per_bp)) = 1)
+                                     or ((position() mod number( /bp_page_data/@rows_per_bp)) = ((number( /bp_page_data/@num_child_profiles) + 1) mod number( /bp_page_data/@rows_per_bp)))">
+                        <xsl:variable name="parent_max_new" select="concat( 'V_PMAX_NEW', $delim_char, position())"/>
+                        <xsl:variable name="parent_max_old" select="concat( 'V_PMAX_OLD', $delim_char, position())"/>
+                        <xsl:choose>
+                            <xsl:when test="$delim_char = '_'">
+                                <xsl:variable name="parent_max_val" select="col[ 7]"/>
+                                <input type="text"   name="{$parent_max_new}" value="{$parent_max_val}" size="5" maxlength="13"/>
+                                <xsl:value-of select="$cr"/>
+                                <input type="hidden" name="{$parent_max_old}" value="{$parent_max_val}"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <input type="text"   name="{$parent_max_new}" value="" size="5" maxlength="13"/>
+                                <xsl:value-of select="$cr"/>
+                                <input type="hidden" name="{$parent_max_old}" value=""/>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:text></xsl:text>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </td>
+            <xsl:value-of select="$cr"/>
+            <td class="{$sched_row_style}" style="{$extra_style}"> <!-- Child Profiles -->
+                <xsl:value-of select="col[ 8]"/>
+            </td>
+            <xsl:value-of select="$cr"/>
+            <td class="{$sched_row_style}" style="text-align: center; {$extra_style}"> <!-- Opt Profile -->
+                <xsl:choose>
+                    <xsl:when test="col[ 9] = ''">
+                        <xsl:text></xsl:text>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:value-of select="col[ 9]"/>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </td>
+            <xsl:value-of select="$cr"/>
+            <td class="{$sched_row_style}" style="text-align: center; {$extra_style}"> <!-- ROMs This Display -->
+                <xsl:choose>
+                    <xsl:when test="col[ 10] = ''">
+                        <xsl:text></xsl:text>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:value-of select="col[ 10]"/>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </td>
+            <xsl:value-of select="$cr"/>
+            <td class="{$sched_row_style}" style="border-right: 1px solid black; {$extra_style}"> <!-- Valid -->
+                <xsl:variable name="valid_dmy" select="concat( 'V_VALID_DMY', $delim_char, position())"/>
+                <xsl:variable name="valid_new" select="concat( 'V_VALID_NEW', $delim_char, position())"/>
+                <xsl:variable name="valid_old" select="concat( 'V_VALID_OLD', $delim_char, position())"/>
+                <xsl:choose>
+                    <xsl:when test="$delim_char = ''">
+                        <input type="checkbox" name="{$valid_dmy}" value="N" onClick="this.form.{$valid_new}.value = (this.checked ? 'Y' : 'N');"/>
+                        <xsl:value-of select="$cr"/>
+                        <input type="hidden" name="{$valid_new}" value="N"/>
+                        <input type="hidden" name="{$valid_old}" value="N"/>
+                    </xsl:when>
+                    <xsl:when test="col[ 11] = 'Y'">
+                        <input type="checkbox" name="{$valid_dmy}" value="Y" onClick="this.form.{$valid_new}.value = (this.checked ? 'Y' : 'N');" checked="checked"/>
+                        <xsl:value-of select="$cr"/>
+                        <input type="hidden" name="{$valid_new}" value="Y"/>
+                        <input type="hidden" name="{$valid_old}" value="Y"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <input type="checkbox" name="{$valid_dmy}" value="N" onClick="this.form.{$valid_new}.value = (this.checked ? 'Y' : 'N');"/>
+                        <xsl:value-of select="$cr"/>
+                        <input type="hidden" name="{$valid_new}" value="N"/>
+                        <input type="hidden" name="{$valid_old}" value="N"/>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </td>
+            <xsl:value-of select="$cr"/>
+            <xsl:call-template name="row-persistent-data">
+                <xsl:with-param name="row_position" select="concat( $delim_char, position())"/>
+                <xsl:with-param name="delim_char"   select="$delim_char"/>
+            </xsl:call-template>
+        </tr>
+        <xsl:value-of select="$cr"/>
+    </xsl:template>
+
+    <!-- ======================================================================
+    | row/col
+    ======================================================================= --> 
+    <xsl:template name="row-persistent-data">
+        <xsl:param name="row_position"/>
+        <xsl:variable name="bp_id_txt"       select="concat( 'V_BP_ID',         $row_position)"/>
+        <xsl:variable name="cld_prof_id_txt" select="concat( 'V_CHILD_PROF_ID', $row_position)"/>
+        <xsl:variable name="pbp_id_txt"      select="concat( 'V_PBP_PROF_ID',   $row_position)"/>
+        <xsl:variable name="cbp_id_txt"      select="concat( 'V_CBP_PROF_ID',   $row_position)"/>
+        <xsl:variable name="bp_id_val"       select="col[ 1]"/>
+        <xsl:variable name="cld_prof_id_val" select="col[ 12]"/>
+        <xsl:variable name="pbp_id_val"      select="col[ 13]"/>
+        <xsl:variable name="cbp_id_val"      select="col[ 14]"/>
+        <input type="hidden" name="{$bp_id_txt}"        value="{$bp_id_val}"/>
+        <input type="hidden" name="{$cld_prof_id_txt}"  value="{$cld_prof_id_val}"/>
+        <input type="hidden" name="{$pbp_id_txt}"       value="{$pbp_id_val}"/>
+        <input type="hidden" name="{$cbp_id_txt}"       value="{$cbp_id_val}"/>
+    </xsl:template>
+
+</xsl:stylesheet>

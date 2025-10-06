@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="xslt_named_templates.xlt"/>
+    <xsl:template match="/">
+        <xsl:apply-templates select="/wds_xml_query"/>
+    </xsl:template>
+    <xsl:template match="/wds_xml_query">
+        <span class="data-table-wrap">
+        <table cellspacing="0" border="1">
+		    <xsl:apply-templates select="cols"/>
+		    <xsl:apply-templates select="rows"/>
+        </table>
+        </span>
+    </xsl:template>
+	<xsl:template match="/wds_xml_query/cols">
+        <tr>
+            <th>Profile</th>
+            <th>Abbrev.</th>
+            <th>Ship U of M</th>
+            <th>ROM Per Box</th>
+            <th>ROM Per Display</th>
+            <th>Refillable</th>
+            <th>ROMs Included</th>
+            <th>Active</th>
+            <th>Profile Type</th>
+            <th>Partners</th>
+        </tr>
+	</xsl:template>
+	<xsl:template match="/wds_xml_query/rows">
+        <tr>
+            <xsl:apply-templates select="row/col"/>
+        </tr>
+	</xsl:template>
+	<xsl:template match="/wds_xml_query/partners/partner">
+        <li><xsl:value-of select="."/></li>
+	</xsl:template>
+	<xsl:template match="/wds_xml_query/rows/row/col">
+        <xsl:choose>
+            <xsl:when test="position() = 10">
+                <td>
+                    <ul style="margin: 0; padding: 0;">
+                    <xsl:apply-templates select="/wds_xml_query/partners/partner"/>
+                    </ul>
+                </td>
+            </xsl:when>
+            <xsl:otherwise>
+                <td><xsl:value-of select="."/></td>
+            </xsl:otherwise>
+        </xsl:choose>
+	</xsl:template>
+
+</xsl:stylesheet>

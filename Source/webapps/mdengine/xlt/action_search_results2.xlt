@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:include href="action_results_base.xlt"/>
+
+    <xsl:template match="/wds_xml_query">
+
+        <span class="data-table">
+            <table cellspacing="0">
+                <xsl:apply-templates select="cols"/>
+                <xsl:apply-templates select="rows"/>
+            </table>
+        </span>
+
+        <div class="report-stats">
+            <form name="temp" method="POST" action="#">
+                <table class="grid-base-table" cellspacing="0">
+                    <tr>
+                        <td>
+                            <div class="report-rows">
+                                Showing rows <xsl:value-of select="$firstrow"/> to <xsl:value-of select="$firstrow + $count - 1"/>
+                            </div>
+                        </td>
+                        <xsl:if test="$startrow > 0">
+                        <td>
+                            <input class="form-button" type="button" name="prev" value="Back" 
+                                   onClick="this.form.PRES_ID.value = '{$pres_id}'; this.form.AID.value = '{$this_action_id}'; this.form.br.value = '{$prevrow}'; this.form.submit();"/>
+                        </td>
+                        </xsl:if>
+                        <xsl:if test="$more = 'true'">
+                        <td>
+                            <input class="form-button" type="button" name="next" value="Next" 
+                                   onClick="this.form.PRES_ID.value = '{$pres_id}'; this.form.AID.value = '{$this_action_id}'; this.form.br.value = '{$nextrow}'; this.form.submit();"/>
+                        </td>
+                        </xsl:if>
+                    </tr>
+                </table>
+            <!--
+            <input type="hidden" name="R" value="0"/>
+            -->
+            <input type="hidden" name="AID" value="0"/>
+            <input type="hidden" name="PRES_ID" value="0"/>
+			<xsl:if test="@ob">
+				<xsl:variable name="orderby" select="@ob"/>
+				<input type="hidden" name="ob" value="{$orderby}"/>
+			</xsl:if>
+			<xsl:if test="@filter">
+	    		<xsl:variable name="scrn_filter" select="@filter"/>
+				<input type="hidden" name="filter" value="{$scrn_filter}"/>
+			</xsl:if>
+            <input type="hidden" name="br" value="0"/>
+            </form>
+        </div>
+
+    </xsl:template>
+    <xsl:template match="cols">
+        <tr>
+            <th></th>
+            <xsl:apply-templates select="col"/>
+			<xsl:for-each select="/wds_xml_query/row_actions/action">
+				<th><xsl:value-of select="@link"/></th>
+			</xsl:for-each>
+        </tr>
+    </xsl:template>
+    <xsl:template match="cols/col">
+        <xsl:choose>
+            <xsl:when test="@hidden = 'true'">
+            </xsl:when>
+            <xsl:otherwise>
+                <th>
+	                <xsl:variable name="i_as_fk" select="/wds_xml_query/@fk"/>
+					<xsl:variable name="obcol" select="@colname"/>
+                    <!--
+                    <xsl:value-of select="@widget"/>:
+                    <xsl:value-of select="position()"/>:
+                    -->
+                    <xsl:value-of select="text()"/>
+                    <xsl:call-template name="sort-column-header"/>
+                </th>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    <xsl:template match="rows">
+        <xsl:apply-templates select="row"/>
+    </xsl:template>
+    <xsl:template match="rows/row">
+        <tr>
+            <th>
+            <xsl:value-of select="position() + $startrow"/>
+            </th>
+            <xsl:apply-templates select="col"/>
+			<xsl:variable name="pk_val" select="@pk"/>
+			<xsl:for-each select="/wds_xml_query/row_actions/action">
+				<xsl:variable name="action_id"    select="@aid"/>
+				<xsl:variable name="action_href"  select="@href"/>
+				<xsl:variable name="action_url"   select="@url"/>
+				<xsl:variable name="link_pres_id" select="@pres_id"/>
+				<td>
+                    <xsl:choose>
+                        <xsl:when test="@url != ''">
+   					        <a href="{$action_url}">
+                				<xsl:value-of select="@link"/>
+   				        	</a>
+                        </xsl:when>
+                        <xsl:when test="@fk">
+            				<xsl:variable name="passed_fk" select="@fk"/>
+                    	    <a href="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}&amp;FK={$passed_fk}">
+            					<xsl:value-of select="@link"/>
+            				</a>
+                        </xsl:when>
+                        <xsl:otherwise>
+                    	    <a href="{$action_href}.jsp&#063;I={$pk_val}&amp;PRES_ID={$link_pres_id}&amp;AID={$action_id}">
+	    			        	<xsl:value-of select="@link"/>
+            				</a>
+                        </xsl:otherwise>
+                    </xsl:choose>
+				</td>
+			</xsl:for-each>
+        </tr>
+    </xsl:template>
+    <xsl:template match="rows/row/col">
+        <xsl:variable name="currpos" select="position()"/>
+        <xsl:choose>
+            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@hidden = 'true'">
+				<!-- Do Nothing -->
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:choose>
+                    <xsl:when test="string(text())">
+                        <xsl:choose>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CURRENCY'">
+                                <xsl:variable name="unit_cost" select="text()"/>
+                                <td>
+                                    <xsl:text>$</xsl:text>
+                                    <xsl:value-of select="format-number( $unit_cost, '#,##0.00')"/>
+                                </td>
+                            </xsl:when>
+                            <xsl:when test="/wds_xml_query/cols/col[$currpos]/@widget = 'CHECK'">
+                                <xsl:choose>
+                                    <xsl:when test="text() = 'Y'">
+                                        <td class="flag-true">Yes</td>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <td class="flag-false">No</td>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <td><xsl:value-of select="text()"/></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:choose>
+                            <xsl:when test="@hasnull">
+		                        <td class="starts-with-zero-byte"></td>
+                            </xsl:when>
+                            <xsl:otherwise>
+		                        <td></td>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+</xsl:stylesheet>

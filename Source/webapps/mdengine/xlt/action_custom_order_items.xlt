@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:decimal-format name="usd" decimal-separator="." grouping-separator=","/>
+
+    <xsl:template match="/">
+        <xsl:apply-templates select="/composite_matrix"/>
+    </xsl:template>
+
+    <xsl:template match="/composite_matrix">
+        <!--
+            TESTING HTML TEMPLATE
+
+            <html>
+            <title>Test Page</title>
+            <head>
+            <link rel="stylesheet" type="text/css" href="http://158.60.140.193:89/mdengine_dave/skins/wg_main/gemstyles.css"/>
+            </head>
+            <body>
+            </body>
+            </html>
+        -->
+            <style type="text/css">
+            .detail-table td
+            {
+                vertical-align:         top;
+                padding:                4px;
+            }
+            </style>
+
+            <!-- <h1>Composite Matrix</h1> -->
+
+            <span class="detail-table">
+            <table cellspacing="0"><tr><td>
+                <xsl:apply-templates select="/composite_matrix/ret_items"/>
+            </td><td>
+                <xsl:apply-templates select="/composite_matrix/totals"/>
+            </td></tr></table>
+            </span>
+    </xsl:template>
+
+    <xsl:template match="/composite_matrix/ret_items">
+        <!-- <h1>/composite_matrix/ret_items</h1> -->
+        <span class="data-table">
+            <table cellspacing="0">
+                <tr>
+                    <th colspan="5">RETURNED SKU</th>
+                </tr>
+                <tr>
+                    <th>SKU #</th>
+                    <th>Description</th>
+                    <th>Return Reason</th>
+                    <th>Date</th>
+                    <th>Qty</th>
+                </tr>
+                <xsl:apply-templates select="/composite_matrix/ret_items/wds_xml_query/rows/row"/>
+            </table>
+        </span>
+    </xsl:template>
+
+    <xsl:template match="/composite_matrix/ret_items/wds_xml_query/rows/row">
+        <tr>
+            <td><xsl:value-of select="col[ 1]"/></td>
+            <td><xsl:value-of select="col[ 2]"/></td>
+            <td><xsl:value-of select="col[ 3]"/></td>
+            <td><xsl:value-of select="col[ 4]"/></td>
+            <td><xsl:value-of select="col[ 5]"/></td>
+        </tr>
+    </xsl:template>
+
+    <xsl:template match="/composite_matrix/totals">
+        <!-- <h1>/composite_matrix/totals</h1> -->
+        <span class="data-table">
+            <table cellspacing="0">
+                <tr><th>Order Amount:</th>   <td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 1], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>Shiping Amount:</th> <td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 2], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>Handling Amount:</th><td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 3], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>Service Fee:</th>    <td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 4], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>Rush Amount:</th>    <td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 5], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>Rush Fee:</th>       <td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 6], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>Late Fee:</th>       <td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 7], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>State Fee:</th>      <td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 8], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>Local Tax:</th>      <td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 9], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>City  Tax:</th>      <td><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 9], '$ #,##0.00', 'usd')"/></td></tr>
+                <tr><th>Total:</th>          <td><b><xsl:value-of select="format-number( wds_xml_query/rows/row/col[ 10], '$ #,##0.00', 'usd')"/></b></td></tr>
+            </table>
+        </span>
+    </xsl:template>
+
+</xsl:stylesheet>
